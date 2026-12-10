@@ -1,5 +1,5 @@
 import * as fs from "node:fs";
-import { parse as parseYaml } from "yaml";
+import { parseYaml } from "./yaml_lite.ts";
 import type { EffortLevel, EngineSuggestion, SessionFeatures } from "./engines/types.ts";
 import { evaluateSwitchCost, type PriceTable, type SwitchCostResult } from "./pricing.ts";
 

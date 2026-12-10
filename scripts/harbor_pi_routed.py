@@ -63,9 +63,9 @@ class RoutedPi(Pi):
         # installer to clone into $XDG_CONFIG_HOME/nvm instead of $HOME/.nvm.
         # Also normalize Harbor's "gemini" provider name to Pi's built-in "google" provider.
         merged_env = dict(env or {})
-        merged_env.setdefault("ROUTED_CONFIG", self.options.routed_config)
-        merged_env.setdefault("ROUTED_ENGINE", self.options.routed_engine)
-        merged_env.setdefault("ROUTED_DISABLED", self.options.routed_disabled)
+        merged_env.setdefault("ROUTED_CONFIG", str(self.options.routed_config))
+        merged_env.setdefault("ROUTED_ENGINE", str(self.options.routed_engine))
+        merged_env.setdefault("ROUTED_DISABLED", str(self.options.routed_disabled))
         merged_env.setdefault("ROUTED_TRACE_PATH", (self.environment_logs_dir / "routed-traces.jsonl").as_posix())
         # Ensure both GEMINI_API_KEY and OPENROUTER_API_KEY are available for mid-run switches
         for key_name in ("GEMINI_API_KEY", "OPENROUTER_API_KEY"):

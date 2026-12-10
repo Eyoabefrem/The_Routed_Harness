@@ -1,4 +1,5 @@
 import * as fs from "node:fs";
+import * as os from "node:os";
 import * as path from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
@@ -56,7 +57,7 @@ export default function routedHarnessExtension(pi: ExtensionAPI): void {
 
   const defaultTracePath = fs.existsSync("/logs/agent")
     ? "/logs/agent/routed-traces.jsonl"
-    : "/tmp/routed-traces.jsonl";
+    : path.join(os.tmpdir(), "routed-traces.jsonl");
   const tracePath = process.env.ROUTED_TRACE_PATH || defaultTracePath;
   const receiptPath =
     process.env.ROUTED_RECEIPT_PATH ||

@@ -3,7 +3,10 @@
 ## Phase 0 Baseline & Extension Proof
 - `100phlecs__tailwind_formatter-19`
 
-## Smoke Test (3 non-held-out tasks, pending)
+## Tuning Set (3 non-held-out tasks)
 - `100phlecs__tailwind_formatter-22`
 - `100phlecs__tailwind_formatter-64`
-- `0b01001001__spectree-64`
+- `11ty__eleventy-1876`
+
+## Probed / Excluded on Windows Host (NEVER reuse in HELDOUT.md)
+- `0b01001001__spectree-64` (aborts during Harbor container image setup on Windows before trial creation)

@@ -11,7 +11,7 @@ param(
 
     [string]$BestEngine = "rules",
 
-    [int]$MaxInfraRetries = 2
+    [int]$MaxInfraRetries = 1
 )
 
 $ErrorActionPreference = "Stop"
@@ -96,7 +96,7 @@ foreach ($TaskId in $TaskIds) {
         $hadInfraError = $false
         if ($null -ne $latestJob -and (Test-Path "$($latestJob.FullName)\result.json")) {
             $resJson = Get-Content "$($latestJob.FullName)\result.json" -Raw | ConvertFrom-Json
-            if ($resJson.stats.n_errored_trials -gt 0) {
+            if ($null -eq $resJson.finished_at -or $resJson.stats.n_errored_trials -gt 0 -or $resJson.stats.n_completed_trials -eq 0) {
                 $hadInfraError = $true
             }
         } else {
@@ -105,7 +105,8 @@ foreach ($TaskId in $TaskIds) {
 
         if ($hadInfraError -and $attempt -le $MaxInfraRetries) {
             Write-Host "Infra error detected on $TaskId ($Config); logging retry #$attempt..." -ForegroundColor Yellow
-            New-Item -ItemType Directory -Force "runs" | Out-Null
+            $retryLogDir = if ($JobsDir.StartsWith("tuning")) { "tuning" } else { "runs" }
+            New-Item -ItemType Directory -Force $retryLogDir | Out-Null
             $logLine = (@{
                 ts = (Get-Date).ToUniversalTime().ToString("o")
                 config = $Config
@@ -113,7 +114,7 @@ foreach ($TaskId in $TaskIds) {
                 attempt = $attempt
                 job_dir = if ($latestJob) { $latestJob.FullName } else { "" }
             } | ConvertTo-Json -Compress)
-            Add-Content -Path "runs/infra_retries.jsonl" -Value $logLine
+            Add-Content -Path "$retryLogDir/infra_retries.jsonl" -Value $logLine
             Start-Sleep -Seconds 10
         } else {
             $done = $true

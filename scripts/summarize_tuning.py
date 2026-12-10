@@ -8,7 +8,7 @@ from make_results import collect_config_stats, load_prices
 TUNING_IDS = {
     "100phlecs__tailwind_formatter-22",
     "100phlecs__tailwind_formatter-64",
-    "0b01001001__spectree-64",
+    "11ty__eleventy-1876",
 }
 
 

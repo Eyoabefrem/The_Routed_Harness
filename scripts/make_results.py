@@ -59,8 +59,8 @@ def collect_config_stats(
 ) -> dict:
     cfg_dir = runs_dir / config
     task_status: dict[str, str] = {}
+    task_wall_sec: dict[str, float] = {}
     task_cost: dict[str, float] = {}
-    wall_times_sec: list[float] = []
     latencies_ms: list[float] = []
     cached_tokens = 0
     uncached_tokens = 0
@@ -71,13 +71,12 @@ def collect_config_stats(
     switches = 0
 
     if cfg_dir.exists():
-        for res_file in sorted(cfg_dir.rglob("result.json")):
+        for res_file in sorted(cfg_dir.glob("*/result.json")):
             data = json.loads(res_file.read_text(encoding="utf-8"))
             stats = data.get("stats", {})
             if "n_completed_trials" not in stats:
                 continue
 
-            # Job-level wall clock divided by trials in job when per-trial timestamps unavailable
             n_trials_in_job = max(1, int(data.get("n_total_trials", 1)))
             if data.get("started_at") and data.get("finished_at"):
                 try:
@@ -90,6 +89,15 @@ def collect_config_stats(
                 per_trial_sec = 0.0
 
             for ev in stats.get("evals", {}).values():
+                exc_trials: set[str] = set()
+                for _exc, trial_names in ev.get("exception_stats", {}).items():
+                    if isinstance(trial_names, list):
+                        for tname in trial_names:
+                            exc_trials.add(tname)
+                            tid = strip_trial_suffix(tname)
+                            if allowed_ids is not None and tid not in allowed_ids:
+                                continue
+                            task_status.setdefault(tid, "ERROR")
                 rewards = ev.get("reward_stats", {}).get("reward", {})
                 for reward_val, trial_names in rewards.items():
                     status = "PASS" if str(reward_val) in ("1", "1.0") else "FAIL"
@@ -97,21 +105,22 @@ def collect_config_stats(
                         tid = strip_trial_suffix(tname)
                         if allowed_ids is not None and tid not in allowed_ids:
                             continue
-                        task_status[tid] = status
-                        if per_trial_sec > 0:
-                            wall_times_sec.append(per_trial_sec)
-                for _exc, trial_names in ev.get("exception_stats", {}).items():
-                    if isinstance(trial_names, list):
-                        for tname in trial_names:
-                            tid = strip_trial_suffix(tname)
-                            if allowed_ids is not None and tid not in allowed_ids:
-                                continue
+                        if tname in exc_trials and status == "FAIL":
                             task_status.setdefault(tid, "ERROR")
+                        else:
+                            task_status[tid] = status
+                            if per_trial_sec > 0:
+                                task_wall_sec[tid] = per_trial_sec
 
+        # Use only the latest trace file per task_id so infra retries are never double-counted
+        latest_trace_by_tid: dict[str, Path] = {}
         for trace_file in sorted(cfg_dir.rglob("routed-traces.jsonl")):
             tid = strip_trial_suffix(trace_file.parent.parent.name)
             if allowed_ids is not None and tid not in allowed_ids:
                 continue
+            latest_trace_by_tid[tid] = trace_file
+
+        for tid, trace_file in sorted(latest_trace_by_tid.items()):
             for line in trace_file.read_text(encoding="utf-8").splitlines():
                 if not line.strip():
                     continue
@@ -140,6 +149,8 @@ def collect_config_stats(
                     uncached_usd += u_cost
                     output_usd += o_cost
                     task_cost[tid] = task_cost.get(tid, 0.0) + c_cost + u_cost + o_cost
+
+    wall_times_sec = list(task_wall_sec.values())
 
     total_tasks = len(allowed_ids) if allowed_ids is not None else len(task_status)
     passed_tasks = sum(1 for s in task_status.values() if s == "PASS")

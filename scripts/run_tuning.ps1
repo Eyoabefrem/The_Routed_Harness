@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $TuningIds = @(
     "100phlecs__tailwind_formatter-22",
     "100phlecs__tailwind_formatter-64",
-    "0b01001001__spectree-64"
+    "11ty__eleventy-1876"
 )
 
 foreach ($cfg in $Configs) {
