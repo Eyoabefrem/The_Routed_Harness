@@ -117,39 +117,44 @@ class RoutedPi(Pi):
         else:
             self._extra_extension_arg = None
 
-        self._openrouter_pi_dir = None
-        if self.model_name and self.model_name.startswith("openrouter/"):
-            model_id = self.model_name.split("/", 1)[1]
-            models_cfg = {
-                "providers": {
-                    "openrouter": {
-                        "baseUrl": "https://openrouter.ai/api/v1",
-                        "apiKey": "$OPENROUTER_API_KEY",
-                        "api": "openai-completions",
-                        "models": [
-                            {
-                                "id": model_id,
-                                "name": model_id,
-                                "reasoning": True,
-                                "input": ["text"],
-                                "cost": {"input": 0.05, "output": 0.4, "cacheRead": 0.005, "cacheWrite": 0},
-                                "contextWindow": 400000,
-                                "maxTokens": 4096,
-                            }
-                        ],
-                    }
+        # Always configure OpenRouter's openai/gpt-5-nano with maxTokens=4096 so both
+        # OpenRouter-initial runs (B) and Gemini-initial routed runs (rules, llm, Best)
+        # can call or step down to openai/gpt-5-nano without hitting OpenRouter 402 reservation limits.
+        openrouter_model_id = (
+            self.model_name.split("/", 1)[1]
+            if (self.model_name and self.model_name.startswith("openrouter/"))
+            else "openai/gpt-5-nano"
+        )
+        models_cfg = {
+            "providers": {
+                "openrouter": {
+                    "baseUrl": "https://openrouter.ai/api/v1",
+                    "apiKey": "$OPENROUTER_API_KEY",
+                    "api": "openai-completions",
+                    "models": [
+                        {
+                            "id": openrouter_model_id,
+                            "name": openrouter_model_id,
+                            "reasoning": True,
+                            "input": ["text"],
+                            "cost": {"input": 0.05, "output": 0.4, "cacheRead": 0.005, "cacheWrite": 0},
+                            "contextWindow": 400000,
+                            "maxTokens": 4096,
+                        }
+                    ],
                 }
             }
-            pi_dir = "/tmp/harbor-openrouter-pi"
-            import json as _json
-            await environment.exec(
-                command=(
-                    f"mkdir -p {shlex.quote(pi_dir)} && "
-                    f"cat <<'EOF' > {shlex.quote(pi_dir + '/models.json')}\n"
-                    f"{_json.dumps(models_cfg, indent=2)}\nEOF"
-                )
+        }
+        pi_dir = "/tmp/harbor-openrouter-pi"
+        import json as _json
+        await environment.exec(
+            command=(
+                f"mkdir -p {shlex.quote(pi_dir)} && "
+                f"cat <<'EOF' > {shlex.quote(pi_dir + '/models.json')}\n"
+                f"{_json.dumps(models_cfg, indent=2)}\nEOF"
             )
-            self._openrouter_pi_dir = pi_dir
+        )
+        self._openrouter_pi_dir = pi_dir
 
         await super().run(instruction, environment, context)
 

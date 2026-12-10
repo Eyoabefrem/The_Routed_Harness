@@ -9,6 +9,13 @@ export SSL_CERT_FILE
 SSL_CERT_FILE="$(python3 -c 'import certifi; print(certifi.where())')"
 export PYTHONPATH="."
 
+if [ -f ".env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+fi
+
 STRONG_MODEL="gemini/gemini-4-hydrogen"
 CHEAP_MODEL="openrouter/openai/gpt-5-nano"
 

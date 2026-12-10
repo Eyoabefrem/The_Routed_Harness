@@ -19,6 +19,21 @@ $ErrorActionPreference = "Stop"
 $env:SSL_CERT_FILE = (python -c "import certifi; print(certifi.where())").Trim()
 $env:PYTHONPATH = "."
 
+# Silently export KEY=VALUE pairs from .env into child process environment so both
+# GEMINI_API_KEY and OPENROUTER_API_KEY reach RoutedPi during mid-run switches / LLM-engine calls.
+if (Test-Path ".env") {
+    foreach ($line in Get-Content ".env") {
+        $trimmed = $line.Trim()
+        if ($trimmed -eq "" -or $trimmed.StartsWith("#")) { continue }
+        $eq = $trimmed.IndexOf("=")
+        if ($eq -gt 0) {
+            $k = $trimmed.Substring(0, $eq).Trim()
+            $v = $trimmed.Substring($eq + 1).Trim().Trim('"').Trim("'")
+            [System.Environment]::SetEnvironmentVariable($k, $v, "Process")
+        }
+    }
+}
+
 if ($TasksFile -ne "") {
     if (-not (Test-Path $TasksFile)) {
         throw "TasksFile not found: $TasksFile"
