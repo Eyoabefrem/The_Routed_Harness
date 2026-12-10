@@ -1,0 +1,165 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "call1_low": {
+    "id": "gen-1796682105-MDnK27zrgKduQWduoKPB",
+    "object": "chat.completion",
+    "created": 1796682105,
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Reka",
+    "system_fingerprint": "vllm-0.34.0-tp4-668c6438",
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "OK",
+          "refusal": null,
+          "reasoning": "We need answer user asks \"Reply with OK if you read Rule 1.\" Need comply. Just OK. Ensure no extra.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "We need answer user asks \"Reply with OK if you read Rule 1.\" Need comply. Just OK. Ensure no extra.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11800,
+      "completion_tokens": 29,
+      "total_tokens": 11829,
+      "cost": 0.00143456,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00143456,
+        "upstream_inference_prompt_cost": 0.001416,
+        "upstream_inference_completions_cost": 0.00001856
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 26,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "call2_low_same": {
+    "id": "gen-1796682108-9wwRzCoXLNB2qBNfPfFb",
+    "object": "chat.completion",
+    "created": 1796682108,
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "OK",
+          "refusal": null,
+          "reasoning": "We need answer user asks \"Reply with OK if you read Rule 2.\" We need comply. Need maybe only OK. Ensure read Rule 2: Copperline payment ledger entries must be immutable, idempotent, reconciled against settlement batch 1 before closing. So reply OK.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "We need answer user asks \"Reply with OK if you read Rule 2.\" We need comply. Need maybe only OK. Ensure read Rule 2: Copperline payment ledger entries must be immutable, idempotent, reconciled against settlement batch 1 before closing. So reply OK.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11800,
+      "completion_tokens": 61,
+      "total_tokens": 11861,
+      "cost": 0.00144528,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00144528,
+        "upstream_inference_prompt_cost": 0.001416,
+        "upstream_inference_completions_cost": 0.00002928
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 58,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "call3_high": {
+    "id": "gen-1796682111-Z7hRL2CowUsALyQGiOCZ",
+    "object": "chat.completion",
+    "created": 1796682111,
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "OK",
+          "refusal": null,
+          "reasoning": "We need answer. User asks \"Reply with OK if you read Rule 3.\" We need comply. Need be careful? Rule 3 says Copperline payment ledger entries... We read it. Need reply OK. Minimal.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "We need answer. User asks \"Reply with OK if you read Rule 3.\" We need comply. Need be careful? Rule 3 says Copperline payment ledger entries... We read it. Need reply OK. Minimal.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11800,
+      "completion_tokens": 48,
+      "total_tokens": 11848,
+      "cost": 0.00144,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00144,
+        "upstream_inference_prompt_cost": 0.001416,
+        "upstream_inference_completions_cost": 0.000024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 48,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

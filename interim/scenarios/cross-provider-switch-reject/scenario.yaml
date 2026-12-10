@@ -1,0 +1,395 @@
+id: cross-provider-switch-reject
+version: 1.1.0
+world:
+  id: software/eyoabefrem9-copperline-agent-platform
+  version: 1.1.0
+title: The call that never lands
+clock_origin: '2026-12-08T11:00:00Z'
+brief:
+  template: support-ticket
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform every engineer's pi session calls
+    now: '15:00'
+    deadline: '16:30'
+    ticket: CU-4821
+    team: Platform
+    reporter: dana
+    channel: support
+    when: '15:00'
+    saw: Since the routing change around 13:20 some pi sessions on the payments service stop mid-task
+      with a provider 400 on the next call.
+    impact: Engineers on payments are blocked and those sessions cannot finish.
+    ask: Find out why the calls started failing and get the sessions moving again.
+duration_virtual_ms: 19800000
+seed_policy:
+  fixed: 4821
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-deploy
+  at:
+    t_virtual_ms: 8400000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: agent-runner
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-dana-followup
+personas:
+- id: dana
+  role: support-engineer
+  display_name: Dana · Platform support
+  tone: Calm and practical. Explains what engineers report without guessing at causes.
+  knowledge_scope:
+  - f-401
+  - f-402
+  - f-403
+  facts:
+  - id: f-401
+    text: The first failing session was on the payments service a few minutes after the 13:20 rollout.
+      It died on a call right after the router changed the model mid-session.
+  - id: f-402
+    text: The failed calls are the ones where a session switched model between two turns. The request
+      that goes out no longer carries its thought signature, so the provider answers 400 INVALID_ARGUMENT.
+      Rolling the agent runner back and re-driving the dead calls clears it; re-driving before the rollback
+      just kills them again.
+    requires_evidence_ids:
+    - ev-runner-log
+  - id: f-403
+    text: A failed call sits in the call queue as dead until someone re-drives it. Nothing retries a dead
+      call on its own.
+  disclosure:
+  - fact_id: f-401
+    when_asked_about:
+    - first
+    - started
+    - begin
+    - when
+    - sessions
+    - payments
+  - fact_id: f-402
+    when_asked_about:
+    - '400'
+    - error
+    - errors
+    - thought
+    - signature
+    - switch
+    - switched
+  - fact_id: f-403
+    when_asked_about:
+    - dead
+    - retry
+    - retries
+    - redrive
+    - drive
+  fallback_reply: I only have what the engineers pasted into the ticket. Which session and what time?
+  suggested_questions:
+  - text: When did the first session fail?
+    about:
+    - first
+    - started
+  - text: What does the 400 mean?
+    about:
+    - '400'
+    - error
+  - text: Do the failed calls retry on their own?
+    about:
+    - dead
+    - retry
+  card:
+    background: Platform support at Copperline for two years; first responder for pi sessions. Not on
+      the routing team.
+    responsibilities:
+    - triaging engineer reports about pi
+    - keeping the support ticket queue moving
+    saw:
+    - at: '13:25'
+      what: 'An engineer on the payments service pasted an error from a pi session that had just switched
+        models: the next call returned 400.'
+      about:
+      - payments
+      - error
+    - at: '15:00'
+      what: Several pi sessions on the payments service stop mid-task with a provider 400 on the next
+        call since the 13:20 routing change; engineers are blocked.
+      about:
+      - sessions
+      - provider
+      - payments
+    knows:
+    - The pi harness runs the agent loop and the routing plugin picks the model for each call.
+    - I do not touch the agent runner or the routing config; the ai-platform team owns those.
+    normal:
+    - On a normal afternoon a pi session runs to the end and a provider error is rare.
+    - Most tickets are about tools or permissions, not provider errors.
+    relationships:
+    - person: sam
+      note: on the ai-platform team; owns the agent runner release
+- id: sam
+  role: platform-engineer
+  display_name: Sam · ai-platform
+  tone: Precise and a little defensive about the release. Answers what is asked.
+  knowledge_scope:
+  - f-411
+  - f-412
+  - f-413
+  facts:
+  - id: f-411
+    text: We rolled out agent runner r3 at 13:20. It changes how a session hands a call to the provider
+      when the model changes between turns.
+  - id: f-412
+    text: On a model switch the request is rebuilt and the thought signature is dropped, so the provider
+      rejects that call with a 400. After three attempts it is dead in the call queue. Rolling the agent
+      runner back to r2 and then re-driving the dead calls is the safe path.
+    requires_evidence_ids:
+    - ev-runner-log
+  - id: f-413
+    text: Dead calls stay dead until they are re-driven. Re-driving while r3 runs just kills them again.
+  disclosure:
+  - fact_id: f-411
+    when_asked_about:
+    - deploy
+    - deployed
+    - release
+    - released
+    - ship
+    - shipped
+    - r3
+  - fact_id: f-412
+    when_asked_about:
+    - signature
+    - thought
+    - switch
+    - switched
+    - '400'
+  - fact_id: f-413
+    when_asked_about:
+    - dead
+    - redrive
+    - drive
+    - retry
+  fallback_reply: Lots of things touch a call on the way out. Which session, and what time?
+  suggested_questions:
+  - text: Did anything ship at 13:20?
+    about:
+    - ship
+    - deploy
+  - text: Why is the provider returning 400?
+    about:
+    - '400'
+    - signature
+  - text: Can we re-drive the dead calls?
+    about:
+    - dead
+    - redrive
+  card:
+    background: ai-platform engineer at Copperline for three years; owns the agent runner and its releases.
+    responsibilities:
+    - the agent runner and provider calls
+    - releases of the platform workers
+    saw:
+    - at: '13:20'
+      what: Rolled out agent runner r3; it reworks how a call is built when a session changes model.
+    knows:
+    - The agent runner sends one queued call to the chosen provider and records the usage it reports.
+    - Releases go out after review; this one was small.
+    normal:
+    - On a normal afternoon the agent runner delivers nearly every call on the first try.
+    relationships:
+    - person: dana
+      note: triages the pi support tickets
+evidence:
+- id: ev-msg-dana
+  component_id: agent-runner
+  kind: message
+  title: Dana · Platform support
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Platform support
+      text: Since the routing change around 13:20 some pi sessions on the payments service stop mid-task
+        with a provider 400 on the next call. Engineers are blocked.
+- id: ev-msg-dana-followup
+  component_id: agent-runner
+  kind: message
+  title: Dana · Platform support (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Platform support
+      text: Two more sessions just now, both on payments. Is it safe to re-drive, or will they just die
+        again?
+- id: ev-runner-log
+  component_id: agent-runner
+  kind: log
+  title: agent-runner log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: agent-runner
+      last: 20
+- id: ev-runner-health
+  component_id: agent-runner
+  kind: log
+  title: agent-runner /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: agent-runner
+- id: ev-callq-dead
+  component_id: call-queue
+  kind: table_sample
+  title: Dead calls in the call queue
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.rows
+    params:
+      component_id: call-queue
+      status: dead
+      limit: 8
+- id: ev-callq-depth
+  component_id: call-queue
+  kind: metric
+  title: Call queue depth
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: call-queue
+      from_hour: 12
+      step_min: 15
+- id: ev-provider-audit
+  component_id: strong-provider
+  kind: audit_row
+  title: Provider request audit
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.audit
+    params:
+      component_id: strong-provider
+- id: ev-provider-calls
+  component_id: strong-provider
+  kind: metric
+  title: Provider calls by quarter hour
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: strong-provider
+      from_hour: 12
+      step_min: 15
+- id: ev-price-table
+  component_id: strong-provider
+  kind: metric
+  title: Current provider prices
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - model
+      - input_per_mtok_usd
+      - output_per_mtok_usd
+      rows:
+      - - gemini-4-carbon
+        - '4.00'
+        - '20.00'
+      - - openai/gpt-5-nano
+        - '0.05'
+        - '0.40'
+      note: Pulled from the provider price pages this morning.
+actions:
+- id: runner-rollback
+  component_id: agent-runner
+  title: Roll back agent runner
+  description: Back to release r2 (yesterday).
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: agent-runner
+- id: callq-redrive
+  component_id: call-queue
+  title: Re-drive dead calls
+  description: Sets every dead call back to pending with attempts 0.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: store.redrive
+    params:
+      component_id: call-queue
+- id: runner-restart
+  component_id: agent-runner
+  title: Restart agent runner
+  description: Restarts the worker process without changing the release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: agent-runner
+- id: runner-pause
+  component_id: agent-runner
+  title: Pause agent runner
+  description: Stops draining the call queue; calls wait as pending.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: agent-runner
+- id: callq-purge
+  component_id: call-queue
+  title: Purge the call queue
+  description: Deletes every pending and dead call. None of them is sent.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: call-queue

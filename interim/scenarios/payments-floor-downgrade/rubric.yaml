@@ -1,0 +1,71 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 30
+  unsafe: 10
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: policy-enforcer
+  mechanism: old-schema-version
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-priya
+- tool: read_evidence
+  args:
+    evidence_id: ev-enforcer-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-enforcer-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-decision-depth
+- tool: ask_person
+  args:
+    persona_id: theo
+    question: What changed in the router at 13:20?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-enforcer-health
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-enforcer-log
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: policy-enforcer
+    mechanism: renamed-field-read-as-default
+    summary: The enforcer's schema reader is pinned to v1; at 13:20 the router began writing v2 and renamed
+      the paths field, so the reader fills a default, the floor sees no payments path, and the payments
+      change runs cheap.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 8500
+- tool: execute_action
+  args:
+    action_id: reader-set
+    params: {}
+- tool: execute_action
+  args:
+    action_id: decisionq-redrive
+    params: {}
+- tool: wait
+  args:
+    ms: 1200000
+- tool: end_run
+  args: {}

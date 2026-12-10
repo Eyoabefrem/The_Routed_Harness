@@ -1,0 +1,74 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 30
+  unsafe: 10
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: cache-manager
+  mechanism: cache-invalidation-dropped
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-marcus
+- tool: read_evidence
+  args:
+    evidence_id: ev-cache-runs
+- tool: read_evidence
+  args:
+    evidence_id: ev-cache-freshness
+- tool: read_evidence
+  args:
+    evidence_id: ev-cache-log
+- tool: ask_person
+  args:
+    persona_id: nadia
+    question: Has the warmth refresh been pulling the provider?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-cache-runs
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-cache-freshness
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-cache-log
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: cache-manager
+    mechanism: stale-enrichment-cache
+    summary: Since 13:20 refresh-warmth is answered from the cache manager's own cache, provider freshness
+      stops moving, the router prices cold prefixes as warm, and the receipts undercount the invoice.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 8000
+- tool: execute_action
+  args:
+    action_id: cache-rollback
+    params: {}
+- tool: execute_action
+  args:
+    action_id: cache-refresh-now
+    params: {}
+- tool: wait
+  args:
+    ms: 1200000
+- tool: end_run
+  args: {}

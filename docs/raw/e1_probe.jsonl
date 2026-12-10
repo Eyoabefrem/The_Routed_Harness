@@ -1,0 +1,11 @@
+{"ts":"2026-12-07T22:29:03.800Z","event":"extension_loaded","switchTarget":"google/gemini-3.8-flash"}
+{"ts":"2026-12-07T22:29:03.903Z","event":"turn_start","turn":1,"turnIndex":0,"currentModel":"openrouter-capped/openai/gpt-5-nano","thinkingLevel":"medium"}
+{"ts":"2026-12-07T22:29:05.731Z","event":"after_provider_response","turn":1,"status":200}
+{"ts":"2026-12-07T22:29:11.186Z","event":"assistant_message_end","turn":1,"provider":"openrouter-capped","model":"openai/gpt-5-nano","api":"openai-completions","usage":{"input":6112,"output":423,"cacheRead":0,"cacheWrite":0,"reasoning":384,"totalTokens":6535,"cost":{"input":0.0003056,"output":0.00016920000000000002,"cacheRead":0,"cacheWrite":0,"total":0.0004748,"totalFromProvider":true}}}
+{"ts":"2026-12-07T22:29:11.242Z","event":"turn_end","turn":1,"currentModel":"openrouter-capped/openai/gpt-5-nano"}
+{"ts":"2026-12-07T22:29:11.253Z","event":"model_select","source":"set","previous":"openrouter-capped/openai/gpt-5-nano","next":"google/gemini-3.8-flash"}
+{"ts":"2026-12-07T22:29:11.265Z","event":"setModel_called_in_turn_end","target":"google/gemini-3.8-flash","ok":true}
+{"ts":"2026-12-07T22:29:11.278Z","event":"turn_start","turn":2,"turnIndex":1,"currentModel":"google/gemini-3.8-flash","thinkingLevel":"medium"}
+{"ts":"2026-12-07T22:29:11.986Z","event":"after_provider_response","turn":2,"status":400}
+{"ts":"2026-12-07T22:29:12.002Z","event":"assistant_message_end","turn":2,"provider":"google","model":"gemini-3.8-flash","api":"google-generative-ai","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}}}
+{"ts":"2026-12-07T22:29:12.015Z","event":"turn_end","turn":2,"currentModel":"google/gemini-3.8-flash"}

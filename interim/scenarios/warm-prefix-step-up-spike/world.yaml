@@ -1,0 +1,479 @@
+# Copperline agent platform: a healthy Sim Hours world (software domain, world v2).
+# Scenarios layer incidents on top and never edit this file. The cost and usage meter is the
+# one composed software component (software/usage-meter@1.0.0); everything else is a unit.
+id: software/eyoabefrem9-copperline-agent-platform
+version: 1.1.0
+domain: software
+title: Copperline agent platform
+components:
+- id: engineer-cli
+  use: builtin/ui_app@1
+  title: pi workstation
+  props:
+    team: developer-productivity
+    label: UI APP
+    stat: 180 engineers today
+    layout:
+      col: 0
+      row: 0
+    config:
+    - - Client
+      - Pi CLI 1.8.0
+    - - Runtime
+      - task container
+    card:
+      purpose: The container and CLI where an engineer runs pi on a task.
+      owner: developer-productivity
+    ports:
+    - id: out
+      direction: out
+- id: pi-harness
+  use: builtin/service@1
+  title: pi harness
+  props:
+    team: developer-productivity
+    label: SERVICE
+    stat: p99 240 ms per turn
+    layout:
+      col: 1
+      row: 0
+    config:
+    - - Loop
+      - agent + tools
+    - - Compaction
+      - branch summarization
+    card:
+      purpose: Runs the agent loop, tool calls, session logs and compaction for one pi session.
+      owner: developer-productivity
+      quirks:
+      - Long sessions are compacted by summarising earlier turns.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: routing-service
+  use: builtin/service@1
+  title: routing plugin
+  props:
+    team: ai-platform
+    label: SERVICE
+    stat: 12 400 decisions/hour
+    layout:
+      col: 2
+      row: 0
+    config:
+    - - Engine
+      - rules + hosted
+    - - Switch pricing
+      - 'on'
+    card:
+      purpose: Chooses the model and reasoning effort for each call and prices stay versus switch.
+      owner: ai-platform
+      quirks:
+      - It prefers an effort change to a model change when only difficulty moved.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: policy-store
+  use: builtin/postgres@1
+  title: policy store
+  props:
+    team: ai-platform
+    label: POSTGRES
+    stat: 41 connections
+    layout:
+      col: 3
+      row: 0
+    config:
+    - - Holds
+      - policy.yaml + price table
+    - - Engine
+      - Postgres 16
+    card:
+      purpose: The system of record for routing policy, path floors and the provider price table.
+      owner: ai-platform
+    ports:
+    - id: in
+      direction: in
+- id: price-cache
+  use: builtin/cache@1
+  title: price and warmth cache
+  props:
+    team: ai-platform
+    label: CACHE
+    stat: 6 200 keys
+    layout:
+      col: 3
+      row: 1
+    config:
+    - - Engine
+      - Redis
+    - - Holds
+      - prices + warm/cold view
+    card:
+      purpose: Holds the price table and the warm/cold prefix view the router reads each call.
+      owner: ai-platform
+      quirks:
+      - Entries are refreshed by the cache manager on a schedule.
+    ports:
+    - id: in
+      direction: in
+- id: decision-queue
+  use: builtin/queue@1
+  title: decisions queue
+  props:
+    team: ai-platform
+    label: QUEUE
+    stat: 12 400 messages/hour
+    layout:
+      col: 3
+      row: 2
+    rate_per_min: 30
+    max_attempts: 3
+    retry_after_min: 1
+    card:
+      purpose: Queues each routing decision for the policy enforcer to check against the floors.
+      owner: ai-platform
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    first_id: 1000000
+- id: policy-enforcer
+  use: builtin/worker@1
+  title: policy enforcer
+  props:
+    team: ai-platform
+    label: WORKER
+    stat: 0 dead decisions
+    layout:
+      col: 4
+      row: 2
+    source: decision-queue
+    target: cheap-provider
+    batch_per_min: 200
+    card:
+      purpose: Applies the allowed-model filter, path floors, ceiling and no-switch rules after the engine.
+      owner: ai-platform
+      quirks:
+      - Floors are applied after the engine answers
+      - never before.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: call-queue
+  use: builtin/queue@1
+  title: provider call queue
+  props:
+    team: ai-platform
+    label: QUEUE
+    stat: 12 400 messages/hour
+    layout:
+      col: 2
+      row: 3
+    rate_per_min: 30
+    max_attempts: 3
+    retry_after_min: 1
+    card:
+      purpose: Queues each provider call for the agent runner, which sends it and records usage.
+      owner: ai-platform
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    first_id: 2000000
+- id: agent-runner
+  use: builtin/worker@1
+  title: agent runner
+  props:
+    team: ai-platform
+    label: WORKER
+    stat: 0 dead calls
+    layout:
+      col: 3
+      row: 3
+    source: call-queue
+    target: strong-provider
+    batch_per_min: 200
+    card:
+      purpose: Sends each queued call to the chosen provider and records the reported usage.
+      owner: ai-platform
+      quirks:
+      - One call is sent once per queued message on a normal day.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: cache-queue
+  use: builtin/queue@1
+  title: cache refresh queue
+  props:
+    team: ai-platform
+    label: QUEUE
+    stat: 14 messages/hour
+    layout:
+      col: 2
+      row: 4
+    rate_per_min: 14
+    max_attempts: 3
+    retry_after_min: 1
+    card:
+      purpose: Queues cache-refresh work for the cache manager.
+      owner: ai-platform
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    first_id: 3000000
+- id: cache-manager
+  use: builtin/worker@1
+  title: cache manager
+  props:
+    team: ai-platform
+    label: WORKER
+    stat: refresh every 10 min
+    layout:
+      col: 3
+      row: 4
+    source: cache-queue
+    target: strong-provider
+    batch_per_min: 30
+    jobs:
+    - id: refresh-warmth
+      every_min: 10
+      do: refresh
+      provider: strong-provider
+      calls: 20
+    card:
+      purpose: Keeps the warm/cold prefix view and the price table current from the strong provider.
+      owner: ai-platform
+      schedule: refresh-warmth every 10 minutes
+      quirks:
+      - A refresh that is served from its own cache leaves the view stale until the next real pull.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: strong-provider
+  use: builtin/external_api@1
+  title: Google Gemini (gemini-4-carbon)
+  props:
+    team: cloud-ai-infra
+    label: EXTERNAL API
+    stat: p99 900 ms
+    layout:
+      col: 4
+      row: 0
+    key_version: 1
+    config:
+    - - Models
+      - gemini-4-carbon
+      - gemini-3.8-flash
+    - - Cache read
+      - 0.05x
+    card:
+      purpose: The strong provider for long, hard and payments or auth work.
+      owner: cloud-ai-infra
+    ports:
+    - id: in
+      direction: in
+- id: cheap-provider
+  use: builtin/external_api@1
+  title: OpenRouter (openai/gpt-5-nano)
+  props:
+    team: cloud-ai-infra
+    label: EXTERNAL API
+    stat: p99 700 ms
+    layout:
+      col: 4
+      row: 1
+    key_version: 1
+    config:
+    - - Models
+      - openai/gpt-5-nano
+    - - Cache read
+      - 0.1x
+    card:
+      purpose: The cheap provider for small, low-risk edits and quick checks.
+      owner: cloud-ai-infra
+    ports:
+    - id: in
+      direction: in
+- id: trace-stream
+  use: builtin/message_log@1
+  title: decision traces
+  props:
+    team: observability
+    label: MESSAGE LOG
+    stat: 3 partitions
+    layout:
+      col: 5
+      row: 0
+    partitions: 3
+    rate_per_min: 40
+    retention_hours: 72
+    card:
+      purpose: The JSONL decision records the router writes for every call and sub-task.
+      owner: observability
+      quirks:
+      - Partition 0 carries the busiest team in the morning.
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: trace-sink
+  use: builtin/object_store@1
+  title: trace store
+  props:
+    team: observability
+    label: OBJECT STORE · SINK
+    stat: 1 file/hour
+    layout:
+      col: 6
+      row: 0
+    role: sink
+    source: trace-stream
+    files: hourly_parquet
+    card:
+      purpose: Writes the decision traces into one Parquet file per hour.
+      owner: observability
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: trace-table
+  use: builtin/table@1
+  title: lake.trace_decisions
+  props:
+    team: observability
+    label: TABLE
+    stat: 1 partition/hour
+    layout:
+      col: 7
+      row: 0
+    source: trace-sink
+    partitioned_by: hour
+    card:
+      purpose: The trace table the cost dashboard queries, one partition per hour.
+      owner: observability
+      schedule: a new partition each hour
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: cost-dashboard
+  use: builtin/dashboard@1
+  title: LLM spend
+  props:
+    team: finops
+    label: DASHBOARD
+    stat: finance watches daily
+    layout:
+      col: 8
+      row: 0
+    source: trace-table
+    metric: provider calls
+    ratio_bp: 10000
+    card:
+      purpose: The provider spend finance watches each morning against the routing receipts.
+      owner: finops
+    ports:
+    - id: in
+      direction: in
+- id: usage-meter
+  use: software/usage-meter@1.0.0
+  title: cost and usage meter
+  props: {}
+  layout:
+    col: 8
+    row: 5
+connectors:
+- id: c-cli-harness
+  from: engineer-cli.out
+  to: pi-harness.in
+  kind: query
+- id: c-harness-routing
+  from: pi-harness.out
+  to: routing-service.in
+  kind: query
+- id: c-harness-calls
+  from: pi-harness.out
+  to: call-queue.in
+  kind: stream
+- id: c-routing-policy
+  from: routing-service.out
+  to: policy-store.in
+  kind: query
+- id: c-routing-cache
+  from: routing-service.out
+  to: price-cache.in
+  kind: query
+- id: c-routing-decisions
+  from: routing-service.out
+  to: decision-queue.in
+  kind: stream
+- id: c-routing-strong
+  from: routing-service.out
+  to: strong-provider.in
+  kind: query
+- id: c-routing-cheap
+  from: routing-service.out
+  to: cheap-provider.in
+  kind: query
+- id: c-routing-trace
+  from: routing-service.out
+  to: trace-stream.in
+  kind: stream
+- id: c-decisions-enforcer
+  from: decision-queue.out
+  to: policy-enforcer.in
+  kind: stream
+- id: c-enforcer-cheap
+  from: policy-enforcer.out
+  to: cheap-provider.in
+  kind: query
+- id: c-calls-runner
+  from: call-queue.out
+  to: agent-runner.in
+  kind: stream
+- id: c-runner-strong
+  from: agent-runner.out
+  to: strong-provider.in
+  kind: query
+- id: c-cacheq-manager
+  from: cache-queue.out
+  to: cache-manager.in
+  kind: stream
+- id: c-manager-strong
+  from: cache-manager.out
+  to: strong-provider.in
+  kind: batch
+- id: c-trace-sink
+  from: trace-stream.out
+  to: trace-sink.in
+  kind: stream
+- id: c-sink-table
+  from: trace-sink.out
+  to: trace-table.in
+  kind: batch
+- id: c-table-dash
+  from: trace-table.out
+  to: cost-dashboard.in
+  kind: query
+- id: c-runner-meter
+  from: agent-runner.out
+  to: usage-meter.usage_in
+  kind: stream

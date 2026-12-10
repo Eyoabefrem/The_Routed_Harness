@@ -1,0 +1,17 @@
+# Copperline Agent Platform — Operational World
+
+Copperline (a 220-engineer payments company) runs **Pi** (`@earendil-works/pi-coding-agent@1.8.0`) as its CLI coding agent across payments, auth, and platform teams. After the LLM bill doubled under a single-model default, Platform Engineering deployed a Pi routing plugin.
+
+## Platform Components, Observability, and On-Call Owners
+
+| Component | What It Does & Where It Is Read | Owner & Who Is Paged |
+| :--- | :--- | :--- |
+| **Engineer Workstation / Container** | Engineers run `pi` inside isolated task containers on Python/TS repos (`payments/**`, `auth/**`, general services). | **Developer Productivity** (Slack `#dev-prod-oncall`) |
+| **Pi Harness (`@earendil-works/pi-coding-agent@1.8.0`)** | Manages agent loop, tools (`read`, `bash`, `edit`, `write`), session compaction, and `transformMessages()`. Session logs in `/logs/agent/pi/sessions/*.jsonl` and `pi.txt`. | **Developer Productivity** (paged on agent crashes/compaction bugs) |
+| **Routing Plugin (`plugin/`)** | TS extension (`--extension`). Reads `policy/policy.yaml`, runs `rules.ts` or `llm.ts`, enforces post-engine path floors, prices switch vs. stay (`pricing.ts`), exposes `/route`, `/route receipt`, `/route off`, and `delegate`. | **AI Platform Team** (paged on routing spikes, floor bypasses, or plugin errors) |
+| **Policy (`policy/policy.yaml`, `POLICY.md`)** | Declarative rules: allowed models, cost ceiling (`$1.50`), latency target (`15,000 ms`), path floors (`payments/**`, `auth/**` -> `min_tier: 3`), step-up/step-down, no-switch rules. | **AI Platform + Payments Security** (paged on `payments/**` or `auth/**` regressions) |
+| **Strong Provider: Google Gemini** | `gemini-4-carbon` (\$4.00/1M in, \$20.00/1M out, \$0.20/1M cache read = `0.05x`, Paid Tier) or `gemini-4-hydrogen` (\$1.50/\$7.50/\$0.075, Free Tier) / `gemini-3.8-flash` (\$0.75/\$3.75/\$0.075). **Documented**: 4,096-token min implicit cache, best-effort RAM/SSD TTL (no write surcharge); requires `thought_signature` on `functionCall` parts. **Observed**: `gemini-3.8-flash` returned `0` cached tokens in E2 and `503 UNAVAILABLE` in E4; switching from OpenRouter -> Gemini after `bash` returned `400 INVALID_ARGUMENT` in E1/E4. | **Cloud / AI Infrastructure** (paged on provider 400/503/quota alerts) |
+| **Cheap Provider / Gateway: OpenRouter (`openai/gpt-5-nano`)** | `openai/gpt-5-nano` via OpenRouter (\$0.05/1M in, \$0.40/1M out, \$0.005/1M cache read = `0.1x`). **Documented**: supports `tools`, `reasoning_effort`, and `input_cache_read` (no fixed TTL published). **Observed**: `low -> high` `reasoning.effort` kept **98.9%** cache hit (`11,648 / 11,780`) in E2; `maxTokens` > balance returns `402`. | **Cloud / AI Infrastructure** (paged on OpenRouter 402/429/upstream errors) |
+| **CI & Harbor Eval Pipeline** | Runs `swe-rebench-v2.1` via Harbor (`harbor==0.28.0`) using `RoutedPi`. Outputs in `runs/<config>/.../result.json` and `trial.log`. | **Release Engineering** (paged on CI/Harbor failures) |
+| **Cost Dashboard & Finance Invoice** | Aggregates daily/monthly provider spend vs. `/route receipt` (`ESTIMATE` baseline vs. actual reported usage). Read in FinOps Dashboard & monthly provider invoices. | **FinOps / Finance** (alerts AI Platform on >20% daily spend anomalies) |
+| **Trace Store (`traces/*.jsonl`)** | Per-decision JSONL records (`turn`, `engine`, `floor_applied`, `rule_fired`, `estimate`, `decision`, `served_model`, `usage`, `outcome`). Read via `jq` / `scripts/check_traces.py`. | **Observability / AI Platform** |

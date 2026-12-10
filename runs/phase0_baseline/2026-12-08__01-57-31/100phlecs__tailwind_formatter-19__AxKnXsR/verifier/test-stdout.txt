@@ -1,0 +1,74 @@
+TEST_PATCH_APPLY_FAILED
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    assert second_pass == expected?
+  end?
+?
+  defp assert_formatter_raise(input, dot_formatter_opts \\ []) do?
+    assert_raise ArgumentError, fn ->?
+      TailwindFormatter.format(input, dot_formatter_opts)?
+    end?
+  end?
+?
+  test "works" do?
+    input = """?
+    <div class="text-sm potato sm:lowercase uppercase"></div>?
+
+error: patch failed: test/tailwind_formatter_test.exs:12
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    assert second_pass == expected?
+  end?
+?
+  defp assert_formatter_raise(input, dot_formatter_opts \\ []) do?
+    assert_raise ArgumentError, fn ->?
+      TailwindFormatter.format(input, dot_formatter_opts)?
+    end?
+  end?
+?
+  test "works" do?
+    input = """?
+    <div class="text-sm potato sm:lowercase uppercase"></div>?
+
+error: patch failed: test/tailwind_formatter_test.exs:12
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    assert second_pass == expected?
+  end?
+?
+  defp assert_formatter_raise(input, dot_formatter_opts \\ []) do?
+    assert_raise ArgumentError, fn ->?
+      TailwindFormatter.format(input, dot_formatter_opts)?
+    end?
+  end?
+?
+  test "works" do?
+    input = """?
+    <div class="text-sm potato sm:lowercase uppercase"></div>?
+
+error: patch failed: test/tailwind_formatter_test.exs:12
+error: while searching for:
+    assert_formatter_output(input, expected)?
+  end?
+?
+  describe "aborts on bad input" do?
+    test "missing final quote" do?
+      input = ~S"""?
+
+error: patch failed: test/tailwind_formatter_test.exs:300
+error: while searching for:
+        href="#"></a>?
+      """?
+?
+      assert_formatter_raise(input)?
+    end?
+?
+    test "missing number tag inline elixir" do?
+
+error: patch failed: test/tailwind_formatter_test.exs:340
+Applying patch test/tailwind_formatter_test.exs with 3 rejects...
+Rejected hunk #1.
+Rejected hunk #2.
+Rejected hunk #3.

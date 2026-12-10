@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 800, in _run_agent_phase
+    await wait_for_real_time(
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "C:\Users\Eyoab\Desktop\work documentations\10 academy\week 1\The_Routed_Harness\scripts\harbor_pi_routed.py", line 88, in run
+    await super().run(instruction, environment, context)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 202, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\pi.py", line 558, in run
+    await self.exec_as_agent(
+  File "C:\Users\Eyoab\Desktop\work documentations\10 academy\week 1\The_Routed_Harness\scripts\harbor_pi_routed.py", line 52, in exec_as_agent
+    return await super().exec_as_agent(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): unset XDG_CONFIG_HOME; pi_instruction_8833115956cf417f8e972c3030c89302="$PI_INSTRUCTION_8833115956CF417F8E972C3030C89302"; unset PI_INSTRUCTION_8833115956CF417F8E972C3030C89302; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_8833115956cf417f8e972c3030c89302" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider gemini --model gemini-3.8-flash --extension /tmp/harbor-routed-ext/phase0_probe.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+stdout: Error: Unknown provider "gemini". Use --list-models to see available providers/models.
+
+stderr: None

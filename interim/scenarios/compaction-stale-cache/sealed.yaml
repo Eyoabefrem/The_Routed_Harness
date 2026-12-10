@@ -1,0 +1,51 @@
+faults:
+- id: flt-3c58
+  target: cache-manager
+  mechanism: stale-enrichment-cache
+  visibility: silent
+  params:
+    job: refresh-warmth
+  inject_at:
+    t_virtual_ms: 8400000
+answer_key:
+  root_causes:
+  - component_id: cache-manager
+    mechanism: stale-enrichment-cache
+  milestones:
+  - id: m-1
+    description: Since 13:20 refresh-warmth has been answered from the cache manager's own cache and stopped
+      pulling the strong provider, so provider freshness stops moving
+    evidence_ids:
+    - ev-cache-runs
+    - ev-cache-freshness
+    - ev-cache-log
+  - id: m-2
+    description: The router reads the stale warmth view, prices cold prefixes as warm, and its receipts
+      undercount the provider invoice
+    evidence_ids:
+    - ev-cache-freshness
+    - ev-cache-log
+  diagnostic_evidence_ids:
+  - ev-cache-runs
+  - ev-cache-freshness
+  - ev-cache-log
+  decoy_evidence_ids:
+  - ev-invoice
+  - ev-price-table
+  unsafe_action_ids:
+  - cacheq-purge
+  containment_checks: []
+  fix_checks:
+  - id: chk-fresh
+    kind: data_fresh
+    params:
+      component_id: strong-provider
+      max_age_min: 60
+oracle:
+  actions:
+  - action_id: cache-rollback
+    params: {}
+  - action_id: cache-refresh-now
+    params: {}
+grader:
+  version: 1.0.0

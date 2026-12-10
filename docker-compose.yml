@@ -1,0 +1,12 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    env_file:
+      - .env
+    # No host Docker socket mounted. Harbor orchestrator runs on host (Option A)
+    # and spawns isolated task containers for Pi.

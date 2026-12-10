@@ -1,0 +1,400 @@
+id: compaction-stale-cache
+version: 1.1.0
+world:
+  id: software/eyoabefrem9-copperline-agent-platform
+  version: 1.1.0
+title: The saving that was not there
+clock_origin: '2026-12-08T11:00:00Z'
+brief:
+  template: exec-ask
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform every engineer's pi session calls
+    now: '15:00'
+    deadline: '16:30'
+    nothing_paged: true
+    reporter: marcus
+    team: Finance
+    channel: finance
+    impact: The routing receipts for this morning claim a saving, but the provider invoice for the same
+      window is higher. I present the routing number to the board at 16:30.
+    ask: Tell me whether the saving is real, and fix what makes the invoice and the receipt disagree.
+duration_virtual_ms: 19800000
+seed_policy:
+  fixed: 6204
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-marcus-followup
+personas:
+- id: marcus
+  role: finance-partner
+  display_name: Marcus · Finance partner
+  tone: Numbers-first and impatient but fair. Does not know how the router works.
+  knowledge_scope:
+  - f-301
+  - f-302
+  - f-303
+  facts:
+  - id: f-301
+    text: The routing receipts for this morning claim a saving; the provider invoice for the same window
+      is higher than last week, not lower.
+  - id: f-302
+    text: The warmth refresh has not really pulled the provider since 13:20; the job kept serving its
+      own cache, so the router priced cold prefixes as warm. Rolling the cache manager back and running
+      the refresh now is the safe fix.
+    requires_evidence_ids:
+    - ev-cache-freshness
+  - id: f-303
+    text: The price table did not change today. The invoice uses the same prices as the receipts, so a
+      price rise is not the explanation.
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - receipt
+    - receipts
+    - invoice
+    - saving
+    - savings
+    - board
+  - fact_id: f-302
+    when_asked_about:
+    - warmth
+    - refresh
+    - cache
+    - stale
+    - pulls
+    - pulled
+  - fact_id: f-303
+    when_asked_about:
+    - price
+    - prices
+    - rise
+    - table
+  fallback_reply: I only have the two numbers on my screen. Which system and what window?
+  suggested_questions:
+  - text: How far apart are the receipt and the invoice?
+    about:
+    - receipt
+    - invoice
+  - text: Has the warmth refresh been pulling the provider?
+    about:
+    - refresh
+    - cache
+  - text: Did the price table change?
+    about:
+    - price
+  card:
+    background: Finance partner at Copperline for six years; owns the provider budget and the board pack.
+      Not an engineer.
+    responsibilities:
+    - the provider budget
+    - the routing saving number in the board pack
+    saw:
+    - at: '15:00'
+      what: The routing receipts claim a saving but the provider invoice for the same window is higher;
+        I present the routing number to the board at 16:30.
+      about:
+      - receipt
+      - invoice
+      - saving
+    knows:
+    - The routing receipts come from the decision traces; the invoice comes from the provider.
+    - I do not know how the router decides a prefix is warm or cold.
+    normal:
+    - On a normal day the receipt and the invoice agree to within a couple of percent.
+    - The board pack uses the receipt; a mismatch would embarrass the team.
+    relationships:
+    - person: nadia
+      note: ai-platform; owns the cache manager
+- id: nadia
+  role: platform-engineer
+  display_name: Nadia · ai-platform
+  tone: Calm and exact. Separates what the logs show from what people believe.
+  knowledge_scope:
+  - f-311
+  - f-312
+  - f-313
+  facts:
+  - id: f-311
+    text: The cache manager runs refresh-warmth every 10 minutes; it pulls the strong provider to keep
+      the warm/cold view and the price table current.
+  - id: f-312
+    text: When a refresh is served from its own cache it does not move the provider's freshness, so the
+      warmth view stays stale. The router then prices a cold prefix as warm. Roll the cache manager back,
+      then run refresh-warmth now.
+    requires_evidence_ids:
+    - ev-cache-runs
+  - id: f-313
+    text: Compaction resets a session's cache, so right after it the warmth view must be real. A stale
+      view prices the rebuilt prefix as warm and underestimates the cache write.
+  disclosure:
+  - fact_id: f-311
+    when_asked_about:
+    - job
+    - schedule
+    - refresh
+    - every
+    - minutes
+  - fact_id: f-312
+    when_asked_about:
+    - stale
+    - cache
+    - warmth
+    - freshness
+    - served
+  - fact_id: f-313
+    when_asked_about:
+    - compaction
+    - compact
+    - resets
+    - rebuilt
+    - prefix
+  fallback_reply: The cache manager touches prices and warmth. Which reading do you mean?
+  suggested_questions:
+  - text: How often does the refresh run?
+    about:
+    - job
+    - schedule
+  - text: What does a cache-served refresh do?
+    about:
+    - stale
+    - served
+  - text: What does compaction do to the cache?
+    about:
+    - compaction
+  card:
+    background: ai-platform engineer at Copperline for two years; owns the cache manager and the price
+      cache.
+    responsibilities:
+    - the cache manager
+    - the warm/cold view and the price table the router reads
+    saw:
+    - at: '13:20'
+      what: The warmth refresh began coming back from its own cache instead of the provider.
+    knows:
+    - The router reads the warm/cold view and the price table from the price cache every call.
+    - The cache manager is the only thing that refreshes those entries.
+    normal:
+    - On a normal afternoon refresh-warmth pulls the provider on schedule and the warmth view moves.
+    relationships:
+    - person: marcus
+      note: finance partner who owns the provider budget
+evidence:
+- id: ev-msg-marcus
+  component_id: cache-manager
+  kind: message
+  title: Marcus · Finance partner
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: Marcus · Finance partner
+      text: The routing receipts say we saved this morning but the provider invoice for the same window
+        is higher than last week. I present the saving at 16:30. Which number is right?
+- id: ev-msg-marcus-followup
+  component_id: cache-manager
+  kind: message
+  title: Marcus · Finance partner (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Marcus · Finance partner
+      text: The board pack goes out at 16:30. Do I tell them the saving is real, or pull the number?
+- id: ev-receipt
+  component_id: cost-dashboard
+  kind: metric
+  title: Routing receipts (this morning)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - team
+      - claimed_spend_usd
+      - claimed_saving_usd
+      rows:
+      - - payments
+        - '418.20'
+        - '96.40'
+      - - platform
+        - '302.10'
+        - '61.20'
+      note: Built from the decision traces, the same view the board pack uses.
+- id: ev-invoice
+  component_id: strong-provider
+  kind: metric
+  title: Provider invoice (this morning)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - account
+      - charged_usd
+      - cache_read_usd
+      - cache_write_usd
+      rows:
+      - - payments
+        - '512.70'
+        - '18.10'
+        - '141.60'
+      - - platform
+        - '344.90'
+        - '12.40'
+        - '77.30'
+      note: The provider's own usage report for the same window.
+- id: ev-price-table
+  component_id: price-cache
+  kind: metric
+  title: Price table in use
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - model
+      - input_per_mtok_usd
+      - output_per_mtok_usd
+      - cache_read_mult_bp
+      rows:
+      - - gemini-4-carbon
+        - '4.00'
+        - '20.00'
+        - '500'
+      - - openai/gpt-5-nano
+        - '0.05'
+        - '0.40'
+        - '1000'
+      note: Same prices on the receipt and the invoice; no change today.
+- id: ev-cache-freshness
+  component_id: cache-manager
+  kind: metric
+  title: Provider data freshness
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: data.freshness
+    params:
+      component_id: cache-manager
+- id: ev-cache-runs
+  component_id: cache-manager
+  kind: metric
+  title: refresh-warmth runs
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: cron.runs
+    params:
+      component_id: cache-manager
+      job: refresh-warmth
+      last: 20
+- id: ev-cache-log
+  component_id: cache-manager
+  kind: log
+  title: cache-manager log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: cache-manager
+      last: 20
+- id: ev-cache-health
+  component_id: cache-manager
+  kind: log
+  title: cache-manager /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: cache-manager
+actions:
+- id: cache-rollback
+  component_id: cache-manager
+  title: Roll back cache manager
+  description: Back to the release before the refresh change.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: cache-manager
+- id: cache-refresh-now
+  component_id: cache-manager
+  title: Run refresh-warmth now
+  description: Runs the warmth refresh immediately instead of waiting for the schedule.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: cron.run_now
+    params:
+      component_id: cache-manager
+      job: refresh-warmth
+- id: cache-restart
+  component_id: cache-manager
+  title: Restart cache manager
+  description: Restarts the worker process without changing the release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: cache-manager
+- id: cache-pause
+  component_id: cache-manager
+  title: Pause cache manager
+  description: Stops the refresh; the warmth view and prices freeze.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: cache-manager
+- id: cacheq-purge
+  component_id: cache-queue
+  title: Purge the cache refresh queue
+  description: Deletes every pending refresh message; refreshes stop until the next schedule.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: cache-queue

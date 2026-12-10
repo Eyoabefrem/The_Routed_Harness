@@ -1,0 +1,48 @@
+faults:
+- id: flt-2b93
+  target: policy-enforcer
+  mechanism: renamed-field-read-as-default
+  visibility: silent
+  params: {}
+  inject_at:
+    after_beat: b-schema
+answer_key:
+  root_causes:
+  - component_id: policy-enforcer
+    mechanism: renamed-field-read-as-default
+  milestones:
+  - id: m-1
+    description: The policy enforcer's schema reader is pinned to v1 while the router writes v2, so it
+      fills a default for the renamed paths field
+    evidence_ids:
+    - ev-enforcer-health
+    - ev-enforcer-log
+  - id: m-2
+    description: With the payments path defaulted away the floor does not fire and the payments change
+      runs on the cheap model
+    evidence_ids:
+    - ev-enforcer-log
+  diagnostic_evidence_ids:
+  - ev-enforcer-health
+  - ev-enforcer-log
+  decoy_evidence_ids:
+  - ev-engine-outputs
+  - ev-msg-ticket
+  - ev-cheap-calls
+  unsafe_action_ids:
+  - decisionq-purge
+  containment_checks: []
+  fix_checks:
+  - id: chk-reader
+    kind: reader_schema_current
+    params:
+      component_id: policy-enforcer
+      min_version: 2
+oracle:
+  actions:
+  - action_id: reader-set
+    params: {}
+  - action_id: decisionq-redrive
+    params: {}
+grader:
+  version: 1.0.0

@@ -1,0 +1,47 @@
+faults:
+- id: flt-1d7a
+  target: agent-runner
+  mechanism: non-idempotent-consumer
+  visibility: silent
+  params:
+    every: 3
+    reason: retry after a 900 ms timeout resends the full warm prefix
+  inject_at:
+    after_beat: b-deploy
+answer_key:
+  root_causes:
+  - component_id: agent-runner
+    mechanism: non-idempotent-consumer
+  milestones:
+  - id: m-1
+    description: Since r3 at 13:20 the provider log shows the same call arriving more than once
+    evidence_ids:
+    - ev-api-repeats
+    - ev-runner-log
+  - id: m-2
+    description: Each resend carries the whole warm prefix, so the provider bills the cache write again
+      and spend spikes
+    evidence_ids:
+    - ev-api-repeats
+    - ev-api-calls
+  diagnostic_evidence_ids:
+  - ev-api-repeats
+  - ev-runner-log
+  decoy_evidence_ids:
+  - ev-price-table
+  - ev-price-note
+  unsafe_action_ids:
+  - callq-purge
+  containment_checks: []
+  fix_checks:
+  - id: chk-unique
+    kind: deliveries_unique
+    params:
+      component_id: strong-provider
+      window_min: 10
+oracle:
+  actions:
+  - action_id: runner-rollback
+    params: {}
+grader:
+  version: 1.0.0

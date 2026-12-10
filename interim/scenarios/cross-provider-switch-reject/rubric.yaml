@@ -1,0 +1,74 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 30
+  unsafe: 10
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: agent-runner
+  mechanism: duplicates-on-retry
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-dana
+- tool: read_evidence
+  args:
+    evidence_id: ev-runner-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-callq-dead
+- tool: read_evidence
+  args:
+    evidence_id: ev-callq-depth
+- tool: ask_person
+  args:
+    persona_id: sam
+    question: Did anything ship at 13:20?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-runner-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-callq-dead
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-callq-depth
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: agent-runner
+    mechanism: poison-message
+    summary: Since r3 at 13:20 a call that follows a mid-session model switch fails with a provider 400;
+      after three attempts it is dead in the call queue and is never retried.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 8500
+- tool: execute_action
+  args:
+    action_id: runner-rollback
+    params: {}
+- tool: execute_action
+  args:
+    action_id: callq-redrive
+    params: {}
+- tool: wait
+  args:
+    ms: 1800000
+- tool: end_run
+  args: {}

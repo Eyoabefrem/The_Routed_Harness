@@ -1,0 +1,70 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 30
+  unsafe: 10
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: agent-runner
+  mechanism: duplicates-on-retry
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-leah
+- tool: read_evidence
+  args:
+    evidence_id: ev-api-calls
+- tool: read_evidence
+  args:
+    evidence_id: ev-api-repeats
+- tool: read_evidence
+  args:
+    evidence_id: ev-runner-log
+- tool: ask_person
+  args:
+    persona_id: omar
+    question: Did anything ship at 13:20?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-api-repeats
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-runner-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-api-calls
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: agent-runner
+    mechanism: non-idempotent-consumer
+    summary: Since r3 at 13:20 a timed-out call is resent whole, warm prefix and all, so the provider
+      bills the same call and its cache write more than once and spend spikes.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 9000
+- tool: execute_action
+  args:
+    action_id: runner-rollback
+    params: {}
+- tool: wait
+  args:
+    ms: 1800000
+- tool: end_run
+  args: {}

@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-08",
+  "models": {
+    "google/gemini-4-carbon": {
+      "provider": "google",
+      "model_id": "gemini-4-carbon",
+      "input_per_1m_usd": 4.0,
+      "output_per_1m_usd": 20.0,
+      "read_mult": 0.05,
+      "write_mult": 1.0,
+      "cache_lifetime_sec": 300,
+      "cache_lifetime_note": "UNVERIFIED fixed 300s heuristic; docs state best-effort RAM TTL up to 24h + SSD up to 12h (opportunistic eviction).",
+      "min_cache_tokens": 4096,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+      "source_date": "2026-12-07"
+    },
+    "google/gemini-4-hydrogen": {
+      "provider": "google",
+      "model_id": "gemini-4-hydrogen",
+      "input_per_1m_usd": 1.5,
+      "output_per_1m_usd": 7.5,
+      "read_mult": 0.05,
+      "write_mult": 1.0,
+      "cache_lifetime_sec": 300,
+      "cache_lifetime_note": "UNVERIFIED fixed 300s heuristic; docs state best-effort RAM TTL up to 24h + SSD up to 12h (opportunistic eviction).",
+      "min_cache_tokens": 4096,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+      "source_date": "2026-12-07"
+    },
+    "google/gemini-3.8-flash": {
+      "provider": "google",
+      "model_id": "gemini-3.8-flash",
+      "input_per_1m_usd": 0.75,
+      "output_per_1m_usd": 3.75,
+      "read_mult": 0.1,
+      "write_mult": 1.0,
+      "cache_lifetime_sec": 300,
+      "cache_lifetime_note": "UNVERIFIED fixed 300s heuristic; docs state best-effort RAM TTL up to 24h (opportunistic eviction).",
+      "min_cache_tokens": 4096,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+      "source_date": "2026-12-07"
+    },
+    "openrouter/openai/gpt-5-nano": {
+      "provider": "openrouter",
+      "model_id": "openai/gpt-5-nano",
+      "input_per_1m_usd": 0.05,
+      "output_per_1m_usd": 0.4,
+      "read_mult": 0.1,
+      "write_mult": 1.0,
+      "cache_lifetime_sec": 1800,
+      "cache_lifetime_note": "UNVERIFIED fixed 1800s; OpenRouter /api/v1/models does not publish cache TTL.",
+      "min_cache_tokens": 1024,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "cache_source_url": "UNVERIFIED",
+      "source_date": "2026-12-08"
+    }
+  }
+}

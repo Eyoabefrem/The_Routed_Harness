@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+opencode.json
+.vscode/
+simhours-world-author/
+simhours-scenario-author/
+SIMHOURS_AUTHORING_PROMPT.md
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+docs/raw/*.log

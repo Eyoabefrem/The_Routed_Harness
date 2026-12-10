@@ -1,0 +1,43 @@
+version: "1.0.0"
+
+# Allowed model pool (2-tier: Strong = Google Gemini, Cheap = OpenRouter)
+models:
+  strong:
+    id: "google/gemini-4-hydrogen"
+    tier: 3
+  cheap:
+    id: "openrouter/openai/gpt-5-nano"
+    tier: 1
+
+# Per-task and per-call guardrails
+cost_ceiling_per_task_usd: 1.50
+latency_target_ms_per_call: 15000
+
+# Floors applied deterministically LAST (never lowered by task text or other rules)
+floors:
+  - paths: ["payments/**", "auth/**"]
+    min_tier: 3
+
+# Step-up thresholds read directly by RulesEngine (any one raises tier to Strong)
+step_up:
+  failed_command_streak: 2
+  failing_tests_after_edit: true
+  same_region_edits: 3
+  turns_without_progress: 4
+  initial_prompt_chars_for_strong: 2000
+
+# Step-down threshold read by RulesEngine & gated by pricing in applyPolicy
+step_down:
+  clean_turns_with_passing_tests: 5
+  only_if: "switch_priced_beneficial_or_cache_cold"
+
+# No-switch guards read directly by applyPolicy
+no_switch:
+  router_disabled: true
+  cross_provider_after_tool_calls: true
+  warm_short_horizon:
+    min_prefix_tokens: 4096
+    max_remaining_calls: 4
+
+# Below this confidence, applyPolicy ignores the engine suggestion and keeps current tier
+engine_confidence_min: 0.6

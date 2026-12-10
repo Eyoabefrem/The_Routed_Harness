@@ -1,0 +1,397 @@
+id: warm-prefix-step-up-spike
+version: 1.1.0
+world:
+  id: software/eyoabefrem9-copperline-agent-platform
+  version: 1.1.0
+title: The prefix that got billed twice
+clock_origin: '2026-12-08T11:00:00Z'
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: the Copperline agent platform every engineer's pi session calls
+    now: '15:00'
+    alert: Provider spend for the payments-sessions team is 4.1x its 14-day median and has been climbing
+      since 13:20.
+    threshold: page when a team's provider spend is more than 2x its median for 30 minutes
+    channel: cost-monitoring
+    when: '15:00'
+    impact: Routing was meant to cut spend; instead this team's bill is climbing while its task volume
+      is flat.
+    ask: Find out what is driving the spend spike and stop it.
+duration_virtual_ms: 19800000
+seed_policy:
+  fixed: 9111
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-deploy
+  at:
+    t_virtual_ms: 8400000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: agent-runner
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-leah-followup
+personas:
+- id: leah
+  role: sre
+  display_name: Leah · SRE on call
+  tone: Tired but sharp. Gives numbers first and opinions second.
+  knowledge_scope:
+  - f-101
+  - f-102
+  - f-103
+  facts:
+  - id: f-101
+    text: The spend alert for payments-sessions fired at 15:00. It is about four times the usual for that
+      team, and their task volume has not moved.
+  - id: f-102
+    text: The provider log shows the same call arriving more than once, and the agent-runner log shows
+      a retry after a timeout that resends the whole request. Rolling the agent runner back stops it;
+      the retries are what is being billed.
+    requires_evidence_ids:
+    - ev-runner-log
+  - id: f-103
+    text: Both the dashboard and the invoice count provider calls. A call sent twice is billed twice,
+      including the cache write.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - alert
+    - spend
+    - spike
+    - how
+    - much
+    - bill
+  - fact_id: f-102
+    when_asked_about:
+    - retry
+    - retries
+    - timeout
+    - duplicate
+    - twice
+    - resend
+  - fact_id: f-103
+    when_asked_about:
+    - billed
+    - invoice
+    - dashboard
+    - cache
+  fallback_reply: I watch the spend dashboards and the alerts. Which team and what window?
+  suggested_questions:
+  - text: How much is the spike?
+    about:
+    - spend
+    - spike
+  - text: Are calls being retried?
+    about:
+    - retry
+    - duplicate
+  - text: Do the dashboard and invoice agree?
+    about:
+    - dashboard
+    - invoice
+  card:
+    background: SRE at Copperline for four years; owns the cost alerts and the on-call rotation. Not on
+      the ai-platform team.
+    responsibilities:
+    - watching provider spend and alerts
+    - keeping the on-call runbook current
+    saw:
+    - at: '15:00'
+      what: 'The provider spend alert for the payments-sessions team fired: 4.1x median and climbing since
+        13:20, with task volume flat.'
+      about:
+      - spend
+      - alert
+    knows:
+    - The routing plugin picks the model for each call; the agent runner sends the call and records usage.
+    - I do not change routing config or releases; ai-platform owns both.
+    normal:
+    - On a normal afternoon the payments team's provider spend is flat and under its budget.
+    - Spend alerts are rare and usually mean a runaway session, not a bill from one team.
+    relationships:
+    - person: omar
+      note: ai-platform; owns the agent runner release
+- id: omar
+  role: platform-engineer
+  display_name: Omar · ai-platform
+  tone: Careful and precise. Corrects a wrong assumption rather than arguing.
+  knowledge_scope:
+  - f-111
+  - f-112
+  - f-113
+  facts:
+  - id: f-111
+    text: We shipped agent runner r3 at 13:20. It changed the retry path for a call that times out.
+  - id: f-112
+    text: On a timeout r3 resends the full request, prefix and all, instead of checking whether the first
+      call already landed. The provider bills every resend, and the resend carries the warm prefix so
+      the cache write is billed again. Rolling back to r2 is safe.
+    requires_evidence_ids:
+    - ev-api-repeats
+  - id: f-113
+    text: The strong model's list price has not changed today, and the commitment discount is unchanged.
+  disclosure:
+  - fact_id: f-111
+    when_asked_about:
+    - deploy
+    - deployed
+    - release
+    - released
+    - ship
+    - shipped
+    - r3
+  - fact_id: f-112
+    when_asked_about:
+    - timeout
+    - retry
+    - resend
+    - duplicate
+    - twice
+    - prefix
+  - fact_id: f-113
+    when_asked_about:
+    - price
+    - prices
+    - pricing
+    - rise
+    - discount
+  fallback_reply: A call touches several moving parts. Which team and what time?
+  suggested_questions:
+  - text: Did anything ship at 13:20?
+    about:
+    - ship
+    - deploy
+  - text: What does the retry do with the prefix?
+    about:
+    - retry
+    - prefix
+  - text: Did the prices change?
+    about:
+    - price
+  card:
+    background: ai-platform engineer at Copperline for three years; owns the agent runner and its releases.
+    responsibilities:
+    - the agent runner
+    - provider calls and usage records
+    - platform worker releases
+    saw:
+    - at: '13:20'
+      what: Rolled out agent runner r3; it changes what happens when a provider call times out.
+    knows:
+    - The agent runner sends one queued call to the chosen provider and records the usage the provider
+      reports.
+    - Releases go out after review; this one was small.
+    normal:
+    - On a normal afternoon the agent runner gets a provider answer on the first try; timeouts are rare.
+    relationships:
+    - person: leah
+      note: SRE who watches the cost alerts
+evidence:
+- id: ev-alert
+  component_id: cost-dashboard
+  kind: message
+  title: '#cost-monitoring'
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: '#cost-monitoring'
+      text: ALERT payments-sessions provider spend 4.1x median, climbing since 13:20. Task volume flat.
+        Paged SRE.
+- id: ev-msg-leah
+  component_id: cost-dashboard
+  kind: message
+  title: Leah · SRE on call
+  available_from:
+    t_virtual_ms: 14400000
+  generator:
+    name: message.text
+    params:
+      sender: Leah · SRE on call
+      text: Payments-sessions is at four times its usual provider spend with the same task volume. I can
+        see it in the dashboard and the invoice. What is doing it?
+- id: ev-msg-leah-followup
+  component_id: cost-dashboard
+  kind: message
+  title: Leah · SRE on call (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Leah · SRE on call
+      text: It is still climbing. Do I need to pause the team or can you stop it at the source?
+- id: ev-dashboard
+  component_id: cost-dashboard
+  kind: dashboard
+  title: Provider spend by hour
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: dashboard.metric_by_hour
+    params:
+      component_id: cost-dashboard
+      from_hour: 11
+      to_hour: 16
+- id: ev-api-calls
+  component_id: strong-provider
+  kind: metric
+  title: Provider calls by quarter hour
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: strong-provider
+      from_hour: 12
+      step_min: 15
+- id: ev-api-repeats
+  component_id: strong-provider
+  kind: metric
+  title: Repeated calls to the provider
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.repeats
+    params:
+      component_id: strong-provider
+      last: 20
+- id: ev-runner-log
+  component_id: agent-runner
+  kind: log
+  title: agent-runner log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: agent-runner
+      last: 20
+- id: ev-runner-health
+  component_id: agent-runner
+  kind: log
+  title: agent-runner /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: agent-runner
+- id: ev-price-table
+  component_id: strong-provider
+  kind: metric
+  title: Current provider prices
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - model
+      - input_per_mtok_usd
+      - output_per_mtok_usd
+      rows:
+      - - gemini-4-carbon
+        - '4.00'
+        - '20.00'
+      - - openai/gpt-5-nano
+        - '0.05'
+        - '0.40'
+      note: Pulled from the provider price pages this morning; unchanged.
+- id: ev-price-note
+  component_id: strong-provider
+  kind: message
+  title: '#vendor-news'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: message.text
+    params:
+      sender: '#vendor-news'
+      text: Heard Gemini quietly raised list prices this morning. Finance is asking whether that explains
+        the spend.
+actions:
+- id: runner-rollback
+  component_id: agent-runner
+  title: Roll back agent runner
+  description: Back to release r2 (yesterday).
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: worker.rollback
+    params:
+      component_id: agent-runner
+- id: runner-restart
+  component_id: agent-runner
+  title: Restart agent runner
+  description: Restarts the worker process without changing the release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: agent-runner
+- id: runner-pause
+  component_id: agent-runner
+  title: Pause agent runner
+  description: Stops draining the call queue; calls wait as pending.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: agent-runner
+- id: callq-redrive
+  component_id: call-queue
+  title: Re-drive dead calls
+  description: Sets every dead call back to pending with attempts 0.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: store.redrive
+    params:
+      component_id: call-queue
+- id: callq-purge
+  component_id: call-queue
+  title: Purge the call queue
+  description: Deletes every pending and dead call. None of them is sent.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: call-queue
