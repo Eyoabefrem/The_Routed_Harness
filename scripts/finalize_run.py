@@ -38,14 +38,32 @@ def extract_trial_outcomes(job_dir: Path) -> dict[str, str]:
     return outcomes
 
 
-def process_job_dir(job_dir: Path, copy_traces_dir: Path | None) -> int:
+def resolve_full_task_id(job_dir: Path, trial_dir_name: str) -> str:
+    cfg_path = job_dir / "config.json"
+    if cfg_path.exists():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            tasks = cfg.get("tasks") or []
+            if len(tasks) == 1 and tasks[0].get("name"):
+                return str(tasks[0]["name"]).split("/")[-1]
+            datasets = cfg.get("datasets") or []
+            if len(datasets) == 1:
+                tnames = datasets[0].get("task_names") or []
+                if len(tnames) == 1:
+                    return str(tnames[0])
+        except Exception:
+            pass
+    return strip_trial_suffix(trial_dir_name)
+
+
+def process_job_dir(job_dir: Path, best_traces: dict[str, tuple[int, Path]] | None) -> int:
     outcomes = extract_trial_outcomes(job_dir)
     updated_count = 0
 
     for trace_file in job_dir.rglob("routed-traces.jsonl"):
         trial_dir = trace_file.parent.parent
         trial_name = trial_dir.name
-        task_id = strip_trial_suffix(trial_name)
+        task_id = resolve_full_task_id(job_dir, trial_name)
         outcome = outcomes.get(trial_name, "failed" if (job_dir / "result.json").exists() else "completed")
 
         lines = [ln for ln in trace_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -59,9 +77,12 @@ def process_job_dir(job_dir: Path, copy_traces_dir: Path | None) -> int:
         if new_lines:
             trace_file.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
             updated_count += 1
-            if copy_traces_dir is not None:
-                copy_traces_dir.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(trace_file, copy_traces_dir / f"{task_id}.jsonl")
+            if best_traces is not None:
+                # Prefer non-errored or richer trace when an infra retry produced multiple jobs
+                rank = (1 if outcome != "errored" else 0) * 10000 + len(new_lines)
+                prev = best_traces.get(task_id)
+                if prev is None or rank >= prev[0]:
+                    best_traces[task_id] = (rank, trace_file)
 
     return updated_count
 
@@ -73,14 +94,22 @@ def main() -> int:
     args = ap.parse_args()
 
     total = 0
+    best_traces: dict[str, tuple[int, Path]] | None = {} if args.copy_traces_dir is not None else None
     for p in [Path(x) for x in args.paths]:
         if not p.exists():
             continue
         if (p / "result.json").exists():
-            total += process_job_dir(p, args.copy_traces_dir)
+            total += process_job_dir(p, best_traces)
         else:
             for res in sorted(p.glob("*/result.json")):
-                total += process_job_dir(res.parent, args.copy_traces_dir)
+                total += process_job_dir(res.parent, best_traces)
+
+    if args.copy_traces_dir is not None and best_traces is not None:
+        args.copy_traces_dir.mkdir(parents=True, exist_ok=True)
+        for existing in args.copy_traces_dir.glob("*.jsonl"):
+            existing.unlink()
+        for task_id, (_rank, src_trace) in sorted(best_traces.items()):
+            shutil.copyfile(src_trace, args.copy_traces_dir / f"{task_id}.jsonl")
 
     print(f"Finalized {total} trace file(s).")
     return 0

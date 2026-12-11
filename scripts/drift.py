@@ -19,11 +19,16 @@ def normalize_model_key(served: str, prices: dict[str, dict]) -> str:
 
 def main() -> int:
     prices = json.loads(Path("policy/prices.json").read_text(encoding="utf-8"))["models"]
-    targets = (
-        [Path(p) for p in sys.argv[1:]]
-        if len(sys.argv) > 1
-        else sorted(Path("tuning/runs").rglob("routed-traces.jsonl")) + sorted(Path("traces").glob("*.jsonl"))
-    )
+    if len(sys.argv) > 1:
+        targets: list[Path] = []
+        for raw_p in sys.argv[1:]:
+            p = Path(raw_p)
+            if p.is_dir():
+                targets.extend(sorted(p.rglob("*.jsonl")))
+            elif p.is_file():
+                targets.append(p)
+    else:
+        targets = sorted(Path("tuning/runs").rglob("routed-traces.jsonl")) + sorted(Path("traces").glob("*.jsonl"))
     if not targets:
         print("No trace files found for drift analysis.")
         return 0

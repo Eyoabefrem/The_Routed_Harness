@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 617, in run
+    await self._run()
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\single_step.py", line 41, in _run
+    await self._run_agent()
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\single_step.py", line 87, in _run_agent
+    await self._sync_agent_output(self.result)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1205, in _sync_agent_output
+    self._populate_agent_context(target.agent_result)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1201, in _populate_agent_context
+    running_agent.populate_context_post_run(agent_result)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\pi.py", line 625, in populate_context_post_run
+    self._populate_context_from_output(context)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\pi.py", line 1169, in _populate_context_from_output
+    for _, event in self._read_events(output_file):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\pi.py", line 630, in _read_events
+    for position, line in enumerate(stream, start=1):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 2874: character maps to <undefined>

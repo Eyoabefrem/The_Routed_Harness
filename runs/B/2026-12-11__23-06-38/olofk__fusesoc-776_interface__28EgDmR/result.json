@@ -1,0 +1,139 @@
+{
+    "schema_version": 1,
+    "id": "023db343-4885-4793-8394-a00a9a9e6ebd",
+    "task_name": "swe-rebench/olofk__fusesoc-776_interface",
+    "trial_name": "olofk__fusesoc-776_interface__28EgDmR",
+    "trial_uri": "file:///C:/Users/Eyoab/Desktop/work%20documentations/10%20academy/week%201/The_Routed_Harness/runs/B/2026-12-11__23-06-38/olofk__fusesoc-776_interface__28EgDmR",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "olofk__fusesoc-776_interface",
+        "ref": "latest"
+    },
+    "source": null,
+    "task_checksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/olofk__fusesoc-776_interface",
+            "ref": "latest",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "olofk__fusesoc-776_interface__28EgDmR",
+        "trials_dir": "runs\\B\\2026-12-11__23-06-38",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 2.5,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "scripts.harbor_pi_routed:RoutedPi",
+            "import_path": null,
+            "model_name": "openrouter/openai/gpt-5-nano",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "extension_dir": "plugin/src",
+                "extension_entry": "index.ts",
+                "routed_config": "B",
+                "routed_engine": "rules",
+                "routed_disabled": 1
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "09926426-d5a2-414b-8a1d-0cebb42c1d2d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "openai/gpt-5-nano",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "UnicodeDecodeError",
+        "exception_message": "'charmap' codec can't decode byte 0x9d in position 4877: character maps to <undefined>",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 617, in run\n    await self._run()\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 87, in _run_agent\n    await self._sync_agent_output(self.result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1205, in _sync_agent_output\n    self._populate_agent_context(target.agent_result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1201, in _populate_agent_context\n    running_agent.populate_context_post_run(agent_result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 625, in populate_context_post_run\n    self._populate_context_from_output(context)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 1169, in _populate_context_from_output\n    for _, event in self._read_events(output_file):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 630, in _read_events\n    for position, line in enumerate(stream, start=1):\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Eyoab\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\encodings\\cp1252.py\", line 23, in decode\n    return codecs.charmap_decode(input,self.errors,decoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 4877: character maps to <undefined>\n",
+        "occurred_at": "2026-12-11T20:13:21.907371Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-11T20:07:04.644263Z",
+    "finished_at": "2026-12-11T20:13:29.956721Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T20:07:05.815503Z",
+        "finished_at": "2026-12-11T20:07:19.047669Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T20:07:19.049669Z",
+        "finished_at": "2026-12-11T20:12:39.466092Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T20:12:39.477104Z",
+        "finished_at": "2026-12-11T20:13:21.289248Z"
+    },
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

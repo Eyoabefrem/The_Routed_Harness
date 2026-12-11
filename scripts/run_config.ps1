@@ -21,6 +21,7 @@ $ErrorActionPreference = "Stop"
 
 $env:SSL_CERT_FILE = (python -c "import certifi; print(certifi.where())").Trim()
 $env:PYTHONPATH = "."
+$env:PYTHONUTF8 = "1"
 
 # Silently export KEY=VALUE pairs from .env into child process environment so both
 # GEMINI_API_KEY and OPENROUTER_API_KEY reach RoutedPi during mid-run switches / LLM-engine calls.

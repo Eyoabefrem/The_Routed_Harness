@@ -114,3 +114,24 @@ The bundled `scripts/check.py` and `catalog.json` are older than the online engi
    `session_compact` calls `cache.recordCompaction()`, setting `cacheMarkedCold = true` and incrementing `compactionCount`. The next turn's trace logs `estimate.cache_warm: false`, pricing `stay_cost` as cold and allowing a priced step-down that `no_switch_warm_short_horizon` previously blocked.
 3. **Why is `outcome` backfilled by `finalize_run.py` after Harbor finishes instead of inside `agent_end`?**
    Because Harbor runs the hidden SWE-rebench test suite (`verifier`) *after* Pi exits; `agent_end` only knows Pi finished its loop (`"completed"`), whereas `result.json` holds the true test reward (`1.0` = `"passed"`, `0.0` = `"failed"`).
+
+---
+
+## Milestone 5 (Phases 3–5): Tuning, Held-Out Evaluation, Brier Score & Honest Calibration
+
+### What Was Built & Executed
+- **Phase 3 Tuning (`tuning/SELECTION.md`, tag `v-final-policy`)**: Ran `A`, `B`, `rules`, and `llm` on the 3 non-held-out tasks in `tuning/IDS.md` (`99` calls across `21` trace files). Selected **`rules`** under the pre-registered D8 tie-breaker, calibrated `policy.ts` per-turn expectations (`1,000` new-in, `500` out), replaced external `yaml` with zero-dependency [`plugin/src/yaml_lite.ts`](../plugin/src/yaml_lite.ts), and updated Policy `v1.1.0` to `openrouter/google/gemini-4-hydrogen` + `openrouter/openai/gpt-5-nano` after Google's direct Free Tier locked out at `20 requests/day`.
+- **Phase 4 Held-Out Runs (`HELDOUT.md`, `runs/{A,B,Best}/`, `traces/*.jsonl`)**: Committed the 5 shared Harbor Hub `swe-rebench` tasks unchanged and ran `A`, `B`, and `Best`. All 5 `Best` trace files (`20` decision records) pass `scripts/check_traces.py`.
+- **Phase 5 Results & Honesty Docs ([`RESULTS.md`](../RESULTS.md), [`FAILURES.md`](../FAILURES.md), [`CLAIMS.md`](../CLAIMS.md), [`KNOWN_GAPS.md`](../KNOWN_GAPS.md), [`MEMO.md`](../MEMO.md))**: Generated `RESULTS.md` via `make_results.py`, computed a **`0.0394` Brier score** via `brier.py` (`S3 = 1`, `S1 = S2 = S4 = 0` vs. pre-committed `0.15, 0.05, 0.65, 0.10`), verified **`$0.000262 / call` median absolute drift** on held-out traces, and recommended **not** adopting routing in production yet because `0 / 5` tasks passed across `A`, `B`, and `Best`.
+
+### Why & How It Works (Plain Words)
+- Even when pass rate is `0 / 5` across all configs, every single routing mechanic—Turn-1 compact-prompt step-down, warm prompt-cache tracking up to `55,322` tokens (`84.3%` cache hit rate), `no_switch_cross_provider_thought_signature_guard` effort escalation (`low -> high`), pre-call dollar estimates vs. actual usage, and Brier-scored failure predictions—is proven in committed traces.
+- Leading `MEMO.md` with *"Do not adopt automated routing in production yet"* directly answers the VP's honesty mandate (*"If the honest answer is that routing doesn't pay for us, I want that answer"*).
+
+### 3 Interview Questions & Short Answers
+1. **Why does `MEMO.md` recommend against adopting routing when `Best` ran a 16-turn session for `$0.0095` at an `84.3%` cache hit rate?**
+   Because per-call token cheapness only pays if tasks still pass (`Cost / Passed Task`). Across our `N = 5` held-out tasks (and `N = 3` tuning tasks), `0` tasks passed in `A`, `B`, and `Best`, and `gpt-5-nano` failed to invoke `delegate` when stuck on Turns 5–16. Claiming production savings without passed tasks would over-claim beyond the data.
+2. **Which predicted failure from Wednesday's `PREDICTIONS.md` actually happened, and what was your Brier score?**
+   **S3** (opportunistic cache miss / reset where `estimate.cache_warm == true` above `min_cache_tokens` but `cached_in == 0`), which we assigned our highest probability (`0.65`), occurred `14` times across tuning and held-out traces (`outcome = 1`), while `S1` (`0.15`), `S2` (`0.05`), and `S4` (`0.10`) had `outcome = 0`, giving a mean Brier score of **`0.0394`**.
+3. **What unprompted bug did you find in Harbor `0.28.0` on Windows during held-out runs?**
+   `harbor/agents/installed/pi.py` line 630 (`_read_events`) opens `/logs/agent/pi.txt` without `encoding="utf-8"`, crashing Python's Windows `cp1252` decoder on byte `0x9d` *after* Pi finished running inside Docker; Harbor also truncates trial directory prefixes to 32 characters, which we resolved by reading the canonical task ID from `<job_dir>/config.json`.

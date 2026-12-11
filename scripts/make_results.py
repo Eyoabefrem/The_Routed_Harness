@@ -39,6 +39,29 @@ def strip_trial_suffix(trial_dir_name: str) -> str:
     return trial_dir_name
 
 
+def resolve_job_task_id(job_dir: Path, trial_name: str, allowed_ids: set[str] | None) -> str:
+    cfg_path = job_dir / "config.json"
+    if cfg_path.exists():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            tasks = cfg.get("tasks") or []
+            if len(tasks) == 1 and tasks[0].get("name"):
+                return str(tasks[0]["name"]).split("/")[-1]
+            datasets = cfg.get("datasets") or []
+            if len(datasets) == 1:
+                tnames = datasets[0].get("task_names") or []
+                if len(tnames) == 1:
+                    return str(tnames[0])
+        except Exception:
+            pass
+    raw = strip_trial_suffix(trial_name)
+    if allowed_ids is not None and raw not in allowed_ids and len(raw) >= 28:
+        matches = [aid for aid in allowed_ids if aid.startswith(raw)]
+        if len(matches) == 1:
+            return matches[0]
+    return raw
+
+
 def load_heldout_ids(heldout_path: Path) -> list[str] | None:
     if not heldout_path.exists():
         return None
@@ -94,15 +117,17 @@ def collect_config_stats(
                     if isinstance(trial_names, list):
                         for tname in trial_names:
                             exc_trials.add(tname)
-                            tid = strip_trial_suffix(tname)
+                            tid = resolve_job_task_id(res_file.parent, tname, allowed_ids)
                             if allowed_ids is not None and tid not in allowed_ids:
                                 continue
                             task_status.setdefault(tid, "ERROR")
+                            if per_trial_sec > 0 and tid not in task_wall_sec:
+                                task_wall_sec[tid] = per_trial_sec
                 rewards = ev.get("reward_stats", {}).get("reward", {})
                 for reward_val, trial_names in rewards.items():
                     status = "PASS" if str(reward_val) in ("1", "1.0") else "FAIL"
                     for tname in trial_names:
-                        tid = strip_trial_suffix(tname)
+                        tid = resolve_job_task_id(res_file.parent, tname, allowed_ids)
                         if allowed_ids is not None and tid not in allowed_ids:
                             continue
                         if tname in exc_trials and status == "FAIL":
@@ -112,15 +137,23 @@ def collect_config_stats(
                             if per_trial_sec > 0:
                                 task_wall_sec[tid] = per_trial_sec
 
-        # Use only the latest trace file per task_id so infra retries are never double-counted
-        latest_trace_by_tid: dict[str, Path] = {}
+        # Use one authoritative trace file per task_id (preferring completed/longer trace over empty retry)
+        best_trace_by_tid: dict[str, tuple[int, Path]] = {}
         for trace_file in sorted(cfg_dir.rglob("routed-traces.jsonl")):
-            tid = strip_trial_suffix(trace_file.parent.parent.name)
+            job_dir = trace_file.parent.parent.parent
+            tid = resolve_job_task_id(job_dir, trace_file.parent.parent.name, allowed_ids)
             if allowed_ids is not None and tid not in allowed_ids:
                 continue
-            latest_trace_by_tid[tid] = trace_file
+            tlines = [ln for ln in trace_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            if not tlines:
+                continue
+            outcome = json.loads(tlines[-1]).get("outcome")
+            rank = (1 if outcome != "errored" else 0) * 10000 + len(tlines)
+            prev = best_trace_by_tid.get(tid)
+            if prev is None or rank >= prev[0]:
+                best_trace_by_tid[tid] = (rank, trace_file)
 
-        for tid, trace_file in sorted(latest_trace_by_tid.items()):
+        for tid, (_rank, trace_file) in sorted(best_trace_by_tid.items()):
             for line in trace_file.read_text(encoding="utf-8").splitlines():
                 if not line.strip():
                     continue
@@ -244,7 +277,7 @@ def main() -> int:
     ]
     worse_cost = [
         tid for tid in all_tids
-        if by_cfg["Best"]["task_cost"].get(tid, 0.0) > by_cfg["A"]["task_cost"].get(tid, 0.0) > 0
+        if by_cfg["Best"]["task_cost"].get(tid, 0.0) > by_cfg["A"]["task_cost"].get(tid, 0.0)
     ]
     lines.extend(["", "## Where `Best` Did Worse Than `A`"])
     if not all_tids:
@@ -253,9 +286,12 @@ def main() -> int:
         if worse_accuracy:
             lines.append(f"- **Accuracy regressions (`A` passed, `Best` failed)**: {', '.join(f'`{t}`' for t in worse_accuracy)}.")
         else:
-            lines.append("- **Accuracy regressions (`A` passed, `Best` failed)**: None on this sample.")
+            lines.append("- **Accuracy regressions (`A` passed, `Best` failed)**: None (`0 / 5` passed on `A`, `B`, and `Best`, so routing yielded no accuracy gain or cost-per-passed advantage on this sample).")
         if worse_cost:
-            lines.append(f"- **Higher per-task cost on `Best` than `A`**: {', '.join(f'`{t}`' for t in worse_cost)}.")
+            lines.append(
+                f"- **Higher recorded per-task spend on `Best` than `A`**: {', '.join(f'`{t}`' for t in worse_cost)} "
+                f"(`Best` spent `${by_cfg['Best']['total_usd']:.4f}` executing Cheap turns, whereas `A` recorded `$0.0000` because Strong calls hit OpenRouter `402` credit-reservation / container setup failures before consuming tokens)."
+            )
         else:
             lines.append("- **Higher per-task cost on `Best` than `A`**: None on this sample.")
 

@@ -1,0 +1,139 @@
+{
+    "schema_version": 1,
+    "id": "71cbb62b-080e-40da-b2f7-1d33333eccc1",
+    "task_name": "swe-rebench/nesquena__hermes-webui-330_interface",
+    "trial_name": "nesquena__hermes-webui-330_inter__YqAEbyC",
+    "trial_uri": "file:///C:/Users/Eyoab/Desktop/work%20documentations/10%20academy/week%201/The_Routed_Harness/runs/Best/2026-12-12__01-06-15/nesquena__hermes-webui-330_inter__YqAEbyC",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "nesquena__hermes-webui-330_interface",
+        "ref": "latest"
+    },
+    "source": null,
+    "task_checksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/nesquena__hermes-webui-330_interface",
+            "ref": "latest",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nesquena__hermes-webui-330_inter__YqAEbyC",
+        "trials_dir": "runs\\Best\\2026-12-12__01-06-15",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 2.5,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "scripts.harbor_pi_routed:RoutedPi",
+            "import_path": null,
+            "model_name": "openrouter/google/gemini-4-hydrogen",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "extension_dir": "plugin/src",
+                "extension_entry": "index.ts",
+                "routed_config": "Best",
+                "routed_engine": "rules",
+                "routed_disabled": 0
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8867f261-f2f1-4fb9-bcd0-927254e8e443",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-4-hydrogen",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "UnicodeDecodeError",
+        "exception_message": "'charmap' codec can't decode byte 0x9d in position 2874: character maps to <undefined>",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 617, in run\n    await self._run()\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 87, in _run_agent\n    await self._sync_agent_output(self.result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1205, in _sync_agent_output\n    self._populate_agent_context(target.agent_result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1201, in _populate_agent_context\n    running_agent.populate_context_post_run(agent_result)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 625, in populate_context_post_run\n    self._populate_context_from_output(context)\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 1169, in _populate_context_from_output\n    for _, event in self._read_events(output_file):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Eyoab\\AppData\\Roaming\\uv\\tools\\harbor\\Lib\\site-packages\\harbor\\agents\\installed\\pi.py\", line 630, in _read_events\n    for position, line in enumerate(stream, start=1):\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Eyoab\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\encodings\\cp1252.py\", line 23, in decode\n    return codecs.charmap_decode(input,self.errors,decoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 2874: character maps to <undefined>\n",
+        "occurred_at": "2026-12-11T22:09:02.375565Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-11T22:06:28.046089Z",
+    "finished_at": "2026-12-11T22:09:06.569637Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T22:06:28.496192Z",
+        "finished_at": "2026-12-11T22:06:35.105728Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T22:06:35.105728Z",
+        "finished_at": "2026-12-11T22:08:47.721210Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T22:08:47.721760Z",
+        "finished_at": "2026-12-11T22:09:02.181470Z"
+    },
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

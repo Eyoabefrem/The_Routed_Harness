@@ -1,0 +1,34 @@
+{
+    "schema_version": 1,
+    "id": "2a80f2b8-4f30-4b03-bd7f-077547f1a3aa",
+    "started_at": "2026-12-11T21:55:48.542137",
+    "updated_at": "2026-12-11T22:10:01.123818",
+    "finished_at": "2026-12-11T22:10:01.123818",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__google/gemini-4-hydrogen__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "NonZeroAgentExitCodeError": [
+                        "sigma67__ytmusicapi-909_interfac__H3EitiJ"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

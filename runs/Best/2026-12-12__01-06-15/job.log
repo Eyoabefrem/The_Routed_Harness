@@ -1,0 +1,23 @@
+Inference credentials: 1 mappings across 1 trials
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: unset XDG_CONFIG_HOME; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: unset XDG_CONFIG_HOME; pi_instruction_1a9c992311514de791cd9193bc615743="$PI_INSTRUCTION_1A9C992311514DE791CD9193BC615743"; unset PI_INSTRUCTION_1A9C992311514DE791CD9193BC615743; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_1a9c992311514de791cd9193bc615743" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider openrouter --model google/gemini-4-hydrogen --extension /tmp/harbor-routed-ext/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Failed to read Pi session logs: 'charmap' codec can't decode byte 0x9d in position 2330: character maps to <undefined>
+Trial nesquena__hermes-webui-330_inter__YqAEbyC failed: 'charmap' codec can't decode byte 0x9d in position 2874: character maps to <undefined>
+Failed to read Pi session logs: 'charmap' codec can't decode byte 0x9d in position 2330: character maps to <undefined>
+Skipping unscrubbable trial output runs\Best\2026-12-12__01-06-15\nesquena__hermes-webui-330_inter__YqAEbyC\agent\pi.txt: 'charmap' codec can't decode byte 0x9d in position 27450: character maps to <undefined>
+Skipping unscrubbable trial output runs\Best\2026-12-12__01-06-15\nesquena__hermes-webui-330_inter__YqAEbyC\agent\pi\sessions\2026-12-11T22-08-50-072Z_01a26726-dd98-7310-b596-495ab45df9b5.jsonl: 'charmap' codec can't decode byte 0x9d in position 18714: character maps to <undefined>
+Skipping unscrubbable trial output runs\Best\2026-12-12__01-06-15\nesquena__hermes-webui-330_inter__YqAEbyC\agent\pi.txt: 'charmap' codec can't decode byte 0x9d in position 27450: character maps to <undefined>
+Skipping unscrubbable trial output runs\Best\2026-12-12__01-06-15\nesquena__hermes-webui-330_inter__YqAEbyC\agent\pi\sessions\2026-12-11T22-08-50-072Z_01a26726-dd98-7310-b596-495ab45df9b5.jsonl: 'charmap' codec can't decode byte 0x9d in position 18714: character maps to <undefined>

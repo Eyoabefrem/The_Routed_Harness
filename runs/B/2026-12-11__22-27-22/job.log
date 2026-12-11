@@ -1,0 +1,17 @@
+Inference credentials: 1 mappings across 1 trials
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: unset XDG_CONFIG_HOME; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command failed
+Trial nesquena__hermes-webui-330_inter__wrt4ENA failed: Command failed (exit 1): unset XDG_CONFIG_HOME; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+stdout:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    ... [306 chars truncated] ... 0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0 42 16631   42  7132    0     0   1023      0  0:00:16  0:00:06  0:00:10  1476 94 16631   94 15685    0     0   1787      0  0:00:09  0:00:08  0:00:01  2780100 16631  100 16631    0     0   1874      0  0:00:08  0:00:08 --:--:--  3510100 16631  100 16631    0     0   1873      0  0:00:08  0:00:08 --:--:--  4450
+=> Downloading nvm from git to '/root/.nvm'
+=> Cloning into '/root/.nvm'...
+fatal: unable to access 'https://github.com/nvm-sh/nvm.git/': gnutls_handshake() failed: Error decoding the received TLS packet.
+Failed to clone nvm repo. Please report this!
+Error: NVM failed to load
+
+stderr: None
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy

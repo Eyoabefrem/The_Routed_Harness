@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 614, in run
+    await self._prepare()
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 664, in _prepare
+    await self._setup_agent()
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1931, in _setup_agent
+    await asyncio.wait_for(
+  File "C:\Users\Eyoab\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 1196, in setup
+    await self.install(environment)
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\pi.py", line 273, in install
+    await self.exec_as_agent(
+  File "C:\Users\Eyoab\Desktop\work documentations\10 academy\week 1\The_Routed_Harness\scripts\harbor_pi_routed.py", line 80, in exec_as_agent
+    return await super().exec_as_agent(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eyoab\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): unset XDG_CONFIG_HOME; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+stdout:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    ... [306 chars truncated] ... 0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0 42 16631   42  7132    0     0   1023      0  0:00:16  0:00:06  0:00:10  1476 94 16631   94 15685    0     0   1787      0  0:00:09  0:00:08  0:00:01  2780100 16631  100 16631    0     0   1874      0  0:00:08  0:00:08 --:--:--  3510100 16631  100 16631    0     0   1873      0  0:00:08  0:00:08 --:--:--  4450
+=> Downloading nvm from git to '/root/.nvm'
+=> Cloning into '/root/.nvm'...
+fatal: unable to access 'https://github.com/nvm-sh/nvm.git/': gnutls_handshake() failed: Error decoding the received TLS packet.
+Failed to clone nvm repo. Please report this!
+Error: NVM failed to load
+
+stderr: None

@@ -1,0 +1,22 @@
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: unset XDG_CONFIG_HOME; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: unset XDG_CONFIG_HOME; pi_instruction_5b2f4baf84744db29405009007ec71aa="$PI_INSTRUCTION_5B2F4BAF84744DB29405009007EC71AA"; unset PI_INSTRUCTION_5B2F4BAF84744DB29405009007EC71AA; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_5b2f4baf84744db29405009007ec71aa" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider openrouter --model openai/gpt-5-nano --extension /tmp/harbor-routed-ext/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Failed to read Pi session logs: 'charmap' codec can't decode byte 0x9d in position 7996: character maps to <undefined>
+Trial sigma67__ytmusicapi-909_interfac__8Ge36eE failed: 'charmap' codec can't decode byte 0x9d in position 5748: character maps to <undefined>
+Failed to read Pi session logs: 'charmap' codec can't decode byte 0x9d in position 7996: character maps to <undefined>
+Skipping unscrubbable trial output runs\B\2026-12-12__01-01-31\sigma67__ytmusicapi-909_interfac__8Ge36eE\agent\pi.txt: 'charmap' codec can't decode byte 0x9d in position 308852: character maps to <undefined>
+Skipping unscrubbable trial output runs\B\2026-12-12__01-01-31\sigma67__ytmusicapi-909_interfac__8Ge36eE\agent\pi\sessions\2026-12-11T22-05-23-498Z_01a26723-b6a8-7657-8bd2-c2739a3681a6.jsonl: 'charmap' codec can't decode byte 0x9d in position 81724: character maps to <undefined>
+Skipping unscrubbable trial output runs\B\2026-12-12__01-01-31\sigma67__ytmusicapi-909_interfac__8Ge36eE\agent\pi.txt: 'charmap' codec can't decode byte 0x9d in position 308852: character maps to <undefined>
+Skipping unscrubbable trial output runs\B\2026-12-12__01-01-31\sigma67__ytmusicapi-909_interfac__8Ge36eE\agent\pi\sessions\2026-12-11T22-05-23-498Z_01a26723-b6a8-7657-8bd2-c2739a3681a6.jsonl: 'charmap' codec can't decode byte 0x9d in position 81724: character maps to <undefined>
