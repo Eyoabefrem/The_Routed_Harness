@@ -16,7 +16,7 @@ if [ -f ".env" ]; then
   set +a
 fi
 
-STRONG_MODEL="gemini/gemini-4-hydrogen"
+STRONG_MODEL="openrouter/google/gemini-4-hydrogen"
 CHEAP_MODEL="openrouter/openai/gpt-5-nano"
 
 case "${CONFIG}" in
@@ -52,9 +52,7 @@ case "${CONFIG}" in
 esac
 
 harbor run \
-  --repo https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor \
-  --dataset swe-rebench-v2.1 \
-  --include-task-name "${TASK_ID}" \
+  --task "swe-rebench/${TASK_ID}" \
   --agent "scripts.harbor_pi_routed:RoutedPi" \
   --ak "extension_dir=plugin/src" \
   --ak "extension_entry=index.ts" \
@@ -64,4 +62,5 @@ harbor run \
   --model "${MODEL}" \
   --jobs-dir "${JOBS_DIR}" \
   --env-file ".env" \
+  --agent-setup-timeout-multiplier 2.5 \
   --n-concurrent 1

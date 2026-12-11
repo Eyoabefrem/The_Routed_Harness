@@ -12,7 +12,7 @@ $TuningIds = @(
 )
 
 foreach ($cfg in $Configs) {
-    & "$PSScriptRoot\run_config.ps1" -Config $cfg -TaskIds $TuningIds -JobsDir "tuning/runs/$cfg"
+    & "$PSScriptRoot\run_config.ps1" -Config $cfg -TaskIds $TuningIds -JobsDir "tuning/runs/$cfg" -DatasetSource "hf-v2.1"
 }
 
 Write-Host "`n=== Tuning Estimate-vs-Reported Drift ===" -ForegroundColor Green

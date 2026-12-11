@@ -1,0 +1,422 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26258-06ae-753a-9c8a-7495da694798",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-4-hydrogen"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-10T23:44:26.184Z",
+      "source": "user",
+      "message": "Bug when formatting multiple assigns\nThis seems like a super wierd but severe bug. It seems like when having more than nine assigns in a string interpolation, all following string interpolations will be malformatted!\n\n## Steps to reproduce\n\nFormat the following `.heex` code:\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n```\n\nThe expected outcome is that the code should be the same.\n\n## Outcome\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n```\n\n## Configuration\n\nUsing `tailwind_formatter 0.3.2`, `.formatter.exs`:\n```elixir\n[\n  plugins: [TailwindFormatter],\n  inputs: [\"*.{ex,exs}\", \"priv/*/seeds.exs\", \"{config,lib,test}/**/*.{ex,exs,heex}\"],\n  subdirectories: [\"priv/*/migrations\"]\n]",
+      "extra": {
+        "pi_event_id": "15c7f55a",
+        "pi_parent_id": "c1a2406d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-10T23:44:32.070Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15702931641187203953",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "ls -la"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15702931641187203953",
+            "content": "total 68\ndrwxrwxrwx  9 root root 4096 Feb 23  2026 .\ndrwxr-xr-x  1 root root 4096 Dec 10 23:44 ..\n-rw-r--r--  1 root root   97 Feb 23  2026 .formatter.exs\ndrwxrwxrwx  8 root root 4096 Feb 23  2026 .git\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 .github\n-rw-r--r--  1 root root  640 Feb 23  2026 .gitignore\n-rw-r--r--  1 root root 1066 Feb 23  2026 LICENSE.md\n-rw-r--r--  1 root root 5705 Feb 23  2026 README.md\ndrwxr-xr-x  3 root root 4096 Feb 23  2026 _build\ndrwxr-xr-x 19 root root 4096 Feb 23  2026 deps\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 lib\n-rw-r--r--  1 root root 1030 Feb 23  2026 mix.exs\n-rw-r--r--  1 root root 5739 Feb 23  2026 mix.lock\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 priv\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 test",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2025,
+        "completion_tokens": 47,
+        "cached_tokens": 0,
+        "cost_usd": 0.0033900000000000002,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 24,
+          "pi_total_tokens": 2072
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "99b75b81",
+        "pi_parent_id": "15c7f55a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "XDkba_GkAdqK7M8PjMXi2Qk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-10T23:44:35.150Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17964426897961862559",
+          "function_name": "bash",
+          "arguments": {
+            "command": "mix test",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17964426897961862559",
+            "content": "==> mime\nCompiling 1 file (.ex)\nGenerated mime app\n===> Analyzing applications...\n===> Compiling telemetry\n==> phoenix_pubsub\nCompiling 11 files (.ex)\nGenerated phoenix_pubsub app\n==> plug_crypto\nCompiling 5 files (.ex)\nGenerated plug_crypto app\n==> plug\nCompiling 1 file (.erl)\nCompiling 41 files (.ex)\nGenerated plug app\n==> phoenix_html\nCompiling 8 files (.ex)\nGenerated phoenix_html app\n==> phoenix_template\nCompiling 4 files (.ex)\nGenerated phoenix_template app\n==> phoenix_view\nCompiling 1 file (.ex)\nGenerated phoenix_view app\n==> castore\nCompiling 1 file (.ex)\nGenerated castore app\n==> phoenix\nCompiling 69 files (.ex)\n     warning: missing parentheses for expression following \"do:\" keyword. Parentheses are required to solve ambiguity inside keywords.\n\n     This error happens when you have function calls without parentheses inside keywords. For example:\n\n         function(arg, one: nested_call a, b, c)\n         function(arg, one: if expr, do: :this, else: :that)\n\n     In the examples above, we don't know if the arguments \"b\" and \"c\" apply to the function \"function\" or \"nested_call\". Or if the keywords \"do\" and \"else\" apply to the function \"function\" or \"if\". You can solve this by explicitly adding parentheses:\n\n         function(arg, one: if(expr, do: :this, else: :that))\n         function(arg, one: nested_call(a, b, c))\n\n     Ambiguity found at:\n     \u00e2\u201d\u201a\n 998 \u00e2\u201d\u201a   defp get_disposition_type(other), do: raise ArgumentError, \"expected :disposition to be :attachment or :inline, got: #{inspect(other)}\"\n     \u00e2\u201d\u201a   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/controller.ex:998\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 50 \u00e2\u201d\u201a             Logger.warn(\n    \u00e2\u201d\u201a                    ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/code_reloader/server.ex:50:20: Phoenix.CodeReloader.Server.handle_call/3\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 34 \u00e2\u201d\u201a             Logger.warn(\"no configuration found for otp_app #{inspect(otp_app)} and module #{inspect(mod)}\")\n    \u00e2\u201d\u201a                    ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:34:20: Phoenix.Endpoint.Supervisor.init/1\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 57 \u00e2\u201d\u201a       Logger.warn(\":instrumenters configuration for #{inspect(mod)} is deprecated and has no effect\")\n    \u00e2\u201d\u201a              ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:57:14: Phoenix.Endpoint.Supervisor.init/1\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 78 \u00e2\u201d\u201a       Logger.warn \"\"\"\n    \u00e2\u201d\u201a              ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:78:14: Phoenix.Endpoint.Supervisor.pubsub_children/2\n\n     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n     \u00e2\u201d\u201a\n 264 \u00e2\u201d\u201a       Logger.warn(\"url: [host: ...] configuration value #{inspect(host)} for #{inspect(endpoint)} is invalid\")\n     \u00e2\u201d\u201a              ~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:264:14: Phoenix.Endpoint.Supervisor.build_url/2\n\n      warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n      \u00e2\u201d\u201a\n 1009 \u00e2\u201d\u201a       Logger.warn \"send_download/3 has been invoked during an AJAX request. \" <>\n      \u00e2\u201d\u201a              ~\n      \u00e2\u201d\u201a\n      \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/controller.ex:1009:14: Phoenix.Controller.warn_if_ajax/1\n\n    warning: missing parentheses for expression following \"do:\" keyword. Parentheses are required to solve ambiguity inside keywords.\n\n    This error happens when you have function calls without parentheses inside keywords. For example:\n\n        function(arg, one: nested_call a, b, c)\n        function(arg, one: if expr, do: :this, else: :that)\n\n    In the examples above, we don't know if the arguments \"b\" and \"c\" apply to the function \"function\" or \"nested_call\". Or if the keywords \"do\" and \"else\" apply to the function \"function\" or \"if\". You can solve this by explicitly adding parentheses:\n\n        function(arg, one: if(expr, do: :this, else: :that))\n        function(arg, one: nested_call(a, b, c))\n\n    Ambiguity found at:\n    \u00e2\u201d\u201a\n 71 \u00e2\u201d\u201a     unless actions -- supported_actions == [], do: raise ArgumentError, \"\"\"\n    \u00e2\u201d\u201a     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/router/resource.ex:71\n\n     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n     \u00e2\u201d\u201a\n 610 \u00e2\u201d\u201a         Logger.warn fn -> \"Ignoring unmatched topic \\\"#{topic}\\\" in #{inspect(socket.handler)}\" end\n     \u00e2\u201d\u201a                ~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/socket.ex:610:16: Phoenix.Socket.handle_in/4\n\nGenerated phoenix app\n==> phoenix_live_view\nCompiling 33 files (.ex)\nGenerated phoenix_live_view app\n==> tailwind_formatter\nCompiling 3 files (.ex)\nGenerated tailwind_formatter app\nwarning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n............................\nFinished in 0.03 seconds (0.00s async, 0.03s sync)\n28 tests, 0 failures\n\nRandomized with seed 66166",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2480,
+        "completion_tokens": 46,
+        "cached_tokens": 0,
+        "cost_usd": 0.004065,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 2526
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b84578c4",
+        "pi_parent_id": "7c84ed41",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "YDkba9PNGYWqkdUPxbGQyQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-10T23:44:44.071Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15774048504301520535",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "find lib test -type f"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15774048504301520535",
+            "content": "lib/tailwind_formatter.ex\nlib/tailwind_formatter/defaults.ex\nlib/tailwind_formatter/multi_formatter.ex\ntest/multi_formatter_test.exs\ntest/tailwind_formatter_test.exs\ntest/test_helper.exs",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4076,
+        "completion_tokens": 51,
+        "cached_tokens": 1557,
+        "cost_usd": 0.004277775,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 24,
+          "pi_total_tokens": 4127
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "22ad7bb7",
+        "pi_parent_id": "89a1fa83",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "aTkba9KqJfKmkdUPgqLMsQ0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-10T23:44:45.489Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_879801680438137901",
+          "function_name": "read",
+          "arguments": {
+            "limit": 200,
+            "offset": 1,
+            "path": "lib/tailwind_formatter.ex"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_879801680438137901",
+            "content": "defmodule TailwindFormatter do\n  @external_resource \"README.md\"\n  @moduledoc \"README.md\"\n             |> File.read!()\n             |> String.split(\"<!-- MDOC !-->\")\n             |> Enum.fetch!(1)\n\n  alias TailwindFormatter.Defaults\n\n  if Version.match?(System.version(), \">= 1.13.0\") do\n    @behaviour Mix.Tasks.Format\n  end\n\n  def features(_opts) do\n    [sigils: [:H], extensions: [\".heex\"]]\n  end\n\n  def format(contents, _opts) do\n    {:ok, contents} = validate_inline_fns(contents)\n\n    {:ok, placeholder_contents, dynamic_classes} = placehold_dynamic_classes(contents)\n\n    sorted_html =\n      Regex.replace(Defaults.class_regex(), placeholder_contents, fn class_html_attr ->\n        [class_attr, class_val] = String.split(class_html_attr, ~r/[=:]/, parts: 2)\n        needs_curlies = String.match?(class_val, ~r/{/)\n        maybe_concatenated = String.match?(class_val, ~r/<>/)\n\n        trimmed_classes =\n          class_val\n          |> String.trim()\n          |> String.trim(\"{\")\n          |> String.trim(\"}\")\n          |> String.trim(\"\\\"\")\n          |> String.trim()\n\n        [trimmed_classes, concatenation] =\n          if maybe_concatenated do\n            String.split(trimmed_classes, ~r/\" <>/)\n          else\n            [trimmed_classes, \"\"]\n          end\n\n        if trimmed_classes == \"\" or Regex.match?(Defaults.invalid_input_regex(), trimmed_classes) do\n          class_html_attr\n        else\n          sorted_list =\n            trimmed_classes\n            |> String.split()\n            |> sort_variant_chains()\n            |> sort()\n            |> Enum.join(\" \")\n            |> then(fn sorted ->\n              if maybe_concatenated do\n                sorted <> \" \\\" <>\" <> concatenation\n              else\n                sorted\n              end\n            end)\n\n          delimiter = if String.contains?(class_html_attr, \"class:\"), do: \": \", else: \"=\"\n\n          class_attr <> delimiter <> wrap_classes(sorted_list, needs_curlies)\n        end\n      end)\n\n    undo_placeholders(sorted_html, dynamic_classes)\n  end\n\n  defp validate_inline_fns(contents) do\n    Regex.scan(Defaults.func_regex(), contents, capture: :all_but_first)\n    |> Enum.map(&List.first/1)\n    |> Enum.each(fn elixir_fn ->\n      case Code.string_to_quoted(elixir_fn) do\n        {:error, {_meta, msg, tok}} ->\n          raise ArgumentError, \"Invalid inlined elixir function:\\n #{elixir_fn} -- #{msg}#{tok}\"\n\n        {:ok, _quoted} ->\n          :ok\n      end\n    end)\n\n    {:ok, contents}\n  end\n\n  defp placehold_dynamic_classes(contents) do\n    dynamic_classes =\n      Regex.scan(Defaults.dynamic_class_regex(), contents, capture: :first)\n      |> List.flatten()\n      |> Enum.with_index()\n\n    placeholder_contents =\n      dynamic_classes\n      |> Enum.reduce(contents, fn\n        {dynamic_class, index}, contents ->\n          String.replace(contents, dynamic_class, \"$#{index}\")\n      end)\n\n    {:ok, placeholder_contents, dynamic_classes}\n  end\n\n  defp undo_placeholders(sorted_html, dynamic_classes) do\n    dynamic_classes\n    |> Enum.reduce(sorted_html, fn\n      {dynamic_class, index}, html ->\n        String.replace(html, \"$#{index}\", dynamic_class)\n    end)\n  end\n\n  defp wrap_classes(class_list, with_curlies) do\n    if with_curlies do\n      \"{\\\"\" <> class_list <> \"\\\"}\"\n    else\n      \"\\\"\" <> class_list <> \"\\\"\"\n    end\n  end\n\n  defp sort([]) do\n    []\n  end\n\n  defp sort(class_list) do\n    {variants, base_classes} = separate(class_list)\n    base_sorted = sort_base_classes(base_classes)\n    variant_sorted = sort_variant_classes(variants)\n\n    base_sorted ++ variant_sorted\n  end\n\n  defp separate(class_list) do\n    Enum.split_with(class_list, &variant?/1)\n  end\n\n  defp variant?(class) do\n    String.contains?(class, \":\")\n  end\n\n  defp placeholder?(class) do\n    String.contains?(class, \"$\")\n  end\n\n  defp get_sort_position(class) do\n    if placeholder?(class) do\n      class\n      |> String.trim(\"$\")\n      |> String.to_integer()\n      # offset to make sure fns are sorted to front\n      |> then(fn position -> position - 1_000_000 end)\n    else\n      Map.get(Defaults.class_order(), class, -1)\n    end\n  end\n\n  defp sort_base_classes(base_classes) do\n    base_classes\n    |> Enum.map(fn class ->\n      sort_number = get_sort_position(class)\n      {sort_number, class}\n    end)\n    |> Enum.sort_by(&elem(&1, 0))\n    |> Enum.map(&elem(&1, 1))\n  end\n\n  defp sort_variant_classes(variants) do\n    variants\n    |> group_by_first_variant()\n    |> sort_variant_groups()\n    |> sort_classes_per_variant()\n    |> grouped_variants_to_list()\n  end\n\n  defp group_by_first_variant(variants) do\n    variants\n    |> Enum.map(&String.split(&1, \":\", parts: 2))\n    |> Enum.group_by(&List.first/1, &List.last/1)\n  end\n\n  defp sort_variant_groups(variant_groups) do\n    variant_groups\n    |> Enum.map(fn variant_group ->\n      variant = elem(variant_group, 0)\n      sort_number = Map.get(Defaults.variant_order(), variant, -1)\n\n      {sort_number, variant_group}\n    end)\n    |> Enum.sort_by(&elem(&1, 0))\n    |> Enum.map(&elem(&1, 1))\n  end\n\n  defp sort_classes_per_variant(grouped_variants) do\n    Enum.map(grouped_variants, fn variant_group ->\n      {variant, classes_and_variants} = variant_group\n      {variant, sort(classes_and_variants)}\n    end)\n  end\n\n  defp grouped_variants_to_list(grouped_variants) do\n    Enum.flat_map(grouped_variants, fn variant_group ->\n      {variant, base_classes} = variant_group\n\n\n[24 more lines in file. Use offset=201 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4203,
+        "completion_tokens": 58,
+        "cached_tokens": 2027,
+        "cost_usd": 0.003851025,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 4261
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "096a1268",
+        "pi_parent_id": "442d3b0e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "bDkba97cEcjbxs0PgvaL4Ag",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-10T23:44:54.931Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14250573056458313380",
+          "function_name": "read",
+          "arguments": {
+            "offset": 201,
+            "path": "lib/tailwind_formatter.ex",
+            "limit": 50
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14250573056458313380",
+            "content": "Enum.map(base_classes, fn class ->\n        \"#{variant}:#{class}\"\n      end)\n    end)\n  end\n\n  defp sort_variant_chains(variants) do\n    variants\n    |> Enum.map(&String.split(&1, \":\"))\n    |> Enum.map(&sort_inverse_variant_order/1)\n    |> Enum.map(&Enum.join(&1, \":\"))\n  end\n\n  defp sort_inverse_variant_order(variants) do\n    variants\n    |> Enum.map(fn variant ->\n      sort_number = Map.get(Defaults.variant_order(), variant, -1)\n      {sort_number, variant}\n    end)\n    |> Enum.sort_by(&elem(&1, 0), :desc)\n    |> Enum.map(&elem(&1, 1))\n  end\nend",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5953,
+        "completion_tokens": 114,
+        "cached_tokens": 2154,
+        "cost_usd": 0.00671505,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 80,
+          "pi_total_tokens": 6067
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "17c7723c",
+        "pi_parent_id": "ae70b637",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "bTkba7yZK8SZkdUP_PWKuAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-10T23:44:56.516Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8438386359212044615",
+          "function_name": "read",
+          "arguments": {
+            "limit": 80,
+            "offset": 1,
+            "path": "lib/tailwind_formatter/defaults.ex"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8438386359212044615",
+            "content": "defmodule TailwindFormatter.Defaults do\n  @moduledoc false\n  @class_pattern ~r/(?:class\\s*(?:=|:)\\s*)((\\{)|('|\"))(.|\\s)*?(?(2)\\}|(\"|'))/i\n  @inline_func_pattern ~r/#\\{((?:(?:(?!(#\\{|\\})).)|(?R))*)\\}/i\n  @dynamic_classes ~r/[[:alnum:]-]*#\\{([^}]+)\\}*/i\n  @invalid_input ~r/[^_a-zA-Z0-9\\$\\s\\-:\\[\\]\\/\\.\\#]+/\n\n  @variants \"priv/variants.txt\"\n            |> File.read!()\n            |> String.split(~r/\\R/)\n            |> Enum.with_index()\n            |> Map.new()\n\n  @classes \"priv/classes.txt\"\n           |> File.read!()\n           |> String.split(~r/\\R/)\n           |> Enum.with_index()\n           |> Map.new()\n\n  def variant_order() do\n    @variants\n  end\n\n  def class_regex() do\n    @class_pattern\n  end\n\n  def invalid_input_regex() do\n    @invalid_input\n  end\n\n  def func_regex() do\n    @inline_func_pattern\n  end\n\n  def dynamic_class_regex() do\n    @dynamic_classes\n  end\n\n  def class_order() do\n    @classes\n  end\nend",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6284,
+        "completion_tokens": 71,
+        "cached_tokens": 3904,
+        "cost_usd": 0.0043953,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 37,
+          "pi_total_tokens": 6355
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7a371fb1",
+        "pi_parent_id": "330a4902",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "dzkba6OgEPfaxs0PhbCEqQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-10T23:44:58.756Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_519960125670505785",
+          "function_name": "read",
+          "arguments": {
+            "limit": 250,
+            "path": "test/tailwind_formatter_test.exs",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_519960125670505785",
+            "content": "defmodule TailwindFormatterTest do\n  use ExUnit.Case\n  doctest TailwindFormatter\n\n  alias TailwindFormatter\n\n  defp assert_formatter_output(input, expected, dot_formatter_opts \\\\ []) do\n    first_pass = TailwindFormatter.format(input, dot_formatter_opts)\n    assert first_pass == expected\n\n    second_pass = TailwindFormatter.format(first_pass, dot_formatter_opts)\n    assert second_pass == expected\n  end\n\n  defp assert_formatter_raise(input, dot_formatter_opts \\\\ []) do\n    assert_raise ArgumentError, fn ->\n      TailwindFormatter.format(input, dot_formatter_opts)\n    end\n  end\n\n  test \"works\" do\n    input = \"\"\"\n    <div class=\"text-sm potato sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"handles and sorts chained variants\" do\n    input = \"\"\"\n    <div class=\"odd:decoration-slate-50 uppercase tomato disabled:sm:text-lg text-sm dark:disabled:sm:lg:group-hover:text-blue-500 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-2xl\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"tomato text-sm uppercase odd:decoration-slate-50 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg sm:disabled:text-2xl lg:sm:dark:group-hover:disabled:text-blue-500\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"removes excess whitespace\" do\n    input = \"\"\"\n    <div class=\"text-sm     sm:hover:bg-gray-500 tomato     sm:lowercase uppercase sm:hover:bg-unknown-500    sm:disabled:text-lg\n\n    \"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"tomato text-sm uppercase sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports phx-* variants\" do\n    input = \"\"\"\n    <div class=\"phx-click-loading:animate-pulse grow flex shrink disabled:bg-gray-500\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"flex shrink grow disabled:bg-gray-500 phx-click-loading:animate-pulse\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports inline elixir code\" do\n    input = ~S\"\"\"\n    <div class={\"text-sm #{if false, do: \"bg-white\"} potato sm:lowercase uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} potato text-sm uppercase sm:lowercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports multiple inline elixir codes\" do\n    input = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports eex templating code\" do\n    input = ~S\"\"\"\n    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\n        class: \"text-emerald-300 flex-col justify-between flex md:items-center\" do %>\n        <span class=\"text-slate-50 p-2 m-2 text-4xl font-semibold\">dashboard</span>\n    <% end %>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\n        class: \"flex flex-col justify-between text-emerald-300 md:items-center\" do %>\n        <span class=\"m-2 p-2 text-4xl font-semibold text-slate-50\">dashboard</span>\n    <% end %>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"regex allows multiple attributes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"dynamic classes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   grid-cols-#{@test} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"grid-cols-#{@test} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"dynamic varient classes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   lg:grid-cols-#{@test} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"potato text-sm uppercase sm:lowercase lg:grid-cols-#{@test}\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"allows comparisons inline elixir\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"allows string concatenation\" do\n    input = ~S\"\"\"\n        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"handles empty classes\" do\n    input = ~S\"\"\"\n      <a class=\"\"></a>\n      <a class={\"\"} id={\"id\"}></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n      <a class=\"\"></a>\n      <a class={\"\"} id={\"id\"}></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"decimal classes are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 py-3.5 px-3.5 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 px-3.5 py-3.5 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"classes with backslash are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 -inset-1/2 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 -inset-1/2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"classes with hash are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato bg-[#333] unknown1 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato bg-[#333] unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"keep consistent format order for unknown classes\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"variant ordering keeps prose-* as last variant\" do\n    input = \"\"\"\n    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\n    \"\"\"\n\n[141 more lines in file. Use offset=251 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6710,
+        "completion_tokens": 51,
+        "cached_tokens": 4235,
+        "cost_usd": 0.004412625,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 6761
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a09a8b3f",
+        "pi_parent_id": "812e7c99",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "eDkba6buM8iYkdUP8v_V2Aw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-10T23:44:58.930Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5c9a97a7",
+        "pi_parent_id": "d224a003",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 31731,
+    "total_completion_tokens": 438,
+    "total_cached_tokens": 13877,
+    "total_cost_usd": 0.031106775000000003,
+    "total_steps": 9,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 228,
+      "pi_total_tokens": 32169
+    }
+  }
+}

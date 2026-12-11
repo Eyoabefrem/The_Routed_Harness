@@ -87,10 +87,67 @@ export default function routedHarnessExtension(pi: ExtensionAPI): void {
   const toEffort = (lvl: string): EffortLevel =>
     lvl === "low" || lvl === "high" ? lvl : "medium";
 
-  pi.on("before_agent_start", async (event) => {
-    if (event.messageType === "user") {
+  pi.on("before_agent_start", async (event, ctx) => {
+    if (event.messageType === "user" && typeof event.prompt === "string") {
       taskTextLength = event.prompt.length;
     }
+    const curKey = currentModelKey(ctx.model);
+    const curEffort = toEffort(pi.getThinkingLevel());
+    const initFeatures: SessionFeatures = {
+      turn: 1,
+      currentModelKey: curKey,
+      currentEffort: curEffort,
+      prefixTokens: 0,
+      taskTextLength,
+      touchedPaths: signals.touchedPaths,
+      failedCommandStreak: 0,
+      failingTestsAfterEdit: false,
+      sameRegionEdits: 0,
+      turnsWithoutProgress: 0,
+      cleanTurnsWithPassingTests: 0,
+      taskCostUsd,
+      lastLatencyMs,
+      hasPriorToolCalls: false,
+    };
+    const initSuggestion = routerDisabled
+      ? { model: curKey, effort: curEffort, confidence: 1.0 }
+      : await engine.suggest(initFeatures);
+    const initDecision = applyPolicy(policy, priceTable, {
+      features: initFeatures,
+      suggestion: initSuggestion,
+      secondsSinceLastCall: cache.secondsSinceLastCall(),
+      cacheMarkedCold: cache.cacheMarkedCold,
+      projectedRemainingCalls: 20,
+      routerDisabled,
+      pinnedModelKey,
+    });
+
+    if (initDecision.effort !== curEffort) {
+      pi.setThinkingLevel(initDecision.effort);
+    }
+    if (initDecision.switched) {
+      const slash = initDecision.model.indexOf("/");
+      const provider = slash > 0 ? initDecision.model.slice(0, slash) : "openrouter";
+      const modelId = slash > 0 ? initDecision.model.slice(slash + 1) : initDecision.model;
+      const target = ctx.modelRegistry.find(provider, modelId);
+      if (target) {
+        const ok = await pi.setModel(target);
+        if (ok) cache.recordModelSwitch();
+      }
+    }
+
+    pendingCall = {
+      turn: 1,
+      engineName: routerDisabled ? "pinned" : engine.name,
+      engineInputs: { turn: 1, taskTextLength, prefixTokens: 0 },
+      engineOutput: {
+        model: initSuggestion.model,
+        effort: initSuggestion.effort,
+        confidence: initSuggestion.confidence,
+      },
+      decision: initDecision,
+      prefixTokens: 0,
+    };
   });
 
   pi.on("turn_start", async (_event, ctx) => {

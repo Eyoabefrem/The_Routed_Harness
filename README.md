@@ -1,6 +1,6 @@
 # The Routed Harness
 
-A per-call and per-sub-task model & reasoning-effort routing plugin for **Pi** (`@earendil-works/pi-coding-agent@1.8.0`), evaluated on **SWE-rebench V2.1** (`ibragim-bad/SWE-rebench-V2.1-harbor`) through **Harbor** (`harbor==0.28.0`).
+A per-call and per-sub-task model & reasoning-effort routing plugin for **Pi** (`@earendil-works/pi-coding-agent@1.8.0`), evaluated on **SWE-rebench** (`swe-rebench` on Harbor Hub for held-out; `ibragim-bad/SWE-rebench-V2.1-harbor` for tuning) through **Harbor** (`harbor==0.28.0`).
 
 ## Pinned Versions & Adapter
 - **Pi version**: `@earendil-works/pi-coding-agent@1.8.0`

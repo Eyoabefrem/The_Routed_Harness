@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "3fc5274f-8387-44db-8402-ee0b6790722c",
+    "started_at": "2026-12-11T03:33:00.088087",
+    "updated_at": "2026-12-11T03:37:11.559278",
+    "finished_at": "2026-12-11T03:37:11.559278",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__openai/gpt-5-nano__swe-rebench-v2.1": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "100phlecs__tailwind_formatter-64__CFtg9sw"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 82105,
+        "n_cache_tokens": 65792,
+        "n_output_tokens": 7332,
+        "cost_usd": 0.00407741
+    }
+}

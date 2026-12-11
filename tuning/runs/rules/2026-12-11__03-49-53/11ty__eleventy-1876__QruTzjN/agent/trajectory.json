@@ -1,0 +1,60 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26296-7501-7158-a4fa-f9cc8219128c",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-4-hydrogen"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T00:52:37.962Z",
+      "source": "user",
+      "message": "Deduplicate tags after merging\n**Is your feature request related to a problem? Please describe.**\nWhen I'm generating a collection on my site, I sometimes use data merging to provide tags common to the series and then tag individual posts further. If I happen to forget that I already have a tag for a given collection, I end up with duplicate tags. This isn't terrible, but it can easily mean that I have duplicates in the JSON Feed I generate.\n\n**Describe the solution you'd like**\nTags (and indeed data in general) should be deduplicated; at a minimum it should be *possible* to deduplicate.\n\n**Describe alternatives you've considered**\n- Just keep manually making sure to avoid duplicates\n- Deduplicate manually anywhere the collection is used\n\n**Additional context**\nN/A\n\n### Additional contract requirements\n\n- When a page's data is merged from several sources (for example, a directory data file and the template's front matter) and the same tag is provided more than once, the page's `tags` list must contain that tag only once. This deduplication applies by default, without any configuration change.",
+      "extra": {
+        "pi_event_id": "f879461d",
+        "pi_parent_id": "f7d0c3e9"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T00:52:39.095Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bec4c40e",
+        "pi_parent_id": "f879461d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 2,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

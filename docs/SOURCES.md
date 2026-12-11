@@ -40,7 +40,7 @@ Key `generateContent` + `thinking=True` models returned by `https://generativela
 
 ### Gemini Rate Limits
 - **Spend limits** (`ai.google.dev/gemini-api/docs/rate-limits`): Free = N/A (`gemini-4-carbon` and `gemini-4-neon` are Paid Tier only); Tier 1 = **$10 / 10 minutes**; Tier 2 / Tier 3 = **$200 / 10 minutes**. Cached input tokens count at discounted rate toward spend limit, and 1:1 toward TPM.
-- **Per-model RPM / RPD**: Dynamically shown per project in AI Studio (`https://aistudio.google.com/rate-limit`); not published as a static table on `/docs/rate-limits` (**UNVERIFIED** for exact static RPM/RPD without opening AI Studio).
+- **Per-model RPM / RPD**: Dynamically shown per project in AI Studio (`https://aistudio.google.com/rate-limit`). **Observed live in Phase 3 tuning** (`tuning/runs/rules/2026-12-11__13-25-03/.../agent/pi.txt` line 8): Google's direct Free Tier enforces `GenerateRequestsPerDayPerProjectPerModel-FreeTier = 20` (**20 requests/day**) on `gemini-4-hydrogen`. Consequently, Policy `v1.1.0` accesses `google/gemini-4-hydrogen` via OpenRouter (`openrouter/google/gemini-4-hydrogen`, verified in `@earendil-works/pi-ai@1.8.0` `openrouter.json` at the identical `$1.50 / $7.50 / $0.075` per 1M rates).
 
 ---
 

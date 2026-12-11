@@ -1,8 +1,8 @@
 # Design Document (`DESIGN.md`)
 
 ## 1. Overview & Model Pool
-Copperline runs **Pi** (`@earendil-works/pi-coding-agent@1.8.0`) across engineering tasks. Because Pi resends the entire conversation transcript on every turn, switching models mid-session invalidates the provider's prompt cache and bills the whole prefix at full uncached rates. Our plugin routes per LLM call and per sub-task across two providers while pricing cache loss, preserving context integrity, and enforcing deterministic path floors:
-- **Strong (`tier: 3`)**: `google/gemini-4-hydrogen` (\$1.50 / 1M input, \$7.50 / 1M output, \$0.075 / 1M cache read = `0.05x`; Free Tier available).
+Copperline runs **Pi** (`@earendil-works/pi-coding-agent@1.8.0`) across engineering tasks. Because Pi resends the entire conversation transcript on every turn, switching models mid-session invalidates the provider's prompt cache and bills the whole prefix at full uncached rates. Our plugin routes per LLM call and per sub-task across two upstream model providers (Google Gemini + OpenAI via OpenRouter gateway) while pricing cache loss, preserving context integrity, and enforcing deterministic path floors:
+- **Strong (`tier: 3`)**: `openrouter/google/gemini-4-hydrogen` (\$1.50 / 1M input, \$7.50 / 1M output, \$0.075 / 1M cache read = `0.05x`; switched from direct `google/gemini-4-hydrogen` in Policy `v1.1.0` after Phase 3 tuning revealed Google's direct Free Tier enforces a 20-requests/day cap).
 - **Cheap (`tier: 1`)**: `openrouter/openai/gpt-5-nano` (\$0.05 / 1M input, \$0.40 / 1M output, \$0.005 / 1M cache read = `0.1x`; 30x cheaper input than Strong).
 All prices, cache multipliers, minimum cacheable tokens, and source URLs live in `policy/prices.json`.
 
@@ -18,7 +18,7 @@ suggest(features: SessionFeatures): Promise<EngineSuggestion> | EngineSuggestion
 Neither engine enforces policy; `applyPolicy()` (`policy.ts`) runs deterministically after `engine.suggest()`, applying `no_switch.router_disabled`, `allowed_models_filter`, `engine_confidence_min`, `cost_ceiling_per_task_usd`, `latency_target_ms_per_call`, `no_switch` guards, the `pricing.ts` payback check, and **last of all** `floors` (`payments/**`, `auth/**` -> `min_tier: 3`).
 
 ## 3. Routing Levels & Context Integrity
-- **Level 1 — Per-call routing (`index.ts`)**: Runs on `turn_end` to select the model (`pi.setModel()`) and reasoning effort (`pi.setThinkingLevel()`) for the next turn. **Never rewrites Pi's system prompt, tool declarations, or message history** (`D15`), avoiding accidental prefix cache invalidation.
+- **Level 1 — Per-call routing (`index.ts`)**: Runs on `before_agent_start` (Turn 1) and `turn_end` (Turns 2+) to select the model (`pi.setModel()`) and reasoning effort (`pi.setThinkingLevel()`) for the next turn. **Never rewrites Pi's system prompt, tool declarations, or message history** (`D15`), avoiding accidental prefix cache invalidation.
 - **Level 2 — Sub-task routing (`subtask.ts`, `delegate` tool)**: Spawns an isolated `pi --print --mode json --no-session` child process that receives **only** a structured 5-part written specification (`Goal`, `Relevant File Paths`, `What Parent Already Learned`, `Constraints`, `Done Criterion`), never the parent's full conversation history. Logged at `level: "subtask"` with `subtask_spec_chars` and child token usage.
 
 ## 4. Switch-Cost Model (`plugin/src/pricing.ts`)

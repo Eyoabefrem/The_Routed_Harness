@@ -1,0 +1,298 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a2646b-bd37-718a-99ab-b0179c731b88",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-4-hydrogen"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T09:25:12.883Z",
+      "source": "user",
+      "message": "Formatter breaks special class attribute: `[scrollbar-gutter: stable]`\nThe space before the `stable` keyword is mandatory\n```\n[...]layouts/root.html.heex\n\n  1   1  |<!DOCTYPE html>\n  2     -|<html lang=\"en\" class=\"[scrollbar-gutter: stable]\">\n      2 +|<html lang=\"en\" class=\"stable] :[scrollbar-gutter\">\n  3   3  |  <head>\n  4   4  |    <meta charset=\"utf-8\" />\n         |\n```",
+      "extra": {
+        "pi_event_id": "289e5779",
+        "pi_parent_id": "59ab6b8f"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T09:25:17.328Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8a7dd880",
+        "pi_parent_id": "289e5779",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T09:25:27.792Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2f73ca97",
+        "pi_parent_id": "64776886",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T09:25:51.963Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cc5cca31",
+        "pi_parent_id": "89f3ef35",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T09:29:14.921Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2370641373659811135",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "ls -la"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2370641373659811135",
+            "content": "total 84\ndrwxrwxrwx 12 root root 4096 Feb 23  2026 .\ndrwxr-xr-x  1 root root 4096 Dec 11 09:25 ..\n-rw-r--r--  1 root root   97 Feb 23  2026 .formatter.exs\ndrwxrwxrwx  8 root root 4096 Feb 23  2026 .git\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 .github\n-rw-r--r--  1 root root  652 Feb 23  2026 .gitignore\n-rw-r--r--  1 root root   35 Feb 23  2026 .tool-versions\n-rw-r--r--  1 root root 2228 Feb 23  2026 CHANGELOG.md\n-rw-r--r--  1 root root 1066 Feb 23  2026 LICENSE.md\n-rw-r--r--  1 root root 6302 Feb 23  2026 README.md\ndrwxr-xr-x  3 root root 4096 Feb 23  2026 _build\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 assets\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 bench\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 config\ndrwxr-xr-x 13 root root 4096 Feb 23  2026 deps\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 lib\n-rw-r--r--  1 root root 1480 Feb 23  2026 mix.exs\n-rw-r--r--  1 root root 3029 Feb 23  2026 mix.lock\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 priv\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 test",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1688,
+        "completion_tokens": 38,
+        "cached_tokens": 0,
+        "cost_usd": 0.002817,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 15,
+          "pi_total_tokens": 1726
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9aef9d56",
+        "pi_parent_id": "ee639a29",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qMEba8q3JZnYxs0PhOrA4Qg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T09:31:16.994Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3731885143933287081",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "mix test"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3731885143933287081",
+            "content": "Compiling 5 files (.ex)\nLoading in priv/classes.txt.\nLoading in priv/variants.txt.\nGenerated tailwind_formatter app\n...............................\nFinished in 0.06 seconds (0.00s async, 0.06s sync)\n31 tests, 0 failures\n\nRandomized with seed 687280",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2261,
+        "completion_tokens": 45,
+        "cached_tokens": 0,
+        "cost_usd": 0.003729,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 2306
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b6bd7833",
+        "pi_parent_id": "1175edc7",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "a8Iba6KiGfX4kdUP7qX04Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T09:31:28.598Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_555660157722405310",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "find lib test -type f | sort"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_555660157722405310",
+            "content": "lib/tailwind_formatter.ex\nlib/tailwind_formatter/heex_tokenizer.ex\nlib/tailwind_formatter/order.ex\nlib/tailwind_formatter/phoenix_live_view_html_engine.ex\nlib/tailwind_formatter/phoenix_live_view_tokenizer.ex\ntest/tailwind_formatter_test.exs\ntest/test_helper.exs",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2402,
+        "completion_tokens": 42,
+        "cached_tokens": 0,
+        "cost_usd": 0.0039180000000000005,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13,
+          "pi_total_tokens": 2444
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "77ca6986",
+        "pi_parent_id": "87d1bf6e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "58Iba8mvA9f6xs0PtOTz8Qs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T09:31:28.831Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "615ce7f1",
+        "pi_parent_id": "2c1c7530",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 6351,
+    "total_completion_tokens": 125,
+    "total_cached_tokens": 0,
+    "total_cost_usd": 0.010464000000000001,
+    "total_steps": 8,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 50,
+      "pi_total_tokens": 6476
+    }
+  }
+}

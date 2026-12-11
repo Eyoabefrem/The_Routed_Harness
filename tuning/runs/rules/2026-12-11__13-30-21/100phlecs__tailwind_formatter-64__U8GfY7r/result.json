@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "481b200b-5a23-47d3-8aed-677cc2d7e95b",
+    "task_name": "ibragim-badertdinov/100phlecs__tailwind_formatter-64",
+    "trial_name": "100phlecs__tailwind_formatter-64__U8GfY7r",
+    "trial_uri": "file:///C:/Users/Eyoab/Desktop/work%20documentations/10%20academy/week%201/The_Routed_Harness/tuning/runs/rules/2026-12-11__13-30-21/100phlecs__tailwind_formatter-64__U8GfY7r",
+    "task_id": {
+        "git_url": "https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor",
+        "git_commit_id": "0e0ee91c0e8b09472167ed6edc36dd22dd8e4c09",
+        "path": "tasks\\100phlecs__tailwind_formatter-64"
+    },
+    "source": "swe-rebench-v2.1",
+    "task_checksum": "de48ec4edf325814078a9de0282a4d1df86cb63d2455f3e85678cb9f613742a7",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks\\100phlecs__tailwind_formatter-64",
+            "git_url": "https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor",
+            "git_commit_id": "0e0ee91c0e8b09472167ed6edc36dd22dd8e4c09",
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-v2.1"
+        },
+        "trial_name": "100phlecs__tailwind_formatter-64__U8GfY7r",
+        "trials_dir": "tuning\\runs\\rules\\2026-12-11__13-30-21",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "scripts.harbor_pi_routed:RoutedPi",
+            "import_path": null,
+            "model_name": "gemini/gemini-4-hydrogen",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "extension_dir": "plugin/src",
+                "extension_entry": "index.ts",
+                "routed_config": "rules",
+                "routed_engine": "rules",
+                "routed_disabled": 0
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f29e1d56-41bd-4a9c-9da8-fcd3eb5a4961",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "gemini-4-hydrogen",
+            "provider": "gemini"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "model_usage": {
+            "google/gemini-4-hydrogen": {
+                "n_input_tokens": 0,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 0,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T10:31:42.566840Z",
+    "finished_at": "2026-12-11T10:35:24.908900Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T10:31:42.816746Z",
+        "finished_at": "2026-12-11T10:31:44.391356Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T10:31:44.391356Z",
+        "finished_at": "2026-12-11T10:35:16.354437Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T10:35:16.354437Z",
+        "finished_at": "2026-12-11T10:35:19.111204Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T10:35:19.923827Z",
+        "finished_at": "2026-12-11T10:35:20.992513Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

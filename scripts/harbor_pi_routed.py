@@ -117,31 +117,58 @@ class RoutedPi(Pi):
         else:
             self._extra_extension_arg = None
 
-        # Always configure OpenRouter's openai/gpt-5-nano with maxTokens=4096 so both
-        # OpenRouter-initial runs (B) and Gemini-initial routed runs (rules, llm, Best)
-        # can call or step down to openai/gpt-5-nano without hitting OpenRouter 402 reservation limits.
-        openrouter_model_id = (
-            self.model_name.split("/", 1)[1]
-            if (self.model_name and self.model_name.startswith("openrouter/"))
-            else "openai/gpt-5-nano"
-        )
+        # Always configure both OpenRouter pool models (google/gemini-4-hydrogen and openai/gpt-5-nano)
+        # with maxTokens=4096 and session-affinity caching headers so neither model triggers OpenRouter's
+        # 943k/128k maxTokens credit-reservation HTTP 402 limit.
+        openrouter_compat = {
+            "thinkingFormat": "openrouter",
+            "supportsStrictMode": True,
+            "sendSessionAffinityHeaders": True,
+        }
+        models_list = [
+            {
+                "id": "google/gemini-4-hydrogen",
+                "name": "Google: Gemini 4 Hydrogen",
+                "reasoning": True,
+                "input": ["text"],
+                "cost": {"input": 1.5, "output": 7.5, "cacheRead": 0.075, "cacheWrite": 0.083333},
+                "contextWindow": 1048576,
+                "maxTokens": 4096,
+                "compat": openrouter_compat,
+            },
+            {
+                "id": "openai/gpt-5-nano",
+                "name": "OpenAI: GPT-5 Nano",
+                "reasoning": True,
+                "input": ["text"],
+                "cost": {"input": 0.05, "output": 0.4, "cacheRead": 0.005, "cacheWrite": 0},
+                "contextWindow": 400000,
+                "maxTokens": 4096,
+                "compat": openrouter_compat,
+            },
+        ]
+        if self.model_name and self.model_name.startswith("openrouter/"):
+            req_id = self.model_name.split("/", 1)[1]
+            if not any(m["id"] == req_id for m in models_list):
+                models_list.append(
+                    {
+                        "id": req_id,
+                        "name": req_id,
+                        "reasoning": True,
+                        "input": ["text"],
+                        "cost": {"input": 0.05, "output": 0.4, "cacheRead": 0.005, "cacheWrite": 0},
+                        "contextWindow": 400000,
+                        "maxTokens": 4096,
+                        "compat": openrouter_compat,
+                    }
+                )
         models_cfg = {
             "providers": {
                 "openrouter": {
                     "baseUrl": "https://openrouter.ai/api/v1",
                     "apiKey": "$OPENROUTER_API_KEY",
                     "api": "openai-completions",
-                    "models": [
-                        {
-                            "id": openrouter_model_id,
-                            "name": openrouter_model_id,
-                            "reasoning": True,
-                            "input": ["text"],
-                            "cost": {"input": 0.05, "output": 0.4, "cacheRead": 0.005, "cacheWrite": 0},
-                            "contextWindow": 400000,
-                            "maxTokens": 4096,
-                        }
-                    ],
+                    "models": models_list,
                 }
             }
         }

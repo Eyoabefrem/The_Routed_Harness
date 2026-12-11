@@ -1,0 +1,798 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26453-69d3-7252-8c52-f04d97a24a3d",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-4-hydrogen"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T08:58:38.718Z",
+      "source": "user",
+      "message": "Bug when formatting multiple assigns\nThis seems like a super wierd but severe bug. It seems like when having more than nine assigns in a string interpolation, all following string interpolations will be malformatted!\n\n## Steps to reproduce\n\nFormat the following `.heex` code:\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n```\n\nThe expected outcome is that the code should be the same.\n\n## Outcome\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n```\n\n## Configuration\n\nUsing `tailwind_formatter 0.3.2`, `.formatter.exs`:\n```elixir\n[\n  plugins: [TailwindFormatter],\n  inputs: [\"*.{ex,exs}\", \"priv/*/seeds.exs\", \"{config,lib,test}/**/*.{ex,exs,heex}\"],\n  subdirectories: [\"priv/*/migrations\"]\n]",
+      "extra": {
+        "pi_event_id": "a609b451",
+        "pi_parent_id": "8a99416a"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T08:58:43.352Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14958908642611948406",
+          "function_name": "bash",
+          "arguments": {
+            "command": "ls -la",
+            "timeout": null
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14958908642611948406",
+            "content": "total 68\ndrwxrwxrwx  9 root root 4096 Feb 23  2026 .\ndrwxr-xr-x  1 root root 4096 Dec 11 08:58 ..\n-rw-r--r--  1 root root   97 Feb 23  2026 .formatter.exs\ndrwxrwxrwx  8 root root 4096 Feb 23  2026 .git\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 .github\n-rw-r--r--  1 root root  640 Feb 23  2026 .gitignore\n-rw-r--r--  1 root root 1066 Feb 23  2026 LICENSE.md\n-rw-r--r--  1 root root 5705 Feb 23  2026 README.md\ndrwxr-xr-x  3 root root 4096 Feb 23  2026 _build\ndrwxr-xr-x 19 root root 4096 Feb 23  2026 deps\ndrwxrwxrwx  3 root root 4096 Feb 23  2026 lib\n-rw-r--r--  1 root root 1030 Feb 23  2026 mix.exs\n-rw-r--r--  1 root root 5739 Feb 23  2026 mix.lock\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 priv\ndrwxrwxrwx  2 root root 4096 Feb 23  2026 test",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2025,
+        "completion_tokens": 42,
+        "cached_tokens": 0,
+        "cost_usd": 0.0033525000000000004,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 2067
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fe457d0b",
+        "pi_parent_id": "a609b451",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "P7sba8DeJtOCkdUPn-vJyAY",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T08:58:44.779Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9751468556909593479",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "mix test"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9751468556909593479",
+            "content": "==> mime\nCompiling 1 file (.ex)\nGenerated mime app\n===> Analyzing applications...\n===> Compiling telemetry\n==> phoenix_pubsub\nCompiling 11 files (.ex)\nGenerated phoenix_pubsub app\n==> plug_crypto\nCompiling 5 files (.ex)\nGenerated plug_crypto app\n==> plug\nCompiling 1 file (.erl)\nCompiling 41 files (.ex)\nGenerated plug app\n==> phoenix_html\nCompiling 8 files (.ex)\nGenerated phoenix_html app\n==> phoenix_template\nCompiling 4 files (.ex)\nGenerated phoenix_template app\n==> phoenix_view\nCompiling 1 file (.ex)\nGenerated phoenix_view app\n==> castore\nCompiling 1 file (.ex)\nGenerated castore app\n==> phoenix\nCompiling 69 files (.ex)\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 50 \u00e2\u201d\u201a             Logger.warn(\n    \u00e2\u201d\u201a                    ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/code_reloader/server.ex:50:20: Phoenix.CodeReloader.Server.handle_call/3\n\n     warning: missing parentheses for expression following \"do:\" keyword. Parentheses are required to solve ambiguity inside keywords.\n\n     This error happens when you have function calls without parentheses inside keywords. For example:\n\n         function(arg, one: nested_call a, b, c)\n         function(arg, one: if expr, do: :this, else: :that)\n\n     In the examples above, we don't know if the arguments \"b\" and \"c\" apply to the function \"function\" or \"nested_call\". Or if the keywords \"do\" and \"else\" apply to the function \"function\" or \"if\". You can solve this by explicitly adding parentheses:\n\n         function(arg, one: if(expr, do: :this, else: :that))\n         function(arg, one: nested_call(a, b, c))\n\n     Ambiguity found at:\n     \u00e2\u201d\u201a\n 998 \u00e2\u201d\u201a   defp get_disposition_type(other), do: raise ArgumentError, \"expected :disposition to be :attachment or :inline, got: #{inspect(other)}\"\n     \u00e2\u201d\u201a   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/controller.ex:998\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 34 \u00e2\u201d\u201a             Logger.warn(\"no configuration found for otp_app #{inspect(otp_app)} and module #{inspect(mod)}\")\n    \u00e2\u201d\u201a                    ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:34:20: Phoenix.Endpoint.Supervisor.init/1\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 57 \u00e2\u201d\u201a       Logger.warn(\":instrumenters configuration for #{inspect(mod)} is deprecated and has no effect\")\n    \u00e2\u201d\u201a              ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:57:14: Phoenix.Endpoint.Supervisor.init/1\n\n    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n    \u00e2\u201d\u201a\n 78 \u00e2\u201d\u201a       Logger.warn \"\"\"\n    \u00e2\u201d\u201a              ~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:78:14: Phoenix.Endpoint.Supervisor.pubsub_children/2\n\n     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n     \u00e2\u201d\u201a\n 264 \u00e2\u201d\u201a       Logger.warn(\"url: [host: ...] configuration value #{inspect(host)} for #{inspect(endpoint)} is invalid\")\n     \u00e2\u201d\u201a              ~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/endpoint/supervisor.ex:264:14: Phoenix.Endpoint.Supervisor.build_url/2\n\n      warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n      \u00e2\u201d\u201a\n 1009 \u00e2\u201d\u201a       Logger.warn \"send_download/3 has been invoked during an AJAX request. \" <>\n      \u00e2\u201d\u201a              ~\n      \u00e2\u201d\u201a\n      \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/controller.ex:1009:14: Phoenix.Controller.warn_if_ajax/1\n\n    warning: missing parentheses for expression following \"do:\" keyword. Parentheses are required to solve ambiguity inside keywords.\n\n    This error happens when you have function calls without parentheses inside keywords. For example:\n\n        function(arg, one: nested_call a, b, c)\n        function(arg, one: if expr, do: :this, else: :that)\n\n    In the examples above, we don't know if the arguments \"b\" and \"c\" apply to the function \"function\" or \"nested_call\". Or if the keywords \"do\" and \"else\" apply to the function \"function\" or \"if\". You can solve this by explicitly adding parentheses:\n\n        function(arg, one: if(expr, do: :this, else: :that))\n        function(arg, one: nested_call(a, b, c))\n\n    Ambiguity found at:\n    \u00e2\u201d\u201a\n 71 \u00e2\u201d\u201a     unless actions -- supported_actions == [], do: raise ArgumentError, \"\"\"\n    \u00e2\u201d\u201a     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    \u00e2\u201d\u201a\n    \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/router/resource.ex:71\n\n     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead\n     \u00e2\u201d\u201a\n 610 \u00e2\u201d\u201a         Logger.warn fn -> \"Ignoring unmatched topic \\\"#{topic}\\\" in #{inspect(socket.handler)}\" end\n     \u00e2\u201d\u201a                ~\n     \u00e2\u201d\u201a\n     \u00e2\u201d\u201d\u00e2\u201d\u20ac lib/phoenix/socket.ex:610:16: Phoenix.Socket.handle_in/4\n\nGenerated phoenix app\n==> phoenix_live_view\nCompiling 33 files (.ex)\nGenerated phoenix_live_view app\n==> tailwind_formatter\nCompiling 3 files (.ex)\nGenerated tailwind_formatter app\nwarning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n............................\nFinished in 0.07 seconds (0.00s async, 0.07s sync)\n28 tests, 0 failures\n\nRandomized with seed 78327",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2475,
+        "completion_tokens": 46,
+        "cached_tokens": 0,
+        "cost_usd": 0.0040575,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 23,
+          "pi_total_tokens": 2521
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f28c45b2",
+        "pi_parent_id": "3aa9ac54",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Q7sba_T0KoKp28oPz4SngA0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T08:59:01.216Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5733121175488105271",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find lib test -type f | sort",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5733121175488105271",
+            "content": "lib/tailwind_formatter.ex\nlib/tailwind_formatter/defaults.ex\nlib/tailwind_formatter/multi_formatter.ex\ntest/multi_formatter_test.exs\ntest/tailwind_formatter_test.exs\ntest/test_helper.exs",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4072,
+        "completion_tokens": 55,
+        "cached_tokens": 0,
+        "cost_usd": 0.0065205,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 4127
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ba3de921",
+        "pi_parent_id": "12d6b286",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Ursba5OcKrarkdUP7JGiiAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T08:59:09.211Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5721935854210431969",
+          "function_name": "read",
+          "arguments": {
+            "path": "lib/tailwind_formatter.ex",
+            "offset": 1,
+            "limit": 500
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5721935854210431969",
+            "content": "defmodule TailwindFormatter do\n  @external_resource \"README.md\"\n  @moduledoc \"README.md\"\n             |> File.read!()\n             |> String.split(\"<!-- MDOC !-->\")\n             |> Enum.fetch!(1)\n\n  alias TailwindFormatter.Defaults\n\n  if Version.match?(System.version(), \">= 1.13.0\") do\n    @behaviour Mix.Tasks.Format\n  end\n\n  def features(_opts) do\n    [sigils: [:H], extensions: [\".heex\"]]\n  end\n\n  def format(contents, _opts) do\n    {:ok, contents} = validate_inline_fns(contents)\n\n    {:ok, placeholder_contents, dynamic_classes} = placehold_dynamic_classes(contents)\n\n    sorted_html =\n      Regex.replace(Defaults.class_regex(), placeholder_contents, fn class_html_attr ->\n        [class_attr, class_val] = String.split(class_html_attr, ~r/[=:]/, parts: 2)\n        needs_curlies = String.match?(class_val, ~r/{/)\n        maybe_concatenated = String.match?(class_val, ~r/<>/)\n\n        trimmed_classes =\n          class_val\n          |> String.trim()\n          |> String.trim(\"{\")\n          |> String.trim(\"}\")\n          |> String.trim(\"\\\"\")\n          |> String.trim()\n\n        [trimmed_classes, concatenation] =\n          if maybe_concatenated do\n            String.split(trimmed_classes, ~r/\" <>/)\n          else\n            [trimmed_classes, \"\"]\n          end\n\n        if trimmed_classes == \"\" or Regex.match?(Defaults.invalid_input_regex(), trimmed_classes) do\n          class_html_attr\n        else\n          sorted_list =\n            trimmed_classes\n            |> String.split()\n            |> sort_variant_chains()\n            |> sort()\n            |> Enum.join(\" \")\n            |> then(fn sorted ->\n              if maybe_concatenated do\n                sorted <> \" \\\" <>\" <> concatenation\n              else\n                sorted\n              end\n            end)\n\n          delimiter = if String.contains?(class_html_attr, \"class:\"), do: \": \", else: \"=\"\n\n          class_attr <> delimiter <> wrap_classes(sorted_list, needs_curlies)\n        end\n      end)\n\n    undo_placeholders(sorted_html, dynamic_classes)\n  end\n\n  defp validate_inline_fns(contents) do\n    Regex.scan(Defaults.func_regex(), contents, capture: :all_but_first)\n    |> Enum.map(&List.first/1)\n    |> Enum.each(fn elixir_fn ->\n      case Code.string_to_quoted(elixir_fn) do\n        {:error, {_meta, msg, tok}} ->\n          raise ArgumentError, \"Invalid inlined elixir function:\\n #{elixir_fn} -- #{msg}#{tok}\"\n\n        {:ok, _quoted} ->\n          :ok\n      end\n    end)\n\n    {:ok, contents}\n  end\n\n  defp placehold_dynamic_classes(contents) do\n    dynamic_classes =\n      Regex.scan(Defaults.dynamic_class_regex(), contents, capture: :first)\n      |> List.flatten()\n      |> Enum.with_index()\n\n    placeholder_contents =\n      dynamic_classes\n      |> Enum.reduce(contents, fn\n        {dynamic_class, index}, contents ->\n          String.replace(contents, dynamic_class, \"$#{index}\")\n      end)\n\n    {:ok, placeholder_contents, dynamic_classes}\n  end\n\n  defp undo_placeholders(sorted_html, dynamic_classes) do\n    dynamic_classes\n    |> Enum.reduce(sorted_html, fn\n      {dynamic_class, index}, html ->\n        String.replace(html, \"$#{index}\", dynamic_class)\n    end)\n  end\n\n  defp wrap_classes(class_list, with_curlies) do\n    if with_curlies do\n      \"{\\\"\" <> class_list <> \"\\\"}\"\n    else\n      \"\\\"\" <> class_list <> \"\\\"\"\n    end\n  end\n\n  defp sort([]) do\n    []\n  end\n\n  defp sort(class_list) do\n    {variants, base_classes} = separate(class_list)\n    base_sorted = sort_base_classes(base_classes)\n    variant_sorted = sort_variant_classes(variants)\n\n    base_sorted ++ variant_sorted\n  end\n\n  defp separate(class_list) do\n    Enum.split_with(class_list, &variant?/1)\n  end\n\n  defp variant?(class) do\n    String.contains?(class, \":\")\n  end\n\n  defp placeholder?(class) do\n    String.contains?(class, \"$\")\n  end\n\n  defp get_sort_position(class) do\n    if placeholder?(class) do\n      class\n      |> String.trim(\"$\")\n      |> String.to_integer()\n      # offset to make sure fns are sorted to front\n      |> then(fn position -> position - 1_000_000 end)\n    else\n      Map.get(Defaults.class_order(), class, -1)\n    end\n  end\n\n  defp sort_base_classes(base_classes) do\n    base_classes\n    |> Enum.map(fn class ->\n      sort_number = get_sort_position(class)\n      {sort_number, class}\n    end)\n    |> Enum.sort_by(&elem(&1, 0))\n    |> Enum.map(&elem(&1, 1))\n  end\n\n  defp sort_variant_classes(variants) do\n    variants\n    |> group_by_first_variant()\n    |> sort_variant_groups()\n    |> sort_classes_per_variant()\n    |> grouped_variants_to_list()\n  end\n\n  defp group_by_first_variant(variants) do\n    variants\n    |> Enum.map(&String.split(&1, \":\", parts: 2))\n    |> Enum.group_by(&List.first/1, &List.last/1)\n  end\n\n  defp sort_variant_groups(variant_groups) do\n    variant_groups\n    |> Enum.map(fn variant_group ->\n      variant = elem(variant_group, 0)\n      sort_number = Map.get(Defaults.variant_order(), variant, -1)\n\n      {sort_number, variant_group}\n    end)\n    |> Enum.sort_by(&elem(&1, 0))\n    |> Enum.map(&elem(&1, 1))\n  end\n\n  defp sort_classes_per_variant(grouped_variants) do\n    Enum.map(grouped_variants, fn variant_group ->\n      {variant, classes_and_variants} = variant_group\n      {variant, sort(classes_and_variants)}\n    end)\n  end\n\n  defp grouped_variants_to_list(grouped_variants) do\n    Enum.flat_map(grouped_variants, fn variant_group ->\n      {variant, base_classes} = variant_group\n\n      Enum.map(base_classes, fn class ->\n        \"#{variant}:#{class}\"\n      end)\n    end)\n  end\n\n  defp sort_variant_chains(variants) do\n    variants\n    |> Enum.map(&String.split(&1, \":\"))\n    |> Enum.map(&sort_inverse_variant_order/1)\n    |> Enum.map(&Enum.join(&1, \":\"))\n  end\n\n  defp sort_inverse_variant_order(variants) do\n    variants\n    |> Enum.map(fn variant ->\n      sort_number = Map.get(Defaults.variant_order(), variant, -1)\n      {sort_number, variant}\n    end)\n    |> Enum.sort_by(&elem(&1, 0), :desc)\n    |> Enum.map(&elem(&1, 1))\n  end\nend",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4203,
+        "completion_tokens": 66,
+        "cached_tokens": 2023,
+        "cost_usd": 0.003916725,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 4269
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5070ec5b",
+        "pi_parent_id": "8cf91be2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Vbsba5v_F-WS3boPypagwQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T08:59:14.735Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8607345364134805707",
+          "function_name": "read",
+          "arguments": {
+            "path": "lib/tailwind_formatter/defaults.ex",
+            "offset": 1,
+            "limit": 500
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8607345364134805707",
+            "content": "defmodule TailwindFormatter.Defaults do\n  @moduledoc false\n  @class_pattern ~r/(?:class\\s*(?:=|:)\\s*)((\\{)|('|\"))(.|\\s)*?(?(2)\\}|(\"|'))/i\n  @inline_func_pattern ~r/#\\{((?:(?:(?!(#\\{|\\})).)|(?R))*)\\}/i\n  @dynamic_classes ~r/[[:alnum:]-]*#\\{([^}]+)\\}*/i\n  @invalid_input ~r/[^_a-zA-Z0-9\\$\\s\\-:\\[\\]\\/\\.\\#]+/\n\n  @variants \"priv/variants.txt\"\n            |> File.read!()\n            |> String.split(~r/\\R/)\n            |> Enum.with_index()\n            |> Map.new()\n\n  @classes \"priv/classes.txt\"\n           |> File.read!()\n           |> String.split(~r/\\R/)\n           |> Enum.with_index()\n           |> Map.new()\n\n  def variant_order() do\n    @variants\n  end\n\n  def class_regex() do\n    @class_pattern\n  end\n\n  def invalid_input_regex() do\n    @invalid_input\n  end\n\n  def func_regex() do\n    @inline_func_pattern\n  end\n\n  def dynamic_class_regex() do\n    @dynamic_classes\n  end\n\n  def class_order() do\n    @classes\n  end\nend",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6143,
+        "completion_tokens": 104,
+        "cached_tokens": 2154,
+        "cost_usd": 0.00692505,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 69,
+          "pi_total_tokens": 6247
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ffccfaf6",
+        "pi_parent_id": "ca05d22c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Xbsba9atHv-bkdUPpLXZgQI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T08:59:26.528Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15802957668378047865",
+          "function_name": "read",
+          "arguments": {
+            "limit": 500,
+            "path": "test/tailwind_formatter_test.exs",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15802957668378047865",
+            "content": "defmodule TailwindFormatterTest do\n  use ExUnit.Case\n  doctest TailwindFormatter\n\n  alias TailwindFormatter\n\n  defp assert_formatter_output(input, expected, dot_formatter_opts \\\\ []) do\n    first_pass = TailwindFormatter.format(input, dot_formatter_opts)\n    assert first_pass == expected\n\n    second_pass = TailwindFormatter.format(first_pass, dot_formatter_opts)\n    assert second_pass == expected\n  end\n\n  defp assert_formatter_raise(input, dot_formatter_opts \\\\ []) do\n    assert_raise ArgumentError, fn ->\n      TailwindFormatter.format(input, dot_formatter_opts)\n    end\n  end\n\n  test \"works\" do\n    input = \"\"\"\n    <div class=\"text-sm potato sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"handles and sorts chained variants\" do\n    input = \"\"\"\n    <div class=\"odd:decoration-slate-50 uppercase tomato disabled:sm:text-lg text-sm dark:disabled:sm:lg:group-hover:text-blue-500 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-2xl\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"tomato text-sm uppercase odd:decoration-slate-50 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg sm:disabled:text-2xl lg:sm:dark:group-hover:disabled:text-blue-500\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"removes excess whitespace\" do\n    input = \"\"\"\n    <div class=\"text-sm     sm:hover:bg-gray-500 tomato     sm:lowercase uppercase sm:hover:bg-unknown-500    sm:disabled:text-lg\n\n    \"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"tomato text-sm uppercase sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports phx-* variants\" do\n    input = \"\"\"\n    <div class=\"phx-click-loading:animate-pulse grow flex shrink disabled:bg-gray-500\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"flex shrink grow disabled:bg-gray-500 phx-click-loading:animate-pulse\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports inline elixir code\" do\n    input = ~S\"\"\"\n    <div class={\"text-sm #{if false, do: \"bg-white\"} potato sm:lowercase uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} potato text-sm uppercase sm:lowercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports multiple inline elixir codes\" do\n    input = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <div class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"supports eex templating code\" do\n    input = ~S\"\"\"\n    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\n        class: \"text-emerald-300 flex-col justify-between flex md:items-center\" do %>\n        <span class=\"text-slate-50 p-2 m-2 text-4xl font-semibold\">dashboard</span>\n    <% end %>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\n        class: \"flex flex-col justify-between text-emerald-300 md:items-center\" do %>\n        <span class=\"m-2 p-2 text-4xl font-semibold text-slate-50\">dashboard</span>\n    <% end %>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"regex allows multiple attributes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"dynamic classes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   grid-cols-#{@test} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"grid-cols-#{@test} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"dynamic varient classes\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   lg:grid-cols-#{@test} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"potato text-sm uppercase sm:lowercase lg:grid-cols-#{@test}\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"allows comparisons inline elixir\" do\n    input = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"allows string concatenation\" do\n    input = ~S\"\"\"\n        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"handles empty classes\" do\n    input = ~S\"\"\"\n      <a class=\"\"></a>\n      <a class={\"\"} id={\"id\"}></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n      <a class=\"\"></a>\n      <a class={\"\"} id={\"id\"}></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"decimal classes are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 py-3.5 px-3.5 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 px-3.5 py-3.5 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"classes with backslash are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 -inset-1/2 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 -inset-1/2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"classes with hash are sorted\" do\n    input = \"\"\"\n    <div class=\"text-sm potato bg-[#333] unknown1 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato bg-[#333] unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"keep consistent format order for unknown classes\" do\n    input = \"\"\"\n    <div class=\"text-sm potato unknown1 unknown2 sm:lowercase uppercase\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"potato unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"variant ordering keeps prose-* as last variant\" do\n    input = \"\"\"\n    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\n    \"\"\"\n\n    expected = \"\"\"\n    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"larger css with unknown classes\" do\n    input = ~S\"\"\"\n    <a class=\"bg-colorGreen-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-colorGreen-500 hover:shadow-md hover:text-lg focus:bg-colorGreen-600 focus:ring-colorGreen-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\n      id=\"testing\"\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a class=\"bg-colorGreen-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-colorGreen-500 hover:text-lg hover:shadow-md focus:bg-colorGreen-600 focus:ring-colorGreen-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\n      id=\"testing\"\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"larger css with known classes\" do\n    input = ~S\"\"\"\n    <a class=\"bg-green-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-green-500 hover:shadow-md hover:text-lg focus:bg-green-600 focus:ring-green-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\n      id=\"testing\"\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a class=\"inline-block rounded-lg bg-green-400 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-green-500 hover:text-lg hover:shadow-md focus:bg-green-600 focus:shadow-sm focus:ring-4 focus:ring-green-500 focus:ring-opacity-50\"\n      id=\"testing\"\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"placeholding does not change anything outside of class attr\" do\n    input = ~S\"\"\"\n    <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\n      id=\"testing-#{@id}\"\n      href=\"#\"></a>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <a class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\n      id=\"testing-#{@id}\"\n      href=\"#\"></a>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"can handle multiple interpolated strings\" do\n    input = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  describe \"aborts on bad input\" do\n    test \"missing final quote\" do\n      input = ~S\"\"\"\n      <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\n        id=\"testing \n        href=\"#\"></a>\n      \"\"\"\n\n      expected = ~S\"\"\"\n      <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\n        id=\"testing \n        href=\"#\"></a>\n      \"\"\"\n\n      assert_formatter_output(input, expected)\n    end\n\n    test \"custom variant does not flip\" do\n      input = ~S\"\"\"\n      <a class=\" p-10  mx-auto xs:p-0 md:w-full md:max-w-md\"\n      id=\"testing\n      href=\"#\"></a>\n      \"\"\"\n\n      expected = ~S\"\"\"\n      <a class=\"mx-auto p-10 xs:p-0 md:w-full md:max-w-md\"\n      id=\"testing\n      href=\"#\"></a>\n      \"\"\"\n\n      assert_formatter_output(input, expected)\n    end\n\n    test \"incomplete inline elixir\" do\n      input = ~S\"\"\"\n      <a class={\"#{if false, do: \"bg-white\" text-sm potato sm:lowercase uppercase\"\n        id=\"testing\n        href=\"#\"></a>\n      \"\"\"\n\n      output = ~S\"\"\"\n      <a class={\"#{if false, do: \"bg-white\" text-sm potato sm:lowercase uppercase\"\n        id=\"testing\n        href=\"#\"></a>\n      \"\"\"\n\n      assert_formatter_output(input, output)\n    end\n\n    test \"invalid elixir fn\" do\n      input = ~S\"\"\"\n      <a class={\"#{if false, do: } text-sm potato sm:lowercase uppercase\"\n        id=\"testing\n        href=\"#\"></a>\n      \"\"\"\n\n      assert_formatter_raise(input)\n    end\n\n    test \"missing number tag inline elixir\" do\n      input = ~S\"\"\"\n      <a class={\"{if false, do: \"bg-white\"} text-sm potato sm:lowercase uppercase\"}\n        id=\"testing \n        href=\"#\"></a>\n      \"\"\"\n\n      expected = ~S\"\"\"\n      <a class={\"{if false, do: \"bg-white\"} text-sm potato sm:lowercase uppercase\"}\n        id=\"testing \n        href=\"#\"></a>\n      \"\"\"\n\n      assert_formatter_output(input, expected)\n    end\n  end\nend",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6602,
+        "completion_tokens": 51,
+        "cached_tokens": 4094,
+        "cost_usd": 0.004451549999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 6653
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6d209d03",
+        "pi_parent_id": "b7862934",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Yrsba5yXPL6YkdUPstPZ0QI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T09:02:04.332Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "reasoning_content": "**Analyzing dynamic class placeholder functions**\n\nI am inspecting the `placehold_dynamic_classes` and `undo_placeholders` functions to understand how dynamic classes are matched using regex and extracted. By examining `Defaults.dynamic_class_regex()`, I can trace how the contents are scanned and flattened to handle these class placeholders effectively.\n\n**Evaluating replacement index collision bugs**\n\nI see the core issue now. `String.replace` substitutes every matching instance globally. When multiple identical dynamic classes exist, replacing them sequentially by index fails because the first substitution consumes all subsequent matches, causing index mismatches and leaving later reduction steps ineffective.\n\n**Uncovering severe global replacement bugs**\n\nI have just identified a critical flaw involving prefix collisions and global string replacement. Because `String.replace` matches globally and placeholder indices like `$1` prefix `$10`, successive index restoration mutates unintended tokens, corrupting the original HTML structure and causing cascading placeholder misalignments.\n\n**Investigating regex matching scope boundaries**\n\nI am now realizing that applying placeholder logic globally risks severe nested token corruption when dynamic class contents themselves contain index patterns. I need to re-evaluate why `placehold_dynamic_classes` runs across the entire document rather than restricting its scope strictly to identified HTML class attributes.\n\n**Deconstructing dynamic class regex matching**\n\nI am tracing how the dynamic class regex identifies interpolations and handles prefixes like `lg:` before placeholders. By analyzing specific edge cases like `#{if false, do: \"bg-white\"}`, I am confirming why preprocessing placeholders must occur prior to standard class sorting to prevent premature non-greedy evaluation stops.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11303353319942915239",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"placeholder\\|dynamic_class\\|\\$\" lib/ test/",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11303353319942915239",
+            "content": "lib/tailwind_formatter.ex:1:defmodule TailwindFormatter do\nlib/tailwind_formatter.ex:2:  @external_resource \"README.md\"\nlib/tailwind_formatter.ex:3:  @moduledoc \"README.md\"\nlib/tailwind_formatter.ex:4:             |> File.read!()\nlib/tailwind_formatter.ex:5:             |> String.split(\"<!-- MDOC !-->\")\nlib/tailwind_formatter.ex:6:             |> Enum.fetch!(1)\nlib/tailwind_formatter.ex:7:\nlib/tailwind_formatter.ex:8:  alias TailwindFormatter.Defaults\nlib/tailwind_formatter.ex:9:\nlib/tailwind_formatter.ex:10:  if Version.match?(System.version(), \">= 1.13.0\") do\nlib/tailwind_formatter.ex:11:    @behaviour Mix.Tasks.Format\nlib/tailwind_formatter.ex:12:  end\nlib/tailwind_formatter.ex:13:\nlib/tailwind_formatter.ex:14:  def features(_opts) do\nlib/tailwind_formatter.ex:15:    [sigils: [:H], extensions: [\".heex\"]]\nlib/tailwind_formatter.ex:16:  end\nlib/tailwind_formatter.ex:17:\nlib/tailwind_formatter.ex:18:  def format(contents, _opts) do\nlib/tailwind_formatter.ex:19:    {:ok, contents} = validate_inline_fns(contents)\nlib/tailwind_formatter.ex:20:\nlib/tailwind_formatter.ex:21:    {:ok, placeholder_contents, dynamic_classes} = placehold_dynamic_classes(contents)\nlib/tailwind_formatter.ex:22:\nlib/tailwind_formatter.ex:23:    sorted_html =\nlib/tailwind_formatter.ex:24:      Regex.replace(Defaults.class_regex(), placeholder_contents, fn class_html_attr ->\nlib/tailwind_formatter.ex:25:        [class_attr, class_val] = String.split(class_html_attr, ~r/[=:]/, parts: 2)\nlib/tailwind_formatter.ex:26:        needs_curlies = String.match?(class_val, ~r/{/)\nlib/tailwind_formatter.ex:27:        maybe_concatenated = String.match?(class_val, ~r/<>/)\nlib/tailwind_formatter.ex:28:\nlib/tailwind_formatter.ex:29:        trimmed_classes =\nlib/tailwind_formatter.ex:30:          class_val\nlib/tailwind_formatter.ex:31:          |> String.trim()\nlib/tailwind_formatter.ex:32:          |> String.trim(\"{\")\nlib/tailwind_formatter.ex:33:          |> String.trim(\"}\")\nlib/tailwind_formatter.ex:34:          |> String.trim(\"\\\"\")\nlib/tailwind_formatter.ex:35:          |> String.trim()\nlib/tailwind_formatter.ex:36:\nlib/tailwind_formatter.ex:37:        [trimmed_classes, concatenation] =\nlib/tailwind_formatter.ex:38:          if maybe_concatenated do\nlib/tailwind_formatter.ex:39:            String.split(trimmed_classes, ~r/\" <>/)\nlib/tailwind_formatter.ex:40:          else\nlib/tailwind_formatter.ex:41:            [trimmed_classes, \"\"]\nlib/tailwind_formatter.ex:42:          end\nlib/tailwind_formatter.ex:43:\nlib/tailwind_formatter.ex:44:        if trimmed_classes == \"\" or Regex.match?(Defaults.invalid_input_regex(), trimmed_classes) do\nlib/tailwind_formatter.ex:45:          class_html_attr\nlib/tailwind_formatter.ex:46:        else\nlib/tailwind_formatter.ex:47:          sorted_list =\nlib/tailwind_formatter.ex:48:            trimmed_classes\nlib/tailwind_formatter.ex:49:            |> String.split()\nlib/tailwind_formatter.ex:50:            |> sort_variant_chains()\nlib/tailwind_formatter.ex:51:            |> sort()\nlib/tailwind_formatter.ex:52:            |> Enum.join(\" \")\nlib/tailwind_formatter.ex:53:            |> then(fn sorted ->\nlib/tailwind_formatter.ex:54:              if maybe_concatenated do\nlib/tailwind_formatter.ex:55:                sorted <> \" \\\" <>\" <> concatenation\nlib/tailwind_formatter.ex:56:              else\nlib/tailwind_formatter.ex:57:                sorted\nlib/tailwind_formatter.ex:58:              end\nlib/tailwind_formatter.ex:59:            end)\nlib/tailwind_formatter.ex:60:\nlib/tailwind_formatter.ex:61:          delimiter = if String.contains?(class_html_attr, \"class:\"), do: \": \", else: \"=\"\nlib/tailwind_formatter.ex:62:\nlib/tailwind_formatter.ex:63:          class_attr <> delimiter <> wrap_classes(sorted_list, needs_curlies)\nlib/tailwind_formatter.ex:64:        end\nlib/tailwind_formatter.ex:65:      end)\nlib/tailwind_formatter.ex:66:\nlib/tailwind_formatter.ex:67:    undo_placeholders(sorted_html, dynamic_classes)\nlib/tailwind_formatter.ex:68:  end\nlib/tailwind_formatter.ex:69:\nlib/tailwind_formatter.ex:70:  defp validate_inline_fns(contents) do\nlib/tailwind_formatter.ex:71:    Regex.scan(Defaults.func_regex(), contents, capture: :all_but_first)\nlib/tailwind_formatter.ex:72:    |> Enum.map(&List.first/1)\nlib/tailwind_formatter.ex:73:    |> Enum.each(fn elixir_fn ->\nlib/tailwind_formatter.ex:74:      case Code.string_to_quoted(elixir_fn) do\nlib/tailwind_formatter.ex:75:        {:error, {_meta, msg, tok}} ->\nlib/tailwind_formatter.ex:76:          raise ArgumentError, \"Invalid inlined elixir function:\\n #{elixir_fn} -- #{msg}#{tok}\"\nlib/tailwind_formatter.ex:77:\nlib/tailwind_formatter.ex:78:        {:ok, _quoted} ->\nlib/tailwind_formatter.ex:79:          :ok\nlib/tailwind_formatter.ex:80:      end\nlib/tailwind_formatter.ex:81:    end)\nlib/tailwind_formatter.ex:82:\nlib/tailwind_formatter.ex:83:    {:ok, contents}\nlib/tailwind_formatter.ex:84:  end\nlib/tailwind_formatter.ex:85:\nlib/tailwind_formatter.ex:86:  defp placehold_dynamic_classes(contents) do\nlib/tailwind_formatter.ex:87:    dynamic_classes =\nlib/tailwind_formatter.ex:88:      Regex.scan(Defaults.dynamic_class_regex(), contents, capture: :first)\nlib/tailwind_formatter.ex:89:      |> List.flatten()\nlib/tailwind_formatter.ex:90:      |> Enum.with_index()\nlib/tailwind_formatter.ex:91:\nlib/tailwind_formatter.ex:92:    placeholder_contents =\nlib/tailwind_formatter.ex:93:      dynamic_classes\nlib/tailwind_formatter.ex:94:      |> Enum.reduce(contents, fn\nlib/tailwind_formatter.ex:95:        {dynamic_class, index}, contents ->\nlib/tailwind_formatter.ex:96:          String.replace(contents, dynamic_class, \"$#{index}\")\nlib/tailwind_formatter.ex:97:      end)\nlib/tailwind_formatter.ex:98:\nlib/tailwind_formatter.ex:99:    {:ok, placeholder_contents, dynamic_classes}\nlib/tailwind_formatter.ex:100:  end\nlib/tailwind_formatter.ex:101:\nlib/tailwind_formatter.ex:102:  defp undo_placeholders(sorted_html, dynamic_classes) do\nlib/tailwind_formatter.ex:103:    dynamic_classes\nlib/tailwind_formatter.ex:104:    |> Enum.reduce(sorted_html, fn\nlib/tailwind_formatter.ex:105:      {dynamic_class, index}, html ->\nlib/tailwind_formatter.ex:106:        String.replace(html, \"$#{index}\", dynamic_class)\nlib/tailwind_formatter.ex:107:    end)\nlib/tailwind_formatter.ex:108:  end\nlib/tailwind_formatter.ex:109:\nlib/tailwind_formatter.ex:110:  defp wrap_classes(class_list, with_curlies) do\nlib/tailwind_formatter.ex:111:    if with_curlies do\nlib/tailwind_formatter.ex:112:      \"{\\\"\" <> class_list <> \"\\\"}\"\nlib/tailwind_formatter.ex:113:    else\nlib/tailwind_formatter.ex:114:      \"\\\"\" <> class_list <> \"\\\"\"\nlib/tailwind_formatter.ex:115:    end\nlib/tailwind_formatter.ex:116:  end\nlib/tailwind_formatter.ex:117:\nlib/tailwind_formatter.ex:118:  defp sort([]) do\nlib/tailwind_formatter.ex:119:    []\nlib/tailwind_formatter.ex:120:  end\nlib/tailwind_formatter.ex:121:\nlib/tailwind_formatter.ex:122:  defp sort(class_list) do\nlib/tailwind_formatter.ex:123:    {variants, base_classes} = separate(class_list)\nlib/tailwind_formatter.ex:124:    base_sorted = sort_base_classes(base_classes)\nlib/tailwind_formatter.ex:125:    variant_sorted = sort_variant_classes(variants)\nlib/tailwind_formatter.ex:126:\nlib/tailwind_formatter.ex:127:    base_sorted ++ variant_sorted\nlib/tailwind_formatter.ex:128:  end\nlib/tailwind_formatter.ex:129:\nlib/tailwind_formatter.ex:130:  defp separate(class_list) do\nlib/tailwind_formatter.ex:131:    Enum.split_with(class_list, &variant?/1)\nlib/tailwind_formatter.ex:132:  end\nlib/tailwind_formatter.ex:133:\nlib/tailwind_formatter.ex:134:  defp variant?(class) do\nlib/tailwind_formatter.ex:135:    String.contains?(class, \":\")\nlib/tailwind_formatter.ex:136:  end\nlib/tailwind_formatter.ex:137:\nlib/tailwind_formatter.ex:138:  defp placeholder?(class) do\nlib/tailwind_formatter.ex:139:    String.contains?(class, \"$\")\nlib/tailwind_formatter.ex:140:  end\nlib/tailwind_formatter.ex:141:\nlib/tailwind_formatter.ex:142:  defp get_sort_position(class) do\nlib/tailwind_formatter.ex:143:    if placeholder?(class) do\nlib/tailwind_formatter.ex:144:      class\nlib/tailwind_formatter.ex:145:      |> String.trim(\"$\")\nlib/tailwind_formatter.ex:146:      |> String.to_integer()\nlib/tailwind_formatter.ex:147:      # offset to make sure fns are sorted to front\nlib/tailwind_formatter.ex:148:      |> then(fn position -> position - 1_000_000 end)\nlib/tailwind_formatter.ex:149:    else\nlib/tailwind_formatter.ex:150:      Map.get(Defaults.class_order(), class, -1)\nlib/tailwind_formatter.ex:151:    end\nlib/tailwind_formatter.ex:152:  end\nlib/tailwind_formatter.ex:153:\nlib/tailwind_formatter.ex:154:  defp sort_base_classes(base_classes) do\nlib/tailwind_formatter.ex:155:    base_classes\nlib/tailwind_formatter.ex:156:    |> Enum.map(fn class ->\nlib/tailwind_formatter.ex:157:      sort_number = get_sort_position(class)\nlib/tailwind_formatter.ex:158:      {sort_number, class}\nlib/tailwind_formatter.ex:159:    end)\nlib/tailwind_formatter.ex:160:    |> Enum.sort_by(&elem(&1, 0))\nlib/tailwind_formatter.ex:161:    |> Enum.map(&elem(&1, 1))\nlib/tailwind_formatter.ex:162:  end\nlib/tailwind_formatter.ex:163:\nlib/tailwind_formatter.ex:164:  defp sort_variant_classes(variants) do\nlib/tailwind_formatter.ex:165:    variants\nlib/tailwind_formatter.ex:166:    |> group_by_first_variant()\nlib/tailwind_formatter.ex:167:    |> sort_variant_groups()\nlib/tailwind_formatter.ex:168:    |> sort_classes_per_variant()\nlib/tailwind_formatter.ex:169:    |> grouped_variants_to_list()\nlib/tailwind_formatter.ex:170:  end\nlib/tailwind_formatter.ex:171:\nlib/tailwind_formatter.ex:172:  defp group_by_first_variant(variants) do\nlib/tailwind_formatter.ex:173:    variants\nlib/tailwind_formatter.ex:174:    |> Enum.map(&String.split(&1, \":\", parts: 2))\nlib/tailwind_formatter.ex:175:    |> Enum.group_by(&List.first/1, &List.last/1)\nlib/tailwind_formatter.ex:176:  end\nlib/tailwind_formatter.ex:177:\nlib/tailwind_formatter.ex:178:  defp sort_variant_groups(variant_groups) do\nlib/tailwind_formatter.ex:179:    variant_groups\nlib/tailwind_formatter.ex:180:    |> Enum.map(fn variant_group ->\nlib/tailwind_formatter.ex:181:      variant = elem(variant_group, 0)\nlib/tailwind_formatter.ex:182:      sort_number = Map.get(Defaults.variant_order(), variant, -1)\nlib/tailwind_formatter.ex:183:\nlib/tailwind_formatter.ex:184:      {sort_number, variant_group}\nlib/tailwind_formatter.ex:185:    end)\nlib/tailwind_formatter.ex:186:    |> Enum.sort_by(&elem(&1, 0))\nlib/tailwind_formatter.ex:187:    |> Enum.map(&elem(&1, 1))\nlib/tailwind_formatter.ex:188:  end\nlib/tailwind_formatter.ex:189:\nlib/tailwind_formatter.ex:190:  defp sort_classes_per_variant(grouped_variants) do\nlib/tailwind_formatter.ex:191:    Enum.map(grouped_variants, fn variant_group ->\nlib/tailwind_formatter.ex:192:      {variant, classes_and_variants} = variant_group\nlib/tailwind_formatter.ex:193:      {variant, sort(classes_and_variants)}\nlib/tailwind_formatter.ex:194:    end)\nlib/tailwind_formatter.ex:195:  end\nlib/tailwind_formatter.ex:196:\nlib/tailwind_formatter.ex:197:  defp grouped_variants_to_list(grouped_variants) do\nlib/tailwind_formatter.ex:198:    Enum.flat_map(grouped_variants, fn variant_group ->\nlib/tailwind_formatter.ex:199:      {variant, base_classes} = variant_group\nlib/tailwind_formatter.ex:200:\nlib/tailwind_formatter.ex:201:      Enum.map(base_classes, fn class ->\nlib/tailwind_formatter.ex:202:        \"#{variant}:#{class}\"\nlib/tailwind_formatter.ex:203:      end)\nlib/tailwind_formatter.ex:204:    end)\nlib/tailwind_formatter.ex:205:  end\nlib/tailwind_formatter.ex:206:\nlib/tailwind_formatter.ex:207:  defp sort_variant_chains(variants) do\nlib/tailwind_formatter.ex:208:    variants\nlib/tailwind_formatter.ex:209:    |> Enum.map(&String.split(&1, \":\"))\nlib/tailwind_formatter.ex:210:    |> Enum.map(&sort_inverse_variant_order/1)\nlib/tailwind_formatter.ex:211:    |> Enum.map(&Enum.join(&1, \":\"))\nlib/tailwind_formatter.ex:212:  end\nlib/tailwind_formatter.ex:213:\nlib/tailwind_formatter.ex:214:  defp sort_inverse_variant_order(variants) do\nlib/tailwind_formatter.ex:215:    variants\nlib/tailwind_formatter.ex:216:    |> Enum.map(fn variant ->\nlib/tailwind_formatter.ex:217:      sort_number = Map.get(Defaults.variant_order(), variant, -1)\nlib/tailwind_formatter.ex:218:      {sort_number, variant}\nlib/tailwind_formatter.ex:219:    end)\nlib/tailwind_formatter.ex:220:    |> Enum.sort_by(&elem(&1, 0), :desc)\nlib/tailwind_formatter.ex:221:    |> Enum.map(&elem(&1, 1))\nlib/tailwind_formatter.ex:222:  end\nlib/tailwind_formatter.ex:223:end\nlib/tailwind_formatter/defaults.ex:1:defmodule TailwindFormatter.Defaults do\nlib/tailwind_formatter/defaults.ex:2:  @moduledoc false\nlib/tailwind_formatter/defaults.ex:3:  @class_pattern ~r/(?:class\\s*(?:=|:)\\s*)((\\{)|('|\"))(.|\\s)*?(?(2)\\}|(\"|'))/i\nlib/tailwind_formatter/defaults.ex:4:  @inline_func_pattern ~r/#\\{((?:(?:(?!(#\\{|\\})).)|(?R))*)\\}/i\nlib/tailwind_formatter/defaults.ex:5:  @dynamic_classes ~r/[[:alnum:]-]*#\\{([^}]+)\\}*/i\nlib/tailwind_formatter/defaults.ex:6:  @invalid_input ~r/[^_a-zA-Z0-9\\$\\s\\-:\\[\\]\\/\\.\\#]+/\nlib/tailwind_formatter/defaults.ex:7:\nlib/tailwind_formatter/defaults.ex:8:  @variants \"priv/variants.txt\"\nlib/tailwind_formatter/defaults.ex:9:            |> File.read!()\nlib/tailwind_formatter/defaults.ex:10:            |> String.split(~r/\\R/)\nlib/tailwind_formatter/defaults.ex:11:            |> Enum.with_index()\nlib/tailwind_formatter/defaults.ex:12:            |> Map.new()\nlib/tailwind_formatter/defaults.ex:13:\nlib/tailwind_formatter/defaults.ex:14:  @classes \"priv/classes.txt\"\nlib/tailwind_formatter/defaults.ex:15:           |> File.read!()\nlib/tailwind_formatter/defaults.ex:16:           |> String.split(~r/\\R/)\nlib/tailwind_formatter/defaults.ex:17:           |> Enum.with_index()\nlib/tailwind_formatter/defaults.ex:18:           |> Map.new()\nlib/tailwind_formatter/defaults.ex:19:\nlib/tailwind_formatter/defaults.ex:20:  def variant_order() do\nlib/tailwind_formatter/defaults.ex:21:    @variants\nlib/tailwind_formatter/defaults.ex:22:  end\nlib/tailwind_formatter/defaults.ex:23:\nlib/tailwind_formatter/defaults.ex:24:  def class_regex() do\nlib/tailwind_formatter/defaults.ex:25:    @class_pattern\nlib/tailwind_formatter/defaults.ex:26:  end\nlib/tailwind_formatter/defaults.ex:27:\nlib/tailwind_formatter/defaults.ex:28:  def invalid_input_regex() do\nlib/tailwind_formatter/defaults.ex:29:    @invalid_input\nlib/tailwind_formatter/defaults.ex:30:  end\nlib/tailwind_formatter/defaults.ex:31:\nlib/tailwind_formatter/defaults.ex:32:  def func_regex() do\nlib/tailwind_formatter/defaults.ex:33:    @inline_func_pattern\nlib/tailwind_formatter/defaults.ex:34:  end\nlib/tailwind_formatter/defaults.ex:35:\nlib/tailwind_formatter/defaults.ex:36:  def dynamic_class_regex() do\nlib/tailwind_formatter/defaults.ex:37:    @dynamic_classes\nlib/tailwind_formatter/defaults.ex:38:  end\nlib/tailwind_formatter/defaults.ex:39:\nlib/tailwind_formatter/defaults.ex:40:  def class_order() do\nlib/tailwind_formatter/defaults.ex:41:    @classes\nlib/tailwind_formatter/defaults.ex:42:  end\nlib/tailwind_formatter/defaults.ex:43:end\nlib/tailwind_formatter/multi_formatter.ex:1:if Code.ensure_loaded?(Phoenix.LiveView.HTMLFormatter) do\nlib/tailwind_formatter/multi_formatter.ex:2:  defmodule TailwindFormatter.MultiFormatter do\nlib/tailwind_formatter/multi_formatter.ex:3:    if Version.match?(System.version(), \">= 1.13.0\") do\nlib/tailwind_formatter/multi_formatter.ex:4:      @behaviour Mix.Tasks.Format\nlib/tailwind_formatter/multi_formatter.ex:5:    end\nlib/tailwind_formatter/multi_formatter.ex:6:\nlib/tailwind_formatter/multi_formatter.ex:7:    def features(_opts) do\nlib/tailwind_formatter/multi_formatter.ex:8:      [sigils: [:H], extensions: [\".heex\"]]\nlib/tailwind_formatter/multi_formatter.ex:9:    end\nlib/tailwind_formatter/multi_formatter.ex:10:\nlib/tailwind_formatter/multi_formatter.ex:11:    def format(contents, opts) do\nlib/tailwind_formatter/multi_formatter.ex:12:      Phoenix.LiveView.HTMLFormatter.format(contents, opts)\nlib/tailwind_formatter/multi_formatter.ex:13:      |> TailwindFormatter.format(opts)\nlib/tailwind_formatter/multi_formatter.ex:14:    end\nlib/tailwind_formatter/multi_formatter.ex:15:  end\nlib/tailwind_formatter/multi_formatter.ex:16:end\ntest/multi_formatter_test.exs:1:defmodule MultiFormatterTest do\ntest/multi_formatter_test.exs:2:  use ExUnit.Case\ntest/multi_formatter_test.exs:3:\ntest/multi_formatter_test.exs:4:  alias TailwindFormatter.MultiFormatter\ntest/multi_formatter_test.exs:5:\ntest/multi_formatter_test.exs:6:  defp assert_formatter_output(input, expected, dot_formatter_opts \\\\ []) do\ntest/multi_formatter_test.exs:7:    first_pass = MultiFormatter.format(input, dot_formatter_opts)\ntest/multi_formatter_test.exs:8:    assert first_pass == expected\ntest/multi_formatter_test.exs:9:\ntest/multi_formatter_test.exs:10:    second_pass = MultiFormatter.format(first_pass, dot_formatter_opts)\ntest/multi_formatter_test.exs:11:    assert second_pass == expected\ntest/multi_formatter_test.exs:12:  end\ntest/multi_formatter_test.exs:13:\ntest/multi_formatter_test.exs:14:  test \"multiformat works\" do\ntest/multi_formatter_test.exs:15:    input = \"\"\"\ntest/multi_formatter_test.exs:16:    <div class=\"text-sm potato sm:lowercase uppercase\">\ntest/multi_formatter_test.exs:17:\ntest/multi_formatter_test.exs:18:\ntest/multi_formatter_test.exs:19:    </div>\ntest/multi_formatter_test.exs:20:    \"\"\"\ntest/multi_formatter_test.exs:21:\ntest/multi_formatter_test.exs:22:    expected = \"\"\"\ntest/multi_formatter_test.exs:23:    <div class=\"potato text-sm uppercase sm:lowercase\"></div>\ntest/multi_formatter_test.exs:24:    \"\"\"\ntest/multi_formatter_test.exs:25:\ntest/multi_formatter_test.exs:26:    assert_formatter_output(input, expected)\ntest/multi_formatter_test.exs:27:  end\ntest/multi_formatter_test.exs:28:end\ntest/tailwind_formatter_test.exs:1:defmodule TailwindFormatterTest do\ntest/tailwind_formatter_test.exs:2:  use ExUnit.Case\ntest/tailwind_formatter_test.exs:3:  doctest TailwindFormatter\ntest/tailwind_formatter_test.exs:4:\ntest/tailwind_formatter_test.exs:5:  alias TailwindFormatter\ntest/tailwind_formatter_test.exs:6:\ntest/tailwind_formatter_test.exs:7:  defp assert_formatter_output(input, expected, dot_formatter_opts \\\\ []) do\ntest/tailwind_formatter_test.exs:8:    first_pass = TailwindFormatter.format(input, dot_formatter_opts)\ntest/tailwind_formatter_test.exs:9:    assert first_pass == expected\ntest/tailwind_formatter_test.exs:10:\ntest/tailwind_formatter_test.exs:11:    second_pass = TailwindFormatter.format(first_pass, dot_formatter_opts)\ntest/tailwind_formatter_test.exs:12:    assert second_pass == expected\ntest/tailwind_formatter_test.exs:13:  end\ntest/tailwind_formatter_test.exs:14:\ntest/tailwind_formatter_test.exs:15:  defp assert_formatter_raise(input, dot_formatter_opts \\\\ []) do\ntest/tailwind_formatter_test.exs:16:    assert_raise ArgumentError, fn ->\ntest/tailwind_formatter_test.exs:17:      TailwindFormatter.format(input, dot_formatter_opts)\ntest/tailwind_formatter_test.exs:18:    end\ntest/tailwind_formatter_test.exs:19:  end\ntest/tailwind_formatter_test.exs:20:\ntest/tailwind_formatter_test.exs:21:  test \"works\" do\ntest/tailwind_formatter_test.exs:22:    input = \"\"\"\ntest/tailwind_formatter_test.exs:23:    <div class=\"text-sm potato sm:lowercase uppercase\"></div>\ntest/tailwind_formatter_test.exs:24:    \"\"\"\ntest/tailwind_formatter_test.exs:25:\ntest/tailwind_formatter_test.exs:26:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:27:    <div class=\"potato text-sm uppercase sm:lowercase\"></div>\ntest/tailwind_formatter_test.exs:28:    \"\"\"\ntest/tailwind_formatter_test.exs:29:\ntest/tailwind_formatter_test.exs:30:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:31:  end\ntest/tailwind_formatter_test.exs:32:\ntest/tailwind_formatter_test.exs:33:  test \"handles and sorts chained variants\" do\ntest/tailwind_formatter_test.exs:34:    input = \"\"\"\ntest/tailwind_formatter_test.exs:35:    <div class=\"odd:decoration-slate-50 uppercase tomato disabled:sm:text-lg text-sm dark:disabled:sm:lg:group-hover:text-blue-500 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-2xl\"></div>\ntest/tailwind_formatter_test.exs:36:    \"\"\"\ntest/tailwind_formatter_test.exs:37:\ntest/tailwind_formatter_test.exs:38:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:39:    <div class=\"tomato text-sm uppercase odd:decoration-slate-50 sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg sm:disabled:text-2xl lg:sm:dark:group-hover:disabled:text-blue-500\"></div>\ntest/tailwind_formatter_test.exs:40:    \"\"\"\ntest/tailwind_formatter_test.exs:41:\ntest/tailwind_formatter_test.exs:42:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:43:  end\ntest/tailwind_formatter_test.exs:44:\ntest/tailwind_formatter_test.exs:45:  test \"removes excess whitespace\" do\ntest/tailwind_formatter_test.exs:46:    input = \"\"\"\ntest/tailwind_formatter_test.exs:47:    <div class=\"text-sm     sm:hover:bg-gray-500 tomato     sm:lowercase uppercase sm:hover:bg-unknown-500    sm:disabled:text-lg\ntest/tailwind_formatter_test.exs:48:\ntest/tailwind_formatter_test.exs:49:    \"></div>\ntest/tailwind_formatter_test.exs:50:    \"\"\"\ntest/tailwind_formatter_test.exs:51:\ntest/tailwind_formatter_test.exs:52:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:53:    <div class=\"tomato text-sm uppercase sm:lowercase sm:hover:bg-unknown-500 sm:hover:bg-gray-500 sm:disabled:text-lg\"></div>\ntest/tailwind_formatter_test.exs:54:    \"\"\"\ntest/tailwind_formatter_test.exs:55:\ntest/tailwind_formatter_test.exs:56:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:57:  end\ntest/tailwind_formatter_test.exs:58:\ntest/tailwind_formatter_test.exs:59:  test \"supports phx-* variants\" do\ntest/tailwind_formatter_test.exs:60:    input = \"\"\"\ntest/tailwind_formatter_test.exs:61:    <div class=\"phx-click-loading:animate-pulse grow flex shrink disabled:bg-gray-500\"></div>\ntest/tailwind_formatter_test.exs:62:    \"\"\"\ntest/tailwind_formatter_test.exs:63:\ntest/tailwind_formatter_test.exs:64:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:65:    <div class=\"flex shrink grow disabled:bg-gray-500 phx-click-loading:animate-pulse\"></div>\ntest/tailwind_formatter_test.exs:66:    \"\"\"\ntest/tailwind_formatter_test.exs:67:\ntest/tailwind_formatter_test.exs:68:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:69:  end\ntest/tailwind_formatter_test.exs:70:\ntest/tailwind_formatter_test.exs:71:  test \"supports inline elixir code\" do\ntest/tailwind_formatter_test.exs:72:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:73:    <div class={\"text-sm #{if false, do: \"bg-white\"} potato sm:lowercase uppercase\"}></div>\ntest/tailwind_formatter_test.exs:74:    \"\"\"\ntest/tailwind_formatter_test.exs:75:\ntest/tailwind_formatter_test.exs:76:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:77:    <div class={\"#{if false, do: \"bg-white\"} potato text-sm uppercase sm:lowercase\"}></div>\ntest/tailwind_formatter_test.exs:78:    \"\"\"\ntest/tailwind_formatter_test.exs:79:\ntest/tailwind_formatter_test.exs:80:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:81:  end\ntest/tailwind_formatter_test.exs:82:\ntest/tailwind_formatter_test.exs:83:  test \"supports multiple inline elixir codes\" do\ntest/tailwind_formatter_test.exs:84:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:85:    <div class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}></div>\ntest/tailwind_formatter_test.exs:86:    \"\"\"\ntest/tailwind_formatter_test.exs:87:\ntest/tailwind_formatter_test.exs:88:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:89:    <div class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}></div>\ntest/tailwind_formatter_test.exs:90:    \"\"\"\ntest/tailwind_formatter_test.exs:91:\ntest/tailwind_formatter_test.exs:92:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:93:  end\ntest/tailwind_formatter_test.exs:94:\ntest/tailwind_formatter_test.exs:95:  test \"supports eex templating code\" do\ntest/tailwind_formatter_test.exs:96:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:97:    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\ntest/tailwind_formatter_test.exs:98:        class: \"text-emerald-300 flex-col justify-between flex md:items-center\" do %>\ntest/tailwind_formatter_test.exs:99:        <span class=\"text-slate-50 p-2 m-2 text-4xl font-semibold\">dashboard</span>\ntest/tailwind_formatter_test.exs:100:    <% end %>\ntest/tailwind_formatter_test.exs:101:    \"\"\"\ntest/tailwind_formatter_test.exs:102:\ntest/tailwind_formatter_test.exs:103:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:104:    <%= live_redirect to: Routes.dashboard_path(@socket, :index),\ntest/tailwind_formatter_test.exs:105:        class: \"flex flex-col justify-between text-emerald-300 md:items-center\" do %>\ntest/tailwind_formatter_test.exs:106:        <span class=\"m-2 p-2 text-4xl font-semibold text-slate-50\">dashboard</span>\ntest/tailwind_formatter_test.exs:107:    <% end %>\ntest/tailwind_formatter_test.exs:108:    \"\"\"\ntest/tailwind_formatter_test.exs:109:\ntest/tailwind_formatter_test.exs:110:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:111:  end\ntest/tailwind_formatter_test.exs:112:\ntest/tailwind_formatter_test.exs:113:  test \"regex allows multiple attributes\" do\ntest/tailwind_formatter_test.exs:114:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:115:    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\ntest/tailwind_formatter_test.exs:116:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:117:    \"\"\"\ntest/tailwind_formatter_test.exs:118:\ntest/tailwind_formatter_test.exs:119:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:120:    <a id=\"testing\" class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\ntest/tailwind_formatter_test.exs:121:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:122:    \"\"\"\ntest/tailwind_formatter_test.exs:123:\ntest/tailwind_formatter_test.exs:124:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:125:  end\ntest/tailwind_formatter_test.exs:126:\ntest/tailwind_formatter_test.exs:127:  test \"dynamic classes\" do\ntest/tailwind_formatter_test.exs:128:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:129:    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   grid-cols-#{@test} uppercase\"}\ntest/tailwind_formatter_test.exs:130:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:131:    \"\"\"\ntest/tailwind_formatter_test.exs:132:\ntest/tailwind_formatter_test.exs:133:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:134:    <a id=\"testing\" class={\"grid-cols-#{@test} potato text-sm uppercase sm:lowercase\"}\ntest/tailwind_formatter_test.exs:135:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:136:    \"\"\"\ntest/tailwind_formatter_test.exs:137:\ntest/tailwind_formatter_test.exs:138:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:139:  end\ntest/tailwind_formatter_test.exs:140:\ntest/tailwind_formatter_test.exs:141:  test \"dynamic varient classes\" do\ntest/tailwind_formatter_test.exs:142:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:143:    <a id=\"testing\" class={\"  text-sm potato sm:lowercase   lg:grid-cols-#{@test} uppercase\"}\ntest/tailwind_formatter_test.exs:144:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:145:    \"\"\"\ntest/tailwind_formatter_test.exs:146:\ntest/tailwind_formatter_test.exs:147:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:148:    <a id=\"testing\" class={\"potato text-sm uppercase sm:lowercase lg:grid-cols-#{@test}\"}\ntest/tailwind_formatter_test.exs:149:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:150:    \"\"\"\ntest/tailwind_formatter_test.exs:151:\ntest/tailwind_formatter_test.exs:152:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:153:  end\ntest/tailwind_formatter_test.exs:154:\ntest/tailwind_formatter_test.exs:155:  test \"allows comparisons inline elixir\" do\ntest/tailwind_formatter_test.exs:156:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:157:    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\ntest/tailwind_formatter_test.exs:158:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:159:    \"\"\"\ntest/tailwind_formatter_test.exs:160:\ntest/tailwind_formatter_test.exs:161:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:162:    <a id=\"testing\" class={\"#{if @page <= 5, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\ntest/tailwind_formatter_test.exs:163:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:164:    \"\"\"\ntest/tailwind_formatter_test.exs:165:\ntest/tailwind_formatter_test.exs:166:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:167:  end\ntest/tailwind_formatter_test.exs:168:\ntest/tailwind_formatter_test.exs:169:  test \"allows string concatenation\" do\ntest/tailwind_formatter_test.exs:170:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:171:        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\ntest/tailwind_formatter_test.exs:172:    \"\"\"\ntest/tailwind_formatter_test.exs:173:\ntest/tailwind_formatter_test.exs:174:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:175:        <div class={\"h-6 \" <> if @active, do: \"bg-white\", else: \"bg-red\"}></div>\ntest/tailwind_formatter_test.exs:176:    \"\"\"\ntest/tailwind_formatter_test.exs:177:\ntest/tailwind_formatter_test.exs:178:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:179:  end\ntest/tailwind_formatter_test.exs:180:\ntest/tailwind_formatter_test.exs:181:  test \"handles empty classes\" do\ntest/tailwind_formatter_test.exs:182:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:183:      <a class=\"\"></a>\ntest/tailwind_formatter_test.exs:184:      <a class={\"\"} id={\"id\"}></a>\ntest/tailwind_formatter_test.exs:185:    \"\"\"\ntest/tailwind_formatter_test.exs:186:\ntest/tailwind_formatter_test.exs:187:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:188:      <a class=\"\"></a>\ntest/tailwind_formatter_test.exs:189:      <a class={\"\"} id={\"id\"}></a>\ntest/tailwind_formatter_test.exs:190:    \"\"\"\ntest/tailwind_formatter_test.exs:191:\ntest/tailwind_formatter_test.exs:192:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:193:  end\ntest/tailwind_formatter_test.exs:194:\ntest/tailwind_formatter_test.exs:195:  test \"decimal classes are sorted\" do\ntest/tailwind_formatter_test.exs:196:    input = \"\"\"\ntest/tailwind_formatter_test.exs:197:    <div class=\"text-sm potato unknown1 py-3.5 px-3.5 unknown2 sm:lowercase uppercase\"></div>\ntest/tailwind_formatter_test.exs:198:    \"\"\"\ntest/tailwind_formatter_test.exs:199:\ntest/tailwind_formatter_test.exs:200:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:201:    <div class=\"potato unknown1 unknown2 px-3.5 py-3.5 text-sm uppercase sm:lowercase\"></div>\ntest/tailwind_formatter_test.exs:202:    \"\"\"\ntest/tailwind_formatter_test.exs:203:\ntest/tailwind_formatter_test.exs:204:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:205:  end\ntest/tailwind_formatter_test.exs:206:\ntest/tailwind_formatter_test.exs:207:  test \"classes with backslash are sorted\" do\ntest/tailwind_formatter_test.exs:208:    input = \"\"\"\ntest/tailwind_formatter_test.exs:209:    <div class=\"text-sm potato unknown1 -inset-1/2 unknown2 sm:lowercase uppercase\"></div>\ntest/tailwind_formatter_test.exs:210:    \"\"\"\ntest/tailwind_formatter_test.exs:211:\ntest/tailwind_formatter_test.exs:212:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:213:    <div class=\"potato unknown1 unknown2 -inset-1/2 text-sm uppercase sm:lowercase\"></div>\ntest/tailwind_formatter_test.exs:214:    \"\"\"\ntest/tailwind_formatter_test.exs:215:\ntest/tailwind_formatter_test.exs:216:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:217:  end\ntest/tailwind_formatter_test.exs:218:\ntest/tailwind_formatter_test.exs:219:  test \"classes with hash are sorted\" do\ntest/tailwind_formatter_test.exs:220:    input = \"\"\"\ntest/tailwind_formatter_test.exs:221:    <div class=\"text-sm potato bg-[#333] unknown1 unknown2 sm:lowercase uppercase\"></div>\ntest/tailwind_formatter_test.exs:222:    \"\"\"\ntest/tailwind_formatter_test.exs:223:\ntest/tailwind_formatter_test.exs:224:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:225:    <div class=\"potato bg-[#333] unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\ntest/tailwind_formatter_test.exs:226:    \"\"\"\ntest/tailwind_formatter_test.exs:227:\ntest/tailwind_formatter_test.exs:228:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:229:  end\ntest/tailwind_formatter_test.exs:230:\ntest/tailwind_formatter_test.exs:231:  test \"keep consistent format order for unknown classes\" do\ntest/tailwind_formatter_test.exs:232:    input = \"\"\"\ntest/tailwind_formatter_test.exs:233:    <div class=\"text-sm potato unknown1 unknown2 sm:lowercase uppercase\"></div>\ntest/tailwind_formatter_test.exs:234:    \"\"\"\ntest/tailwind_formatter_test.exs:235:\ntest/tailwind_formatter_test.exs:236:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:237:    <div class=\"potato unknown1 unknown2 text-sm uppercase sm:lowercase\"></div>\ntest/tailwind_formatter_test.exs:238:    \"\"\"\ntest/tailwind_formatter_test.exs:239:\ntest/tailwind_formatter_test.exs:240:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:241:  end\ntest/tailwind_formatter_test.exs:242:\ntest/tailwind_formatter_test.exs:243:  test \"variant ordering keeps prose-* as last variant\" do\ntest/tailwind_formatter_test.exs:244:    input = \"\"\"\ntest/tailwind_formatter_test.exs:245:    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\ntest/tailwind_formatter_test.exs:246:    \"\"\"\ntest/tailwind_formatter_test.exs:247:\ntest/tailwind_formatter_test.exs:248:    expected = \"\"\"\ntest/tailwind_formatter_test.exs:249:    <div class=\"prose prose-a:text-sky-600 hover:prose-a:text-sky-300\"></div>\ntest/tailwind_formatter_test.exs:250:    \"\"\"\ntest/tailwind_formatter_test.exs:251:\ntest/tailwind_formatter_test.exs:252:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:253:  end\ntest/tailwind_formatter_test.exs:254:\ntest/tailwind_formatter_test.exs:255:  test \"larger css with unknown classes\" do\ntest/tailwind_formatter_test.exs:256:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:257:    <a class=\"bg-colorGreen-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-colorGreen-500 hover:shadow-md hover:text-lg focus:bg-colorGreen-600 focus:ring-colorGreen-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\ntest/tailwind_formatter_test.exs:258:      id=\"testing\"\ntest/tailwind_formatter_test.exs:259:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:260:    \"\"\"\ntest/tailwind_formatter_test.exs:261:\ntest/tailwind_formatter_test.exs:262:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:263:    <a class=\"bg-colorGreen-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-colorGreen-500 hover:text-lg hover:shadow-md focus:bg-colorGreen-600 focus:ring-colorGreen-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\ntest/tailwind_formatter_test.exs:264:      id=\"testing\"\ntest/tailwind_formatter_test.exs:265:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:266:    \"\"\"\ntest/tailwind_formatter_test.exs:267:\ntest/tailwind_formatter_test.exs:268:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:269:  end\ntest/tailwind_formatter_test.exs:270:\ntest/tailwind_formatter_test.exs:271:  test \"larger css with known classes\" do\ntest/tailwind_formatter_test.exs:272:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:273:    <a class=\"bg-green-400 inline-block rounded-lg px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-green-500 hover:shadow-md hover:text-lg focus:bg-green-600 focus:ring-green-500 focus:shadow-sm focus:ring-4 focus:ring-opacity-50\"\ntest/tailwind_formatter_test.exs:274:      id=\"testing\"\ntest/tailwind_formatter_test.exs:275:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:276:    \"\"\"\ntest/tailwind_formatter_test.exs:277:\ntest/tailwind_formatter_test.exs:278:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:279:    <a class=\"inline-block rounded-lg bg-green-400 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-green-500 hover:text-lg hover:shadow-md focus:bg-green-600 focus:shadow-sm focus:ring-4 focus:ring-green-500 focus:ring-opacity-50\"\ntest/tailwind_formatter_test.exs:280:      id=\"testing\"\ntest/tailwind_formatter_test.exs:281:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:282:    \"\"\"\ntest/tailwind_formatter_test.exs:283:\ntest/tailwind_formatter_test.exs:284:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:285:  end\ntest/tailwind_formatter_test.exs:286:\ntest/tailwind_formatter_test.exs:287:  test \"placeholding does not change anything outside of class attr\" do\ntest/tailwind_formatter_test.exs:288:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:289:    <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\"}\ntest/tailwind_formatter_test.exs:290:      id=\"testing-#{@id}\"\ntest/tailwind_formatter_test.exs:291:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:292:    \"\"\"\ntest/tailwind_formatter_test.exs:293:\ntest/tailwind_formatter_test.exs:294:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:295:    <a class={\"#{if false, do: \"bg-white\"} #{isready?(@check)} potato text-sm uppercase sm:lowercase\"}\ntest/tailwind_formatter_test.exs:296:      id=\"testing-#{@id}\"\ntest/tailwind_formatter_test.exs:297:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:298:    \"\"\"\ntest/tailwind_formatter_test.exs:299:\ntest/tailwind_formatter_test.exs:300:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:301:  end\ntest/tailwind_formatter_test.exs:302:\ntest/tailwind_formatter_test.exs:303:  test \"can handle multiple interpolated strings\" do\ntest/tailwind_formatter_test.exs:304:    input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:305:    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\ntest/tailwind_formatter_test.exs:306:    \"\"\"\ntest/tailwind_formatter_test.exs:307:\ntest/tailwind_formatter_test.exs:308:    expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:309:    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\ntest/tailwind_formatter_test.exs:310:    \"\"\"\ntest/tailwind_formatter_test.exs:311:\ntest/tailwind_formatter_test.exs:312:    assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:313:  end\ntest/tailwind_formatter_test.exs:314:\ntest/tailwind_formatter_test.exs:315:  describe \"aborts on bad input\" do\ntest/tailwind_formatter_test.exs:316:    test \"missing final quote\" do\ntest/tailwind_formatter_test.exs:317:      input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:318:      <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\ntest/tailwind_formatter_test.exs:319:        id=\"testing \ntest/tailwind_formatter_test.exs:320:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:321:      \"\"\"\ntest/tailwind_formatter_test.exs:322:\ntest/tailwind_formatter_test.exs:323:      expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:324:      <a class={\"#{if false, do: \"bg-white\"} text-sm potato sm:lowercase #{isready?(@check)} uppercase\ntest/tailwind_formatter_test.exs:325:        id=\"testing \ntest/tailwind_formatter_test.exs:326:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:327:      \"\"\"\ntest/tailwind_formatter_test.exs:328:\ntest/tailwind_formatter_test.exs:329:      assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:330:    end\ntest/tailwind_formatter_test.exs:331:\ntest/tailwind_formatter_test.exs:332:    test \"custom variant does not flip\" do\ntest/tailwind_formatter_test.exs:333:      input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:334:      <a class=\" p-10  mx-auto xs:p-0 md:w-full md:max-w-md\"\ntest/tailwind_formatter_test.exs:335:      id=\"testing\ntest/tailwind_formatter_test.exs:336:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:337:      \"\"\"\ntest/tailwind_formatter_test.exs:338:\ntest/tailwind_formatter_test.exs:339:      expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:340:      <a class=\"mx-auto p-10 xs:p-0 md:w-full md:max-w-md\"\ntest/tailwind_formatter_test.exs:341:      id=\"testing\ntest/tailwind_formatter_test.exs:342:      href=\"#\"></a>\ntest/tailwind_formatter_test.exs:343:      \"\"\"\ntest/tailwind_formatter_test.exs:344:\ntest/tailwind_formatter_test.exs:345:      assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:346:    end\ntest/tailwind_formatter_test.exs:347:\ntest/tailwind_formatter_test.exs:348:    test \"incomplete inline elixir\" do\ntest/tailwind_formatter_test.exs:349:      input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:350:      <a class={\"#{if false, do: \"bg-white\" text-sm potato sm:lowercase uppercase\"\ntest/tailwind_formatter_test.exs:351:        id=\"testing\ntest/tailwind_formatter_test.exs:352:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:353:      \"\"\"\ntest/tailwind_formatter_test.exs:354:\ntest/tailwind_formatter_test.exs:355:      output = ~S\"\"\"\ntest/tailwind_formatter_test.exs:356:      <a class={\"#{if false, do: \"bg-white\" text-sm potato sm:lowercase uppercase\"\ntest/tailwind_formatter_test.exs:357:        id=\"testing\ntest/tailwind_formatter_test.exs:358:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:359:      \"\"\"\ntest/tailwind_formatter_test.exs:360:\ntest/tailwind_formatter_test.exs:361:      assert_formatter_output(input, output)\ntest/tailwind_formatter_test.exs:362:    end\ntest/tailwind_formatter_test.exs:363:\ntest/tailwind_formatter_test.exs:364:    test \"invalid elixir fn\" do\ntest/tailwind_formatter_test.exs:365:      input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:366:      <a class={\"#{if false, do: } text-sm potato sm:lowercase uppercase\"\ntest/tailwind_formatter_test.exs:367:        id=\"testing\ntest/tailwind_formatter_test.exs:368:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:369:      \"\"\"\ntest/tailwind_formatter_test.exs:370:\ntest/tailwind_formatter_test.exs:371:      assert_formatter_raise(input)\ntest/tailwind_formatter_test.exs:372:    end\ntest/tailwind_formatter_test.exs:373:\ntest/tailwind_formatter_test.exs:374:    test \"missing number tag inline elixir\" do\ntest/tailwind_formatter_test.exs:375:      input = ~S\"\"\"\ntest/tailwind_formatter_test.exs:376:      <a class={\"{if false, do: \"bg-white\"} text-sm potato sm:lowercase uppercase\"}\ntest/tailwind_formatter_test.exs:377:        id=\"testing \ntest/tailwind_formatter_test.exs:378:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:379:      \"\"\"\ntest/tailwind_formatter_test.exs:380:\ntest/tailwind_formatter_test.exs:381:      expected = ~S\"\"\"\ntest/tailwind_formatter_test.exs:382:      <a class={\"{if false, do: \"bg-white\"} text-sm potato sm:lowercase uppercase\"}\ntest/tailwind_formatter_test.exs:383:        id=\"testing \ntest/tailwind_formatter_test.exs:384:        href=\"#\"></a>\ntest/tailwind_formatter_test.exs:385:      \"\"\"\ntest/tailwind_formatter_test.exs:386:\ntest/tailwind_formatter_test.exs:387:      assert_formatter_output(input, expected)\ntest/tailwind_formatter_test.exs:388:    end\ntest/tailwind_formatter_test.exs:389:  end\ntest/tailwind_formatter_test.exs:390:end\ntest/test_helper.exs:1:ExUnit.start()",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10275,
+        "completion_tokens": 1893,
+        "cached_tokens": 6600,
+        "cost_usd": 0.020204999999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1857,
+          "pi_total_tokens": 12168
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5d7449ea",
+        "pi_parent_id": "68c6a747",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "b7sba8G7A7TrvdIPyNDn0AE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T09:06:17.083Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "reasoning_content": "**Analyzing placeholder and regex mechanics**\n\nI am scrutinizing the intricate behaviors of `placehold_dynamic_classes` and `undo_placeholders`. By tracing how `Regex.replace` interacts with these mechanisms, I aim to pinpoint potential edge cases in string transformation and ensure robust handling of dynamic class patterns moving forward.\n\n**Evaluating placeholder collision risks**\n\nI am realizing that sequential placeholder tokens like `$1` and `$10` risk flawed string replacement due to substring collisions, and original text containing literal dollar-number patterns could also trigger catastrophic corruption during the `undo_placeholders` phase.\n\n**Refining delimiter and trimming logic**\n\nI am examining `get_sort_position` and how `String.trim(\"$\")` behaves with modified tokens. By analyzing how stripped delimiters map to integer indices, I am verifying that new delimiter formats will remain fully compatible with existing trimming logic without breaking sorting offsets.\n\n**Testing delimiter edge cases**\n\nI am realizing that Elixir's `String.trim(\"$0$\", \"$\")` already correctly isolates `\"0\"` and that `\"$1$\"` avoids false matches with `\"$10$\"` due to trailing dollar signs. However, I am still pondering potential risks if original HEEx templates contain literal dollar-number sequences.\n\n**Uncovering global replacement flaws**\n\nI am realizing that using `String.replace` inside an `Enum.reduce` globally substitutes all identical dynamic classes at once. This collapses distinct indices into identical placeholder tokens, causing subsequent iterations to fail and risking severe data corruption during the restoration phase.\n\n**Addressing sequential index injection vulnerabilities**\n\nI am realizing that replacing placeholders in an iterative loop creates severe injection vulnerabilities, as a newly introduced token could accidentally match a subsequent replacement index. I must transition from global substitution to a stateful, single-pass replacement strategy using indexed offsets to guarantee absolute template integrity.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1353311670715082971",
+          "function_name": "bash",
+          "arguments": {
+            "command": "mix run -e '\n  r = TailwindFormatter.Defaults.dynamic_class_regex()\n  s = \"<div class={\\\"\\#{@a} text-sm \\#{@b}\\\"}></div>\"\n  IO.inspect(Regex.split(r, s, include_captures: true))\n'",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1353311670715082971",
+            "content": "warning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n[\"<div class={\\\"\", \"\\#{@a}\", \" text-sm \", \"\\#{@b}\", \"\\\"}></div>\"]",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 27505,
+        "completion_tokens": 2091,
+        "cached_tokens": 0,
+        "cost_usd": 0.056940000000000004,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 2005,
+          "pi_total_tokens": 29596
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f4669a2b",
+        "pi_parent_id": "a5e6c4d6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Dbwba7miHLOokdUPrqnDiAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T09:06:37.699Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "reasoning_content": "**Refining string replacement methods**\n\nI am analyzing how `Regex.split` and `String.replace` streamline our text manipulation. By adopting a single-pass `Regex.replace` strategy for `undo_placeholders`, we can efficiently handle indexed placeholder patterns like `\"$#{index}$\"` while keeping the codebase significantly cleaner.\n\n**Mitigating potential placeholder collision risks**\n\nI am evaluating edge cases where the original contents might accidentally contain something like `$0$`. Since `get_sort_position` strips wrapping dollar signs to parse integers, I need to ensure my temporary tokens are strictly collision-resistant or thoroughly validated against unexpected overlaps in user text.\n\n**Optimizing regex replacement performance**\n\nI realize that updating our private helper functions allows me to swap out simple integer indices for collision-proof tokens while refactoring `undo_placeholders` into a lightning-fast, single-pass `Regex.replace`. This completely eliminates the previous scalability bottleneck of looping over every dynamic class in large templates.\n\n**Ensuring robust placeholder token safety**\n\nI am designing a collision-proof placeholder format like `$__#{index}__$` to prevent any overlap with arbitrary CSS syntax or user content containing dollar signs, ensuring our parser safely validates and extracts integer positions without accidental corruption.\n\n**Validating collision-proof token behavior**\n\nI am tracing how our new `$__tf_0__$` tokens integrate with variant splitting. By verifying that helper checks like `starts_with?` successfully match even within prefixed strings like `lg:$__tf_0__$`, I am ensuring our parsing logic remains completely sound across complex responsive classes.\n\n**Securing dynamic class replacement maps**\n\nI am examining edge cases where identical dynamic classes repeat within a template. By building our replacement map from `Regex.scan` indices, I need to ensure that duplicate expressions map correctly without colliding or dropping references during the final `Regex.replace` pass.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_897334691233023437",
+          "function_name": "bash",
+          "arguments": {
+            "command": "mix run -e '\n  r = TailwindFormatter.Defaults.dynamic_class_regex()\n  for s <- [\"\", \"\\#{@a}\", \"\\#{@a}\\#{@b}\", \"foo \\#{@a}\\#{@b} bar\"] do\n    IO.inspect({s, Regex.split(r, s, include_captures: true)})\n  end\n'",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_897334691233023437",
+            "content": "warning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n{\"\", [\"\"]}\n{\"\\#{@a}\", [\"\", \"\\#{@a}\", \"\"]}\n{\"\\#{@a}\\#{@b}\", [\"\", \"\\#{@a}\", \"\", \"\\#{@b}\", \"\"]}\n{\"foo \\#{@a}\\#{@b} bar\", [\"foo \", \"\\#{@a}\", \"\", \"\\#{@b}\", \" bar\"]}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 29802,
+        "completion_tokens": 2074,
+        "cached_tokens": 0,
+        "cost_usd": 0.060258,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1972,
+          "pi_total_tokens": 31876
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "16c977f6",
+        "pi_parent_id": "837f3e1f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "DL0ba9v8KeS7kdUPsrHcsQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T09:07:17.528Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "reasoning_content": "**Verify Elixir regex capture guarantees**\n\nI am confirming whether `Regex.split` with `include_captures: true` strictly alternates between non-matches and captures, or if I should implement a safer custom reduction strategy using `Regex.scan` to reliably parse the structure without unexpected edge cases.\n\n**Evaluate single replacement approaches**\n\nI am now assessing whether using `String.replace` with `global: false` iteratively via `Regex.scan` indices offers a safer, more predictable substitution mechanism than relying on split alternation semantics for distinct string matches.\n\n**Benchmark string manipulation performance**\n\nI am weighing the efficiency of my iterative replacement strategy against `Regex.scan` with index returns. Since repeated left-to-right replacement could scale poorly on large inputs, I need to determine if binary slicing via index scanning offers superior performance and predictability for this transformation task.\n\n**Trace Elixir split alternation**\n\nI am tracing edge cases in my implementation using `Regex.split` with `include_captures: true` and `Enum.map_reduce`. By evaluating empty strings, single captures, and contiguous interpolations, I am verifying that the alternating index parity correctly isolates matches and builds the expected placeholder mapping without introducing malformed iodata segments.\n\n**Reevaluate contiguous placeholder parsing**\n\nI am analyzing how adjacent placeholders like `\"$__tf_0__$$__tf_1__$\"` impact downstream tokenization and sorting logic, ensuring that stripping or splitting such continuous segments correctly preserves the intended boundaries without breaking the existing trim and positional extraction algorithms.\n\n**Investigate legacy integer parsing crash**\n\nI am examining why contiguous placeholders like `\"$__tf_0__$$__tf_1__$\"` did not previously trigger `ArgumentError` during integer conversion, realizing that existing test cases avoided this specific class attribute structure. I am now comparing how my regex-based position extraction safely isolates the initial index.\n\n**Confirm PCRE match alternation guarantees**\n\nI am verifying that `Defaults.dynamic_class_regex()` cannot match empty strings because of the mandatory literal `#\\{` sequence, ensuring my `Regex.split` logic with `include_captures: true` safely and predictably alternates between non-matches and captures across all input strings without edge-case failures.\n\n**Assess placeholder sorting behavior**\n\nI am analyzing how placeholder strings pass through validation and sorting pipelines. Since characters like `$` and numbers are valid in class tokens, placeholders avoid invalid input checks and safely maintain position during variant chain sorting based on their assigned ordering indices.\n\n**Simplify placeholder sort position extraction**\n\nI am refactoring the sorting logic to extract indices directly via `Regex.run`, eliminating the redundant `placeholder?/1` check. This cleanly parses placeholder strings into negative integer offsets, ensuring they sort ahead of normal classes while maintaining proper numeric sequence for adjacent values.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17078298344477172719",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "mix run -e '\n  input = ~S\"\"\"\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n  <div text={\"foo: #{@foo}\"} />\n\n  <div text={\"bar: #{@bar}\"} />\n  <div text={\"bar: #{@bar}\"} />\n  <div text={\"bar: #{@bar}\"} />\n  \"\"\"\n  IO.puts(TailwindFormatter.format(input, []))\n'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17078298344477172719",
+            "content": "warning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 32131,
+        "completion_tokens": 3331,
+        "cached_tokens": 0,
+        "cost_usd": 0.07317900000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 3123,
+          "pi_total_tokens": 35462
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "025a7eca",
+        "pi_parent_id": "feaa7b21",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "IL0ba_KbF7mOvdIPnIm6sQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T09:07:53.126Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_78005292474865818",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "oldText": "  defp placehold_dynamic_classes(contents) do\n    dynamic_classes =\n      Regex.scan(Defaults.dynamic_class_regex(), contents, capture: :first)\n      |> List.flatten()\n      |> Enum.with_index()\n\n    placeholder_contents =\n      dynamic_classes\n      |> Enum.reduce(contents, fn\n        {dynamic_class, index}, contents ->\n          String.replace(contents, dynamic_class, \"$#{index}\")\n      end)\n\n    {:ok, placeholder_contents, dynamic_classes}\n  end\n\n  defp undo_placeholders(sorted_html, dynamic_classes) do\n    dynamic_classes\n    |> Enum.reduce(sorted_html, fn\n      {dynamic_class, index}, html ->\n        String.replace(html, \"$#{index}\", dynamic_class)\n    end)\n  end",
+                "newText": "  defp placehold_dynamic_classes(contents) do\n    {parts, {dynamic_classes, _count}} =\n      Defaults.dynamic_class_regex()\n      |> Regex.split(contents, include_captures: true)\n      |> Enum.with_index()\n      |> Enum.map_reduce({%{}, 0}, fn\n        {part, i}, {acc, count} when rem(i, 2) == 1 ->\n          {\"$__tf_#{count}__$\", {Map.put(acc, count, part), count + 1}}\n\n        {part, _i}, acc ->\n          {part, acc}\n      end)\n\n    {:ok, IO.iodata_to_binary(parts), dynamic_classes}\n  end\n\n  defp undo_placeholders(sorted_html, dynamic_classes) when map_size(dynamic_classes) == 0 do\n    sorted_html\n  end\n\n  defp undo_placeholders(sorted_html, dynamic_classes) do\n    Regex.replace(~r/\\$__tf_(\\d+)__\\$/, sorted_html, fn _, index ->\n      Map.fetch!(dynamic_classes, String.to_integer(index))\n    end)\n  end"
+              },
+              {
+                "oldText": "  defp placeholder?(class) do\n    String.contains?(class, \"$\")\n  end\n\n  defp get_sort_position(class) do\n    if placeholder?(class) do\n      class\n      |> String.trim(\"$\")\n      |> String.to_integer()\n      # offset to make sure fns are sorted to front\n      |> then(fn position -> position - 1_000_000 end)\n    else\n      Map.get(Defaults.class_order(), class, -1)\n    end\n  end",
+                "newText": "  defp get_sort_position(class) do\n    case Regex.run(~r/\\$__tf_(\\d+)__\\$/, class) do\n      [_, position] ->\n        position\n        |> String.to_integer()\n        # offset to make sure fns are sorted to front\n        |> then(fn pos -> pos - 1_000_000 end)\n\n      nil ->\n        Map.get(Defaults.class_order(), class, -1)\n    end\n  end"
+              }
+            ],
+            "path": "lib/tailwind_formatter.ex"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_78005292474865818",
+            "content": "Successfully replaced 2 block(s) in lib/tailwind_formatter.ex.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 35791,
+        "completion_tokens": 794,
+        "cached_tokens": 0,
+        "cost_usd": 0.0596415,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 39,
+          "pi_total_tokens": 36585
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "18fbf12b",
+        "pi_parent_id": "b2c40eed",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "R70ba_n5NfWExN8P8_zY8Qs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T09:08:20.952Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9006666937719901920",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "mix test"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9006666937719901920",
+            "content": "Compiling 1 file (.ex)\nwarning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n............................\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n28 tests, 0 failures\n\nRandomized with seed 828376",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 36620,
+        "completion_tokens": 33,
+        "cached_tokens": 0,
+        "cost_usd": 0.0551775,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 10,
+          "pi_total_tokens": 36653
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "053d79bf",
+        "pi_parent_id": "a160ce16",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "ar0ba7bQDvX-vdIPhcLO2Qs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T09:08:45.599Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "reasoning_content": "**Adding thorough formatter tests**\n\nI am now implementing comprehensive test cases in `test/tailwind_formatter_test.exs`, specifically targeting the reproduction scenario involving numerous string interpolation assigns and verifying proper sorting and placeholder restoration for dynamic classes exceeding ten elements.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1115247090090817544",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "newText": "  test \"can handle multiple interpolated strings\" do\n    input = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"handles more than 9 interpolations without corrupting later interpolations\" do\n    input = ~S\"\"\"\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n    <div text={\"foo: #{@foo}\"} />\n\n    <div text={\"bar: #{@bar}\"} />\n    <div text={\"bar: #{@bar}\"} />\n    <div text={\"bar: #{@bar}\"} />\n    \"\"\"\n\n    assert_formatter_output(input, input)\n  end\n\n  test \"handles more than 9 dynamic classes inside class attributes\" do\n    input = ~S\"\"\"\n    <div class={\"text-sm #{@a1} #{@a2} #{@a3} #{@a4} #{@a5} #{@a6} #{@a7} #{@a8} #{@a9} #{@a10} #{@a11} uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <div class={\"#{@a1} #{@a2} #{@a3} #{@a4} #{@a5} #{@a6} #{@a7} #{@a8} #{@a9} #{@a10} #{@a11} text-sm uppercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end\n\n  test \"does not collide with literal dollar signs or adjacent interpolations\" do\n    input = ~S\"\"\"\n    <span>$0 $1 $10</span>\n    <div class={\"text-sm foo-#{@a}-#{@b} uppercase\"}></div>\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <span>$0 $1 $10</span>\n    <div class={\"foo-#{@a}-#{@b} text-sm uppercase\"}></div>\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end",
+                "oldText": "  test \"can handle multiple interpolated strings\" do\n    input = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    expected = ~S\"\"\"\n    <.img src={~p\"/images/#{\"card-#{@card.brand}.svg\"}\"} />\n    \"\"\"\n\n    assert_formatter_output(input, expected)\n  end"
+              }
+            ],
+            "path": "test/tailwind_formatter_test.exs"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1115247090090817544",
+            "content": "Successfully replaced 1 block(s) in test/tailwind_formatter_test.exs.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 36885,
+        "completion_tokens": 866,
+        "cached_tokens": 0,
+        "cost_usd": 0.0618225,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 160,
+          "pi_total_tokens": 37751
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "93ea1f87",
+        "pi_parent_id": "214f5a53",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "h70ba_mhM56KkdUPj9PGoAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T09:08:50.039Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17623115253479914554",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "mix test && mix format --check-formatted"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17623115253479914554",
+            "content": "warning: Phoenix now requires you to explicitly list which engine to use\nfor Phoenix JSON encoding. We recommend everyone to upgrade to\nJason by setting in your config/config.exs:\n\n    config :phoenix, :json_library, Jason\n\nAnd then adding {:jason, \"~> 1.0\"} as a dependency.\n\nIf instead you would rather continue using Poison, then add to\nyour config/config.exs:\n\n    config :phoenix, :json_library, Poison\n\n  (phoenix 1.6.15) lib/phoenix.ex:56: Phoenix.start/2\n  (kernel 9.2.4.10) application_master.erl:293: :application_master.start_it_old/4\n\n...............................\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n31 tests, 0 failures\n\nRandomized with seed 882226",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 37788,
+        "completion_tokens": 61,
+        "cached_tokens": 34836,
+        "cost_usd": 0.007498200000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 37849
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a8049055",
+        "pi_parent_id": "6afa2b38",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "nr0ba5vtEI6DkdUPxoLo-Ac",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T09:08:59.628Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "Fixed the bug where formatting templates with more than 9 string interpolations corrupted subsequent interpolations.\n\n### Root Cause\nIn `lib/tailwind_formatter.ex`:\n- `placehold_dynamic_classes/1` used `String.replace/3` across the entire file for each scanned match, replacing all identical occurrences of `#{@foo}` with `$0` and leaving later indices unused, then replacing `#{@bar}` with `$10`.\n- `undo_placeholders/2` then ran `String.replace/3` sequentially for `$0`, `$1`, `$2`, ..., which matched the `$1` prefix inside `$10` and replaced it with `#{@foo}`, producing `#{@foo}0`.\n\n### Changes\n- **`lib/tailwind_formatter.ex`**:\n  - Updated `placehold_dynamic_classes/1` to split on `Defaults.dynamic_class_regex()` with `include_captures: true` and assign each captured interpolation a unique, delimited placeholder (`$__tf_<index>__$`) stored in an index map.\n  - Updated `undo_placeholders/2` to restore all placeholders in a single `Regex.replace/3` pass using `~r/\\$__tf_(\\d+)__\\$/`, avoiding prefix collisions, re-scanning replacements, and collisions with literal `$0`/`$1` text.\n  - Updated `get_sort_position/1` to extract the placeholder index via `Regex.run(~r/\\$__tf_(\\d+)__\\$/, class)`.\n- **`test/tailwind_formatter_test.exs`**:\n  - Added tests covering >9 interpolations across attributes, >9 dynamic classes inside `class={...}`, and literal `$0`/`$1`/`$10` alongside adjacent interpolations.\n\n### Verification\n- Ran `mix test` (31 tests, 0 failures).\n- Ran `mix format --check-formatted` (passed).",
+      "metrics": {
+        "prompt_tokens": 38073,
+        "completion_tokens": 443,
+        "cached_tokens": 35739,
+        "cost_usd": 0.009503925,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 38516
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ea818872",
+        "pi_parent_id": "c1949456",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "pr0ba96pI7D6vdIP04b9sAU",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 310390,
+    "total_completion_tokens": 11950,
+    "total_cached_tokens": 85446,
+    "total_cost_usd": 0.43344945000000007,
+    "total_steps": 16,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 9414,
+      "pi_total_tokens": 322340
+    }
+  }
+}

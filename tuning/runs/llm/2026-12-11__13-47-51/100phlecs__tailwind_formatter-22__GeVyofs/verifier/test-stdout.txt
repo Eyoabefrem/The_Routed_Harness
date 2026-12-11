@@ -1,0 +1,77 @@
+TEST_PATCH_APPLY_FAILED
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    test "missing final quote" do?
+      input = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+      expected = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+
+error: patch failed: test/tailwind_formatter_test.exs:316
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    test "missing final quote" do?
+      input = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+      expected = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+
+error: patch failed: test/tailwind_formatter_test.exs:316
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+    test "missing final quote" do?
+      input = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+      expected = ~S"""?
+      <a class={"#{if false, do: "bg-white"} text-sm potato sm:lowercase #{isready?(@check)} uppercase?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+
+error: patch failed: test/tailwind_formatter_test.exs:316
+error: while searching for:
+    test "missing number tag inline elixir" do?
+      input = ~S"""?
+      <a class={"{if false, do: "bg-white"} text-sm potato sm:lowercase uppercase"}?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+      expected = ~S"""?
+      <a class={"{if false, do: "bg-white"} text-sm potato sm:lowercase uppercase"}?
+        id="testing ?
+        href="#"></a>?
+      """?
+?
+      assert_formatter_output(input, expected)?
+    end?
+  end?
+end?
+
+error: patch failed: test/tailwind_formatter_test.exs:374
+Applying patch test/tailwind_formatter_test.exs with 2 rejects...
+Rejected hunk #1.
+Rejected hunk #2.

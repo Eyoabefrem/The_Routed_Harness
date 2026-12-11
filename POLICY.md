@@ -1,14 +1,14 @@
 # Copperline Routing Policy (`POLICY.md`)
 
-**Policy Version:** `1.0.0` (matches [`policy/policy.yaml`](policy/policy.yaml), [`plugin/src/policy.ts`](plugin/src/policy.ts), and [`plugin/src/engines/rules.ts`](plugin/src/engines/rules.ts) 1:1)
+**Policy Version:** `1.1.0` (matches [`policy/policy.yaml`](policy/policy.yaml), [`plugin/src/policy.ts`](plugin/src/policy.ts), and [`plugin/src/engines/rules.ts`](plugin/src/engines/rules.ts) 1:1)
 
 This document explains every routing rule in plain language so a non-engineer can audit what the router is allowed to do. Every key in `policy/policy.yaml` is read directly by code—nothing is hardcoded.
 
 ---
 
 ## 1. Allowed Models (`models`)
-- **Strong (`tier: 3`)**: `google/gemini-4-hydrogen` (\$1.50 / 1M input, \$7.50 / 1M output, \$0.075 / 1M cache read; Free Tier available).
-- **Cheap (`tier: 1`)**: `openrouter/openai/gpt-5-nano` (\$0.05 / 1M input, \$0.40 / 1M output, \$0.005 / 1M cache read; 30x cheaper input than Strong).
+- **Strong (`tier: 3`)**: `openrouter/google/gemini-4-hydrogen` (Google Gemini provider via OpenRouter gateway; \$1.50 / 1M input, \$7.50 / 1M output, \$0.075 / 1M cache read; routed through OpenRouter after Phase 3 tuning showed Google's direct Free Tier caps `gemini-4-hydrogen` at 20 requests/day).
+- **Cheap (`tier: 1`)**: `openrouter/openai/gpt-5-nano` (OpenAI provider via OpenRouter gateway; \$0.05 / 1M input, \$0.40 / 1M output, \$0.005 / 1M cache read; 30x cheaper input than Strong).
 - Any engine suggestion outside this pool is rejected by `allowed_models_filter` and stays on the current model.
 
 ## 2. Engine Confidence Minimum (`engine_confidence_min: 0.6`)

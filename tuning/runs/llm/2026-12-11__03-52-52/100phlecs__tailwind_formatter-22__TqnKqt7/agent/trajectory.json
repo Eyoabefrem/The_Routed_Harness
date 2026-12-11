@@ -1,0 +1,60 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26299-636e-7147-bf80-f96e70391d06",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-4-hydrogen"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T00:55:50.086Z",
+      "source": "user",
+      "message": "Bug when formatting multiple assigns\nThis seems like a super wierd but severe bug. It seems like when having more than nine assigns in a string interpolation, all following string interpolations will be malformatted!\n\n## Steps to reproduce\n\nFormat the following `.heex` code:\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n<div text={\"bar: #{@bar}\"} />\n```\n\nThe expected outcome is that the code should be the same.\n\n## Outcome\n\n```heex\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n<div text={\"foo: #{@foo}\"} />\n\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n<div text={\"bar: #{@foo}0\"} />\n```\n\n## Configuration\n\nUsing `tailwind_formatter 0.3.2`, `.formatter.exs`:\n```elixir\n[\n  plugins: [TailwindFormatter],\n  inputs: [\"*.{ex,exs}\", \"priv/*/seeds.exs\", \"{config,lib,test}/**/*.{ex,exs,heex}\"],\n  subdirectories: [\"priv/*/migrations\"]\n]",
+      "extra": {
+        "pi_event_id": "7627ac07",
+        "pi_parent_id": "ed4cdd87"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T00:55:50.909Z",
+      "source": "agent",
+      "model_name": "google/gemini-4-hydrogen",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e4df87ef",
+        "pi_parent_id": "7627ac07",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 2,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

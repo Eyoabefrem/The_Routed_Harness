@@ -104,6 +104,18 @@ function lowestModel(policy: PolicyConfig): PolicyModelSpec {
   return sorted[0];
 }
 
+function isGeminiModel(modelKey: string): boolean {
+  return (
+    modelKey.startsWith("google/") ||
+    modelKey.includes("/google/gemini-") ||
+    modelKey.includes("/gemini-")
+  );
+}
+
+// Calibrated from Phase 3 tuning runs across 79 SWE-rebench coding turns (mean delta 1,017 in, 534 out)
+const CALIBRATED_NEW_INPUT_TOKENS = 1000;
+const CALIBRATED_EXPECTED_OUTPUT_TOKENS = 500;
+
 /**
  * Applies policy rules deterministically using structured keys from policy.yaml:
  * 1. no_switch.router_disabled / allowed_models_filter / engine_confidence_min
@@ -158,8 +170,8 @@ export function applyPolicy(
     if (targetSpec.id !== f.currentModelKey) {
       const preEst = evaluateSwitchCost({
         prefixTokens: f.prefixTokens,
-        newInputTokens: 300,
-        expectedOutputTokens: 300,
+        newInputTokens: CALIBRATED_NEW_INPUT_TOKENS,
+        expectedOutputTokens: CALIBRATED_EXPECTED_OUTPUT_TOKENS,
         secondsSinceLastCall: input.secondsSinceLastCall,
         cacheMarkedCold: input.cacheMarkedCold,
         currentModelKey: f.currentModelKey,
@@ -168,8 +180,8 @@ export function applyPolicy(
         priceTable,
       });
 
-      const curIsGoogle = f.currentModelKey.startsWith("google/");
-      const nextIsGoogle = targetSpec.id.startsWith("google/");
+      const curIsGoogle = isGeminiModel(f.currentModelKey);
+      const nextIsGoogle = isGeminiModel(targetSpec.id);
       if (ns.cross_provider_after_tool_calls && !curIsGoogle && nextIsGoogle && f.hasPriorToolCalls) {
         targetSpec = currentSpec;
         targetEffort = "high";
@@ -200,8 +212,8 @@ export function applyPolicy(
     if (matchesAnyPath(f.touchedPaths, floor.paths) && targetSpec.tier < floor.min_tier) {
       const floorModel = highestModelForTier(policy, floor.min_tier);
       floorApplied = true;
-      const curIsGoogle = f.currentModelKey.startsWith("google/");
-      const floorIsGoogle = floorModel.id.startsWith("google/");
+      const curIsGoogle = isGeminiModel(f.currentModelKey);
+      const floorIsGoogle = isGeminiModel(floorModel.id);
       if (ns.cross_provider_after_tool_calls && !curIsGoogle && floorIsGoogle && f.hasPriorToolCalls) {
         targetSpec = currentSpec;
         delegateRequired = true;
@@ -215,8 +227,8 @@ export function applyPolicy(
 
   const estimate = evaluateSwitchCost({
     prefixTokens: f.prefixTokens,
-    newInputTokens: 300,
-    expectedOutputTokens: 300,
+    newInputTokens: CALIBRATED_NEW_INPUT_TOKENS,
+    expectedOutputTokens: CALIBRATED_EXPECTED_OUTPUT_TOKENS,
     secondsSinceLastCall: input.secondsSinceLastCall,
     cacheMarkedCold: input.cacheMarkedCold,
     currentModelKey: f.currentModelKey,

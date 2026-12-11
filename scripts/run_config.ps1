@@ -11,6 +11,9 @@ param(
 
     [string]$BestEngine = "rules",
 
+    [ValidateSet("hub", "hf-v2.1")]
+    [string]$DatasetSource = "hub",
+
     [int]$MaxInfraRetries = 1
 )
 
@@ -56,7 +59,7 @@ if ($JobsDir -eq "") {
     $JobsDir = "runs/$Config"
 }
 
-$StrongModel = "gemini/gemini-4-hydrogen"
+$StrongModel = "openrouter/google/gemini-4-hydrogen"
 $CheapModel  = "openrouter/openai/gpt-5-nano"
 
 switch ($Config) {
@@ -72,22 +75,39 @@ foreach ($TaskId in $TaskIds) {
     $done = $false
     while (-not $done) {
         $attempt += 1
-        Write-Host "=== [$Config] Task: $TaskId (attempt $attempt) ===" -ForegroundColor Cyan
+        Write-Host "=== [$Config] Task: $TaskId (source=$DatasetSource, attempt=$attempt) ===" -ForegroundColor Cyan
 
-        harbor run `
-            --repo https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor `
-            --dataset swe-rebench-v2.1 `
-            --include-task-name $TaskId `
-            --agent "scripts.harbor_pi_routed:RoutedPi" `
-            --ak "extension_dir=plugin/src" `
-            --ak "extension_entry=index.ts" `
-            --ak "routed_config=$Config" `
-            --ak "routed_engine=$Engine" `
-            --ak "routed_disabled=$Disabled" `
-            --model $Model `
-            --jobs-dir $JobsDir `
-            --env-file ".env" `
-            --n-concurrent 1
+        if ($DatasetSource -eq "hub") {
+            harbor run `
+                --task "swe-rebench/$TaskId" `
+                --agent "scripts.harbor_pi_routed:RoutedPi" `
+                --ak "extension_dir=plugin/src" `
+                --ak "extension_entry=index.ts" `
+                --ak "routed_config=$Config" `
+                --ak "routed_engine=$Engine" `
+                --ak "routed_disabled=$Disabled" `
+                --model $Model `
+                --jobs-dir $JobsDir `
+                --env-file ".env" `
+                --agent-setup-timeout-multiplier 2.5 `
+                --n-concurrent 1
+        } else {
+            harbor run `
+                --repo https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor `
+                --dataset swe-rebench-v2.1 `
+                --include-task-name $TaskId `
+                --agent "scripts.harbor_pi_routed:RoutedPi" `
+                --ak "extension_dir=plugin/src" `
+                --ak "extension_entry=index.ts" `
+                --ak "routed_config=$Config" `
+                --ak "routed_engine=$Engine" `
+                --ak "routed_disabled=$Disabled" `
+                --model $Model `
+                --jobs-dir $JobsDir `
+                --env-file ".env" `
+                --agent-setup-timeout-multiplier 2.5 `
+                --n-concurrent 1
+        }
 
         # Check latest job result.json for infrastructure exception vs completed trial
         $latestJob = Get-ChildItem $JobsDir -Directory -ErrorAction SilentlyContinue |

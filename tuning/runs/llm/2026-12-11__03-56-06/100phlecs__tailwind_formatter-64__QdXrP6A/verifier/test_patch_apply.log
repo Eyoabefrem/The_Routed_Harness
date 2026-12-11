@@ -1,0 +1,28 @@
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+?
+    assert_formatter_output(input, expected)?
+  end?
+end?
+
+error: patch failed: test/tailwind_formatter_test.exs:523
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+?
+    assert_formatter_output(input, expected)?
+  end?
+end?
+
+error: patch failed: test/tailwind_formatter_test.exs:523
+error: test/tailwind_formatter_test.exs: patch does not apply
+Checking patch test/tailwind_formatter_test.exs...
+error: while searching for:
+?
+    assert_formatter_output(input, expected)?
+  end?
+end?
+
+error: patch failed: test/tailwind_formatter_test.exs:523
+Applying patch test/tailwind_formatter_test.exs with 1 reject...
+Rejected hunk #1.

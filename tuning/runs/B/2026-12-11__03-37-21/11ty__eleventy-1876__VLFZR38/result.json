@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "9c405da8-1454-4598-a1a9-0a118e665d42",
+    "task_name": "ibragim-badertdinov/11ty__eleventy-1876",
+    "trial_name": "11ty__eleventy-1876__VLFZR38",
+    "trial_uri": "file:///C:/Users/Eyoab/Desktop/work%20documentations/10%20academy/week%201/The_Routed_Harness/tuning/runs/B/2026-12-11__03-37-21/11ty__eleventy-1876__VLFZR38",
+    "task_id": {
+        "git_url": "https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor",
+        "git_commit_id": "0e0ee91c0e8b09472167ed6edc36dd22dd8e4c09",
+        "path": "tasks\\11ty__eleventy-1876"
+    },
+    "source": "swe-rebench-v2.1",
+    "task_checksum": "1418f1074e0a01e81b0cba835167b225edda1fddb404f67eb20de4d73183d5c7",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks\\11ty__eleventy-1876",
+            "git_url": "https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1-harbor",
+            "git_commit_id": "0e0ee91c0e8b09472167ed6edc36dd22dd8e4c09",
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-v2.1"
+        },
+        "trial_name": "11ty__eleventy-1876__VLFZR38",
+        "trials_dir": "tuning\\runs\\B\\2026-12-11__03-37-21",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "scripts.harbor_pi_routed:RoutedPi",
+            "import_path": null,
+            "model_name": "openrouter/openai/gpt-5-nano",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "extension_dir": "plugin/src",
+                "extension_entry": "index.ts",
+                "routed_config": "B",
+                "routed_engine": "rules",
+                "routed_disabled": 1
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ee916e89-e5ca-4e81-8979-1e931661f70e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "openai/gpt-5-nano",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 19388,
+        "n_cache_tokens": 18048,
+        "n_output_tokens": 4439,
+        "cost_usd": 0.00193284,
+        "model_usage": {
+            "openrouter/openai/gpt-5-nano": {
+                "n_input_tokens": 19388,
+                "n_cache_tokens": 18048,
+                "n_output_tokens": 4439,
+                "cost_usd": 0.00193284
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T00:38:31.668863Z",
+    "finished_at": "2026-12-11T00:41:25.812827Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T00:38:32.693802Z",
+        "finished_at": "2026-12-11T00:38:37.523123Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T00:38:37.523123Z",
+        "finished_at": "2026-12-11T00:40:32.192820Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T00:40:32.192820Z",
+        "finished_at": "2026-12-11T00:41:14.910315Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T00:41:17.571915Z",
+        "finished_at": "2026-12-11T00:41:20.858491Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
