@@ -76,7 +76,7 @@ class RoutedPi(Pi):
         if getattr(self, "_openrouter_pi_dir", None):
             merged_env.setdefault("PI_CODING_AGENT_DIR", self._openrouter_pi_dir)
 
-        wrapped = f"unset XDG_CONFIG_HOME; {command.replace('--provider gemini ', '--provider google ')}"
+        wrapped = f"unset XDG_CONFIG_HOME; export METHOD=script; {command.replace('--provider gemini ', '--provider google ')}"
         return await super().exec_as_agent(
             environment,
             command=wrapped,
