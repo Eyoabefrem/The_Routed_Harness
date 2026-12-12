@@ -5,10 +5,10 @@ Evaluated automatically by `scripts/detect_failures.py` across all **36** commit
 
 | Scenario | Outcome (0/1) | Evidence / Notes |
 | :--- | :---: | :--- |
-| S1 | 0 | Not observed across 36 committed trace file(s). |
-| S2 | 0 | Not observed across 36 committed trace file(s). |
+| S1 | 0 | Not observed across 42 committed trace file(s). |
+| S2 | 0 | Not observed across 42 committed trace file(s). |
 | S3 | 1 | tuning/runs/A/2026-12-11__11-55-02/100phlecs__tailwind_formatter-22__tLQkUxN/agent/routed-traces.jsonl:turn=8 (prefix=12168, cached_in=0 on google/gemini-4-hydrogen) |
-| S4 | 0 | Not observed across 36 committed trace file(s). |
+| S4 | 0 | Not observed across 42 committed trace file(s). |
 
 ### Brier Score (`python scripts/brier.py`)
 - **S1** (`p = 0.15`, `outcome = 0`): $(0.15 - 0)^2 = 0.0225$
@@ -30,5 +30,7 @@ Evaluated automatically by `scripts/detect_failures.py` across all **36** commit
 2. **Google Gemini Free-Tier `20 requests/day` Lockout (`tuning/runs/rules/2026-12-11__13-25-03/.../agent/pi.txt`)**: Direct `google/gemini-4-hydrogen` failed on Turn 1 with HTTP `429 RESOURCE_EXHAUSTED` (`GenerateRequestsPerDayPerProjectPerModel-FreeTier = 20`) after `A` consumed 20 calls across 2 tuning tasks.
 3. **OpenRouter HTTP `402` Credit-Reservation Failure on Strong (`runs/A/2026-12-11__20-40-05/.../agent/pi.txt`, `traces/pyinfra-dev__pyinfra-1679_interface.jsonl`, `traces/sigma67__ytmusicapi-909_interface.jsonl`)**: Even with `maxTokens` capped to `4096` (`$0.0307` reservation at `$7.50/1M`), `openrouter/google/gemini-4-hydrogen` exceeded the remaining OpenRouter micro-balance (`< $0.03`), returning HTTP `402` (`0` tokens) on `A` and on Turn 1 of the two long-prompt (`> 2,000` chars) `Best` tasks, whereas `openai/gpt-5-nano` (`$0.0016` reservation) executed normally.
 4. **Harbor `0.28.0` Windows `cp1252` `UnicodeDecodeError` (`runs/B/2026-12-12__01-01-31/.../exception.txt`, `runs/Best/2026-12-12__01-29-58`)**: On Windows, `harbor/agents/installed/pi.py:630` (`_read_events`) opens UTF-8 `/logs/agent/pi.txt` without `encoding="utf-8"`, crashing in Python's `cp1252` decoder on byte `0x9d` *after* Pi completed 4–11 turns inside Docker (`olofk__fusesoc-776_interface` and `sigma67__ytmusicapi-909_interface`). Mitigated for future runs via `$env:PYTHONUTF8 = "1"` in `scripts/run_config.ps1`.
-5. **Infrastructure Setup Retries (`runs/infra_retries.jsonl` — 11 logged retries)**: `run_config.ps1` logged `11` automated 1-shot retries across `A` (4), `B` (5), and `Best` (2) caused by Docker `EnvironmentStartTimeoutError`, `AgentSetupTimeoutError`, Harbor's `UnicodeDecodeError`, and transient GitHub `curl 92 HTTP/2 stream 5 CANCEL` during `nvm` git clone (`runs/A/2026-12-11__19-29-32/.../exception.txt`).
+5. **Infrastructure Setup Retries & Noted Re-Runs (`runs/infra_retries.jsonl`)**:
+   - Initial automated pass logged `11` 1-shot retries across `A` (4), `B` (5), and `Best` (2) caused by Docker `EnvironmentStartTimeoutError`, `AgentSetupTimeoutError`, Harbor's Windows `cp1252` `UnicodeDecodeError`, and transient GitHub `curl 92 HTTP/2 stream 5 CANCEL` during `nvm` git clone (`runs/A/2026-12-11__19-29-32/.../exception.txt`).
+   - Per Phase 4 rules (*"re-run only infrastructure failures, noting each re-run"*), after adding `$env:PYTHONUTF8 = "1"` (`scripts/run_config.ps1`) and `export METHOD=script` (`scripts/harbor_pi_routed.py`)—with `plugin/` and `policy/` untouched since `v-final-policy`—we re-ran the infrastructure-errored `B` trials (`runs/B/2026-12-12__04-07-18` through `04-24-29`, all `5 / 5` completing verifier cleanly) and `Best` on `olofk__fusesoc-776_interface` (`runs/Best/2026-12-12__04-41-25`, completing verifier cleanly so `Best` is `5 / 5` verifier-complete).
 6. **Phase 0 Setup Failures (`runs/phase0_baseline/`)**: `XDG_CONFIG_HOME=/workspace/.config` broke `nvm` path resolution, and Harbor passed `--provider gemini` instead of Pi 1.8.0's `--provider google` (both fixed in `scripts/harbor_pi_routed.py`).

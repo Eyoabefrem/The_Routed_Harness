@@ -1,0 +1,1 @@
+Routing Receipt (4 calls): Actual routed cost = $0.00173 | ESTIMATE if pinned to A (openrouter/google/gemini-4-hydrogen) = $0.03344 | ESTIMATE saved = $0.03172
