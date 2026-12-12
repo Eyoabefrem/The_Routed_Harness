@@ -4,7 +4,7 @@ Generated automatically by `scripts/make_results.py` across all **5** held-out t
 
 | Config | Passed / Total | Cost / Passed (USD) | Total Cost (USD) | Cached In (USD) | Uncached In (USD) | Output (USD) | Cache Hit Rate | Median Call Latency (ms) | Median Wall-Clock / Task (s) | Switches |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| A | 0 / 5 | N/A (0 passed) | $0.0000 | $0.0000 | $0.0000 | $0.0000 | 0.0% | 1755 | 1801.8 | 0 |
+| A | 0 / 5 | N/A (0 passed) | $0.0000 | $0.0000 | $0.0000 | $0.0000 | 0.0% | 1764 | 192.8 | 0 |
 | B | 0 / 5 | N/A (0 passed) | $0.0053 | $0.0000 | $0.0003 | $0.0050 | 24.2% | 1071 | 238.1 | 0 |
 | Best | 0 / 5 | N/A (0 passed) | $0.0108 | $0.0019 | $0.0035 | $0.0053 | 84.3% | 2537 | 308.5 | 3 |
 
@@ -12,11 +12,11 @@ Generated automatically by `scripts/make_results.py` across all **5** held-out t
 
 | Task ID | A (Strong) | B (Cheap) | Best (Routed) | A Cost | B Cost | Best Cost |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `nesquena__hermes-webui-330_interface` | ERROR | FAIL | FAIL | $0.0000 | $0.0000 | $0.0095 |
-| `pyinfra-dev__pyinfra-1679_interface` | ERROR | FAIL | FAIL | $0.0000 | $0.0017 | $0.0000 |
+| `nesquena__hermes-webui-330_interface` | FAIL | FAIL | FAIL | $0.0000 | $0.0000 | $0.0095 |
+| `pyinfra-dev__pyinfra-1679_interface` | FAIL | FAIL | FAIL | $0.0000 | $0.0017 | $0.0000 |
 | `copier-org__copier-2646` | FAIL | FAIL | FAIL | $0.0000 | $0.0015 | $0.0007 |
-| `olofk__fusesoc-776_interface` | ERROR | FAIL | FAIL | $0.0000 | $0.0016 | $0.0006 |
-| `sigma67__ytmusicapi-909_interface` | ERROR | FAIL | FAIL | $0.0000 | $0.0004 | $0.0000 |
+| `olofk__fusesoc-776_interface` | FAIL | FAIL | FAIL | $0.0000 | $0.0016 | $0.0006 |
+| `sigma67__ytmusicapi-909_interface` | FAIL | FAIL | FAIL | $0.0000 | $0.0004 | $0.0000 |
 
 ## Where `Best` Did Worse Than `A`
 - **Accuracy regressions (`A` passed, `Best` failed)**: None (`0 / 5` passed on `A`, `B`, and `Best`, so routing yielded no accuracy gain or cost-per-passed advantage on this sample).

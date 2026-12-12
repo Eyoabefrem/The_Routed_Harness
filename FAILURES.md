@@ -5,10 +5,10 @@ Evaluated automatically by `scripts/detect_failures.py` across all **36** commit
 
 | Scenario | Outcome (0/1) | Evidence / Notes |
 | :--- | :---: | :--- |
-| S1 | 0 | Not observed across 42 committed trace file(s). |
-| S2 | 0 | Not observed across 42 committed trace file(s). |
+| S1 | 0 | Not observed across 47 committed trace file(s). |
+| S2 | 0 | Not observed across 47 committed trace file(s). |
 | S3 | 1 | tuning/runs/A/2026-12-11__11-55-02/100phlecs__tailwind_formatter-22__tLQkUxN/agent/routed-traces.jsonl:turn=8 (prefix=12168, cached_in=0 on google/gemini-4-hydrogen) |
-| S4 | 0 | Not observed across 42 committed trace file(s). |
+| S4 | 0 | Not observed across 47 committed trace file(s). |
 
 ### Brier Score (`python scripts/brier.py`)
 - **S1** (`p = 0.15`, `outcome = 0`): $(0.15 - 0)^2 = 0.0225$
@@ -32,5 +32,5 @@ Evaluated automatically by `scripts/detect_failures.py` across all **36** commit
 4. **Harbor `0.28.0` Windows `cp1252` `UnicodeDecodeError` (`runs/B/2026-12-12__01-01-31/.../exception.txt`, `runs/Best/2026-12-12__01-29-58`)**: On Windows, `harbor/agents/installed/pi.py:630` (`_read_events`) opens UTF-8 `/logs/agent/pi.txt` without `encoding="utf-8"`, crashing in Python's `cp1252` decoder on byte `0x9d` *after* Pi completed 4–11 turns inside Docker (`olofk__fusesoc-776_interface` and `sigma67__ytmusicapi-909_interface`). Mitigated for future runs via `$env:PYTHONUTF8 = "1"` in `scripts/run_config.ps1`.
 5. **Infrastructure Setup Retries & Noted Re-Runs (`runs/infra_retries.jsonl`)**:
    - Initial automated pass logged `11` 1-shot retries across `A` (4), `B` (5), and `Best` (2) caused by Docker `EnvironmentStartTimeoutError`, `AgentSetupTimeoutError`, Harbor's Windows `cp1252` `UnicodeDecodeError`, and transient GitHub `curl 92 HTTP/2 stream 5 CANCEL` during `nvm` git clone (`runs/A/2026-12-11__19-29-32/.../exception.txt`).
-   - Per Phase 4 rules (*"re-run only infrastructure failures, noting each re-run"*), after adding `$env:PYTHONUTF8 = "1"` (`scripts/run_config.ps1`) and `export METHOD=script` (`scripts/harbor_pi_routed.py`)—with `plugin/` and `policy/` untouched since `v-final-policy`—we re-ran the infrastructure-errored `B` trials (`runs/B/2026-12-12__04-07-18` through `04-24-29`, all `5 / 5` completing verifier cleanly) and `Best` on `olofk__fusesoc-776_interface` (`runs/Best/2026-12-12__04-41-25`, completing verifier cleanly so `Best` is `5 / 5` verifier-complete).
+   - Per Phase 4 rules (*"re-run only infrastructure failures, noting each re-run"*), after adding `$env:PYTHONUTF8 = "1"` (`scripts/run_config.ps1`) and `export METHOD=script` (`scripts/harbor_pi_routed.py`)—with `plugin/` and `policy/` untouched since `v-final-policy`—we re-ran the infrastructure-errored trials across `A` (`runs/A/2026-12-12__05-01-20` through `05-18-46`), `B` (`runs/B/2026-12-12__04-07-18` through `04-24-29`), and `Best` on `olofk__fusesoc-776_interface` (`runs/Best/2026-12-12__04-41-25`), resulting in **15 / 15** verifier-complete trials (`reward.txt`, `pi.txt`, `routed-traces.jsonl`, and `routed-receipt.txt` present on every held-out task across `A`, `B`, and `Best`).
 6. **Phase 0 Setup Failures (`runs/phase0_baseline/`)**: `XDG_CONFIG_HOME=/workspace/.config` broke `nvm` path resolution, and Harbor passed `--provider gemini` instead of Pi 1.8.0's `--provider google` (both fixed in `scripts/harbor_pi_routed.py`).

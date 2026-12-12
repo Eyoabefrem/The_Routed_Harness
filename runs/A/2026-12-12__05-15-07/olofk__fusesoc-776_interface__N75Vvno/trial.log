@@ -1,0 +1,17 @@
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: unset XDG_CONFIG_HOME; export METHOD=script; set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: unset XDG_CONFIG_HOME; export METHOD=script; pi_instruction_b06d89ba0c9b4ca683aa35fe5e01f395="$PI_INSTRUCTION_B06D89BA0C9B4CA683AA35FE5E01F395"; unset PI_INSTRUCTION_B06D89BA0C9B4CA683AA35FE5E01F395; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_b06d89ba0c9b4ca683aa35fe5e01f395" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider openrouter --model google/gemini-4-hydrogen --extension /tmp/harbor-routed-ext/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs\A\2026-12-12__05-15-07\olofk__fusesoc-776_interface__N75Vvno\agent\trajectory.json
+Collecting main service artifacts
