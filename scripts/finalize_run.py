@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 
@@ -110,6 +111,9 @@ def main() -> int:
             existing.unlink()
         for task_id, (_rank, src_trace) in sorted(best_traces.items()):
             shutil.copyfile(src_trace, args.copy_traces_dir / f"{task_id}.jsonl")
+
+    if Path("scripts/refresh_receipts.mjs").exists():
+        subprocess.run(["node", "scripts/refresh_receipts.mjs", *args.paths], check=False)
 
     print(f"Finalized {total} trace file(s).")
     return 0

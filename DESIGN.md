@@ -21,14 +21,25 @@ Neither engine enforces policy; `applyPolicy()` (`policy.ts`) runs deterministic
 - **Level 1 — Per-call routing (`index.ts`)**: Runs on `before_agent_start` (Turn 1) and `turn_end` (Turns 2+) to select the model (`pi.setModel()`) and reasoning effort (`pi.setThinkingLevel()`) for the next turn. **Never rewrites Pi's system prompt, tool declarations, or message history** (`D15`), avoiding accidental prefix cache invalidation.
 - **Level 2 — Sub-task routing (`subtask.ts`, `delegate` tool)**: Spawns an isolated `pi --print --mode json --no-session` child process that receives **only** a structured 5-part written specification (`Goal`, `Relevant File Paths`, `What Parent Already Learned`, `Constraints`, `Done Criterion`), never the parent's full conversation history. Logged at `level: "subtask"` with `subtask_spec_chars` and child token usage.
 
-## 4. Switch-Cost Model (`plugin/src/pricing.ts`)
+## 4. Switch-Cost Model & Numeric Break-Even Analysis (`plugin/src/pricing.ts`)
 `evaluateSwitchCost()` is a pure function with zero I/O:
 - **Cache warmth**: `cacheWarm = !cacheMarkedCold && prefixTokens >= min_cache_tokens && secondsSinceLastCall <= cache_lifetime_sec`.
-- **Next-call cost**:
+- **Next-call cost** (with tuning-calibrated $I_{\text{new}} = 1{,}000$, $O_{\text{exp}} = 500$):
   - $\text{Stay} = P \cdot m_{\text{cur}} \cdot p_{\text{in,cur}} + I_{\text{new}} \cdot p_{\text{in,cur}} + O_{\text{exp}} \cdot p_{\text{out,cur}}$, where $m_{\text{cur}} = \text{read\_mult}$ if warm else $\text{write\_mult}$.
   - $\text{Switch} = P \cdot \text{write\_mult}_{\text{new}} \cdot p_{\text{in,new}} + I_{\text{new}} \cdot p_{\text{in,new}} + O_{\text{exp}} \cdot p_{\text{out,new}}$ (new model's cache is always cold).
-- **Payback condition**: A switch is `beneficial` iff $(H - 1) \cdot (\text{SteadyStay} - \text{SteadySwitch}) > (\text{Switch} - \text{Stay})$ over projected remaining calls $H = \max(1, 20 - \text{turn})$. Verified on the brief's 60k-prefix check (`stay = 3,000` vs `switch = 15,000` token-equivalents).
-- **Effort vs. model switch**: Phase 0 E2 (`docs/raw/e2_openrouter_gpt5nano.json`) proved changing `reasoning.effort` (`low -> high`) on `openai/gpt-5-nano` preserved **98.9%** of cached tokens (`11,648 / 11,780`), so the router adjusts effort freely without resetting cache warmth.
+- **Payback & closed-form break-even horizon (`breakEvenCalls`)**: Let $\Delta_{\text{switch}} = \text{Switch} - \text{Stay}$ and steady warm saving $\Delta_{\text{steady}} = \text{SteadyStay} - \text{SteadySwitch}$. A switch is `beneficial` over remaining calls $H = \max(1, 20 - \text{turn})$ iff $(H - 1)\Delta_{\text{steady}} > \Delta_{\text{switch}}$, giving minimum total calls:
+  - $H^* = 1$ when $\Delta_{\text{switch}} < 0$ and $\Delta_{\text{steady}} \ge 0$ (cheaper immediately on the switch call);
+  - $H^* = \lfloor 1 + \Delta_{\text{switch}} / \Delta_{\text{steady}} \rfloor + 1$ when $\Delta_{\text{switch}} \ge 0$ and $\Delta_{\text{steady}} > 0$;
+  - $H^* = \text{null}$ ($\infty$) when $\Delta_{\text{steady}} \le 0$ and $\Delta_{\text{switch}} \ge 0$ (never pays back in token dollars).
+
+| Scenario (`plugin/test/pricing.test.ts` & `traces/`) | Stay (Call 1) | Switch (Call 1) | Steady Saving / Call | Break-Even $H^*$ | Economic Interpretation |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Brief `5x` pool** (`60k` warm, `0.05x` read, `1.25x` write, `0` new/out) | `3,000` eq | `15,000` eq | `+2,400` eq | **`7` calls** *(ties at 6)* | Upfront `12,000`-eq cache write needs 6 warm calls after switch to profit. |
+| **`5x` coding turn** (`60k` warm + `1k` in/`500` out, \$1.50 -> \$0.30, `1.25x` write) | `\$0.00975` | `\$0.02355` | `+\$0.00780` | **`3` calls** *(2.77 exact)* | Motivates `no_switch.warm_short_horizon` (`max_remaining_calls: 4`). |
+| **Our `30x` step-down** (`20k` warm + `1k`/`500`, `gemini-4-hydrogen` -> `gpt-5-nano`) | `\$0.00675` | `\$0.00625` | `+\$0.00640` | **`1` call** ($\forall P \ge 0$) | Warm Strong read (`\$0.075/1M`) > cold Cheap write (`\$0.050/1M`); pays immediately. |
+| **Our `30x` step-up** (`14,824` warm + `1k`/`500`, `nesquena` Turn 5, Cheap -> Strong) | `\$0.000324` | `\$0.027486` | `-\$0.00606` | **`null` ($\infty$)** | `84.8x` spike; pays only via accuracy ($\Delta p_{\text{pass}} V_{\text{task}} > \Delta\text{Cost}$) or floor. |
+
+- **Effort vs. model switch & Engineer visibility (`ui.ts`)**: Phase 0 E2 (`docs/raw/e2_openrouter_gpt5nano.json`) showed changing `reasoning.effort` (`low -> high`) on `openai/gpt-5-nano` preserved **98.9%** of cached tokens (`11,648 / 11,780`), though live multi-turn tool loops (`nesquena` Turn 5) can incur a 1-turn reset. At task end, `formatTaskReceipt()` writes `routed-receipt.txt` reporting **model mix** (calls, share %, effort distribution, per-model cost), **cache hit rate**, and **`ESTIMATE`** vs. pinned Strong (`A`).
 
 ## 5. What Each Switch Loses & How Compaction Is Handled
 1. **Prompt cache warmth**: Switching models discards the warm KV prefix on the current provider; `cache.recordModelSwitch()` marks the new model cold.

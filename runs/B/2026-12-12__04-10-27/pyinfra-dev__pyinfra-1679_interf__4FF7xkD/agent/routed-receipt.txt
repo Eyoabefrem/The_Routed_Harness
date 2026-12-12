@@ -1,1 +1,4 @@
-Routing Receipt (4 calls): Actual routed cost = $0.00173 | ESTIMATE if pinned to A (openrouter/google/gemini-4-hydrogen) = $0.03344 | ESTIMATE saved = $0.03172
+Routing Receipt (4 call(s), 0 switch(es)):
+  Costs: Actual routed cost = $0.00173 | ESTIMATE if pinned to A (openrouter/google/gemini-4-hydrogen) = $0.03344 | ESTIMATE saved = $0.03172
+  Cache hit rate: 0.0% (0 cached / 1930 total input tokens; 4073 output tokens)
+  Model mix: openrouter/openai/gpt-5-nano: 4/4 calls (100.0%, effort: medium=4, cache_hit=0.0%, cost=$0.00173)

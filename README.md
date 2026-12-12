@@ -23,8 +23,8 @@ Single command (PowerShell on Windows; use `./scripts/run_config.sh <A|B|rules|l
 *(Or pass explicit IDs: `.\scripts\run_config.ps1 -Config A -TaskIds "100phlecs__tailwind_formatter-22","0b01001001__spectree-64" -JobsDir "tuning/runs/A"`. Full batch helpers: `.\scripts\run_tuning.ps1` for Phase 3 tuning and `.\scripts\run_heldout.ps1 -BestEngine rules` for Phase 4 held-out evaluation.)*
 
 ## Engineer Controls Inside Pi
-- `/route` — Plain-English explanation of the latest 5 routing decisions (`rule_fired`, stay vs. switch estimate, cache state).
-- `/route receipt` — Per-task cost receipt comparing actual routed spend against `ESTIMATE` if pinned to Strong (`A`); also saved automatically to `routed-receipt.txt` at task end.
+- `/route` — Plain-English explanation of the latest 5 routing decisions (`rule_fired`, stay vs. switch estimate, cache warmth and cache hit rate).
+- `/route receipt` — Per-task cost receipt showing **model mix** (per-model call share, effort distribution, and cost), **task cache hit rate**, and actual routed spend against `ESTIMATE` if pinned to Strong (`A`); also saved automatically to `routed-receipt.txt` at task end.
 - `/route off [provider/model]` — Immediately pins one model and disables switching (`/route on` re-enables).
 
 ## Verification & Results Scripts

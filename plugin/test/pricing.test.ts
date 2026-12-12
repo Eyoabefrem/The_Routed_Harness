@@ -69,4 +69,51 @@ test("cold cache makes switching to cheaper model beneficial even with short hor
   assert.equal(res.stayPrefixTokenEq, 75_000);
   assert.equal(res.switchPrefixTokenEq, 15_000);
   assert.equal(res.beneficial, true);
+  assert.equal(res.breakEvenCalls, 1);
+});
+
+test("numeric break-even horizon: 60k warm 5x pool needs 7 calls, 30x pool breaks even on call 1, step-up is null", () => {
+  // Brief 5x table (60k prefix, 0 new/out): penalty = 12,000 eq, saving = 2,400 eq/call -> ties at H=6, net > 0 at H=7
+  const h6 = evaluateSwitchCost({
+    prefixTokens: 60_000,
+    newInputTokens: 0,
+    expectedOutputTokens: 0,
+    secondsSinceLastCall: 10,
+    cacheMarkedCold: false,
+    currentModelKey: "strong",
+    targetModelKey: "cheap",
+    projectedRemainingCalls: 6,
+    priceTable: briefTable,
+  });
+  assert.equal(h6.breakEvenCalls, 7);
+  assert.equal(h6.beneficial, false);
+
+  const h7 = evaluateSwitchCost({
+    prefixTokens: 60_000,
+    newInputTokens: 0,
+    expectedOutputTokens: 0,
+    secondsSinceLastCall: 10,
+    cacheMarkedCold: false,
+    currentModelKey: "strong",
+    targetModelKey: "cheap",
+    projectedRemainingCalls: 7,
+    priceTable: briefTable,
+  });
+  assert.equal(h7.breakEvenCalls, 7);
+  assert.equal(h7.beneficial, true);
+
+  // Step-up from cheap -> strong never breaks even in token dollars (breakEvenCalls === null)
+  const stepUp = evaluateSwitchCost({
+    prefixTokens: 14_824,
+    newInputTokens: 1_000,
+    expectedOutputTokens: 500,
+    secondsSinceLastCall: 10,
+    cacheMarkedCold: false,
+    currentModelKey: "cheap",
+    targetModelKey: "strong",
+    projectedRemainingCalls: 15,
+    priceTable: briefTable,
+  });
+  assert.equal(stepUp.breakEvenCalls, null);
+  assert.equal(stepUp.beneficial, false);
 });

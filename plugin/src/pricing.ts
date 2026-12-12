@@ -43,6 +43,8 @@ export interface SwitchCostResult {
   oneTimeExtraUsd: number;
   perCallSavingUsd: number;
   projectedTotalSavingUsd: number;
+  /** Minimum total remaining calls (including the switch call) for net dollar savings > 0, or null if never. */
+  breakEvenCalls: number | null;
   beneficial: boolean;
   pricesSource: string;
 }
@@ -101,6 +103,7 @@ export function evaluateSwitchCost(input: SwitchCostInput): SwitchCostResult {
       oneTimeExtraUsd: 0,
       perCallSavingUsd: 0,
       projectedTotalSavingUsd: 0,
+      breakEvenCalls: null,
       beneficial: false,
       pricesSource: `${cur.source_url} (${cur.source_date})`,
     };
@@ -113,10 +116,20 @@ export function evaluateSwitchCost(input: SwitchCostInput): SwitchCostResult {
     input.prefixTokens * next.read_mult * usdPerToken(next.input_per_1m_usd) + switchNewUsd;
 
   const perCallSavingUsd = steadyStayUsd - steadyNextUsd;
+  const switchDeltaUsd = switchCostUsd - stayCostUsd;
   const oneTimeExtraUsd = Math.max(0, switchPrefixUsd - stayPrefixUsd);
   const remainingAfterThis = Math.max(0, input.projectedRemainingCalls - 1);
-  const projectedTotalSavingUsd =
-    remainingAfterThis * perCallSavingUsd - (switchCostUsd - stayCostUsd);
+  const projectedTotalSavingUsd = remainingAfterThis * perCallSavingUsd - switchDeltaUsd;
+
+  let breakEvenCalls: number | null = null;
+  if (switchDeltaUsd < 0) {
+    // Switching is already cheaper on the switch call itself (H* = 1)
+    breakEvenCalls = perCallSavingUsd >= 0 ? 1 : null;
+  } else if (perCallSavingUsd > 0) {
+    // Need (H - 1) * perCallSavingUsd > switchDeltaUsd  =>  H > 1 + switchDeltaUsd / perCallSavingUsd
+    const exactAdditional = switchDeltaUsd / perCallSavingUsd;
+    breakEvenCalls = 1 + Math.floor(exactAdditional + 1e-12) + 1;
+  }
 
   const beneficial = projectedTotalSavingUsd > 0;
 
@@ -129,6 +142,7 @@ export function evaluateSwitchCost(input: SwitchCostInput): SwitchCostResult {
     oneTimeExtraUsd,
     perCallSavingUsd,
     projectedTotalSavingUsd,
+    breakEvenCalls,
     beneficial,
     pricesSource: `${cur.source_url}; ${next.source_url} (${next.source_date})`,
   };

@@ -127,6 +127,8 @@ test("subtask spec contains all 5 required sections and receipt labels ESTIMATE"
   fs.unlinkSync(tmp);
 
   const prices = loadPriceTable(path.resolve("../policy/prices.json"));
-  const receipt = formatTaskReceipt(tw.records, prices, "google/gemini-4-carbon");
+  const receipt = formatTaskReceipt(tw.records, prices, "openrouter/google/gemini-4-hydrogen");
   assert.match(receipt, /ESTIMATE/);
+  assert.match(receipt, /Cache hit rate: 80\.0% \(4000 cached \/ 5000 total input tokens; 200 output tokens\)/);
+  assert.match(receipt, /Model mix: openrouter\/openai\/gpt-5-nano: 1\/1 calls \(100\.0%/);
 });
