@@ -1,7 +1,7 @@
 # Observed Failures & Brier Score Evaluation (`FAILURES.md`)
 
 ## 1. Interim Scenario Outcomes (`PREDICTIONS.md` vs. Committed Runs)
-Evaluated automatically by `scripts/detect_failures.py` across all **36** committed trace files in `tuning/runs/`, `runs/{A,B,Best}/`, and `traces/` (excluding `docs/raw/` Phase 0 probes, per `PREDICTIONS.md`):
+Evaluated automatically by `scripts/detect_failures.py` across all **47** committed trace files in `tuning/runs/`, `runs/{A,B,Best}/`, and `traces/` (excluding `docs/raw/` Phase 0 probes, per `PREDICTIONS.md`):
 
 | Scenario | Outcome (0/1) | Evidence / Notes |
 | :--- | :---: | :--- |
